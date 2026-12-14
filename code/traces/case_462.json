@@ -1,0 +1,174 @@
+{
+ "case_id": "case_462",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_462"
+   },
+   "result_chars": 631
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 924
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_462"
+   },
+   "result_chars": 623
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_462"
+   },
+   "result_chars": 2365
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_462"
+   },
+   "result_chars": 1215
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 2156
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_462"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_462"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 3082
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_462"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_06"
+   },
+   "result_chars": 1358
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_07"
+   },
+   "result_chars": 1398
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_08"
+   },
+   "result_chars": 1358
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result_chars": 2063
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_10"
+   },
+   "result_chars": 1535
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "result_chars": 1325
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_145"
+   },
+   "result_chars": 2063
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_462 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_11\", \"scope_id\": \"scope_939\", \"allocation_usd\": 62}],\n  \"allocation_changes_from_candidate\": \"none. ad-limit_355 (effective 2026-12-16, $0 remaining capacity, not transferable) blocks ad_09 in scope_938, and no other client ad has a confirmed primary result in an eligible scope. The $62 local backup capacity in ad-limit_357 is the binding limit, so the remaining $63 stays unallocated.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_462\", \"detail\": \"Net fulfilled featured Apple units counted before the 2026-12-20 decision deadline, with a late gift fulfillment limit of 6.0%.\"},\n    {\"source_id\": \"scope_939\", \"detail\": \"Chicago, Instagram feed, eligible, no scope-level cap; the $62 limit applies.\"},\n    {\"source_id\": \"scope_938\", \"detail\": \"Twin Cities, Instagram feed, eligible, scope cap $10; ad_09 cannot be funded here because of ad-limit_355.\"},\n    {\"source_id\": \"ad-limit_355\", \"detail\": \"Ad_09 in scope_938 capped at $0, remaining capacity 0, in force at the 2026-12-17 cutoff.\"},\n    {\"source_id\": \"ad-limit_357\", \"detail\": \"Ad_11 in scope_939 capped at $62, approved local backup capacity, in force at the cutoff.\"},\n    {\"source_id\": \"ad-limit_356\", \"detail\": \"Next ad_09 release of $125 takes effect 2026-12-21, after the decision deadline, so it is not usable for this decision.\"},\n    {\"source_id\": \"ad_11\", \"detail\": \"AirPods Max 2 'Listening. Remastered.' copy with Target Circle Card offer, Shop Now CTA.\"},\n    {\"source_id\": \"delivery_1752\", \"detail\": \"Ad_11 in scope_939, spend $994.18, 96,388 impressions, delivered 2026-12-06.\"},\n    {\"source_id\": \"outcome-report_3682\", \"detail\": \"Ad_11 in scope_939: 110 net fulfilled featured Apple units, reported 2026-12-11.\"},\n    {\"source_id\": \"outcome-report_3681\", \"detail\": \"Ad_11 in scope_939: 711 featured units ordered, reported 2026-12-08 (funnel stage, not the outcome).\"},\n    {\"source_id\": \"secondary-report_1821\", \"detail\": \"Ad_11 in scope_939: late gift fulfillment 18 of 711 (2.53%), 3-day window, reported 2026-12-12, within the 6.0% limit.\"},\n    {\"source_id\": \"outcome-report_3680\", \"detail\": \"Ad_09 in scope_938: 176 net fulfilled units reported 2026-12-11; not fundable because of ad-limit_355.\"}\n  ],\n  \"rationale\": \"We recommend $62 for the AirPods Max 2 ad in Chicago, which has 110 confirmed net fulfilled featured Apple units and a 2.53% late gift fulfillment rate, well under the 6.0% limit. The Twin Cities Apple Watch ad had the highest confirmed count, but its spend is capped at $0 by the update in force at the cutoff, so none of the $125 budget can go there before the 2026-12-20 deadline. The remaining $63 stays unallocated because no other ad has a fundable result, and the next Twin Cities release starts on 2026-12-21, after the deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 15.5,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12297,
+    "output_tokens": 3017,
+    "reasoning_tokens": 1790,
+    "cost": 0.00356528,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10177
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12297,
+  "output_tokens": 3017,
+  "reasoning_tokens": 1790,
+  "cost": 0.00356528,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 10177
+ },
+ "seconds": 15.6
+}

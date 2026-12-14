@@ -1,0 +1,182 @@
+{
+ "case_id": "case_380",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_380"
+   },
+   "result_chars": 922
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result_chars": 1077
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_380"
+   },
+   "result_chars": 641
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_380"
+   },
+   "result_chars": 3832
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_380"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result_chars": 2463
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_380"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_380"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result_chars": 3126
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_380"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_147"
+   },
+   "result_chars": 5272
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_148"
+   },
+   "result_chars": 5272
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_18"
+   },
+   "result_chars": 5272
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_19"
+   },
+   "result_chars": 5272
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_20"
+   },
+   "result_chars": 1688
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result_chars": 5272
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_22"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_23"
+   },
+   "result_chars": 3619
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_380 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_21\", \"scope_id\": \"scope_521\", \"allocation_usd\": 135}],\n  \"allocation_changes_from_candidate\": \"none. The Greater London pair for ad_21 is the only eligible cut that confirms a primary result and meets the 85% approved-poster audit (secondary-report_2513, 106 of 120, 88.33%, reported 2026-12-10). It uses the signed review of 56 confirmed claims (outcome-report_2306, 2026-12-05), which replaces the cumulative count of 126 in outcome-report_2303. The allocation is capped by the USD 135 scope limit and the USD 135 budget.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_380\", \"detail\": \"Decision budget USD 135, objective cost per outcome, secondary limit approved_poster_share_of_qr_entries >= 85%, as of 2026-12-11, decision deadline 2026-12-13.\"},\n    {\"source_id\": \"scope_521\", \"detail\": \"Greater London, YouTube in-feed, mobile iOS, eligible, scope cap USD 135.\"},\n    {\"source_id\": \"scope_522\", \"detail\": \"Dublin, not eligible; ad_21 results here cannot be funded.\"},\n    {\"source_id\": \"ad_21\", \"detail\": \"Campaign video (Secret Santa Jeff 6s), eligible in scope_521 with 56 confirmed claims at USD 9.62 each on USD 538.79 spend.\"},\n    {\"source_id\": \"ad_23\", \"detail\": \"Campaign video (Shushing Santa 10s); lower cost per claim (USD 6.41, 84 claims) but approved-poster share 81.67% (98 of 120) misses the 85% limit, so not fundable.\"},\n    {\"source_id\": \"outcome-report_2306\", \"detail\": \"Signed review of 56 confirmed eligible gift claims for ad_21 in scope_521, reported 2026-12-05; replaces the cumulative count.\"},\n    {\"source_id\": \"outcome-report_2303\", \"detail\": \"Earlier cumulative count of 126 confirmed claims for ad_21 in scope_521, superseded by the signed review and not used.\"},\n    {\"source_id\": \"outcome-report_2305\", \"detail\": \"Confirmed claims for ad_23 in scope_521: 84, reported 2026-11-28; not fundable because the audit limit is missed.\"},\n    {\"source_id\": \"secondary-report_2513\", \"detail\": \"Current audit for ad_21 in scope_521: approved poster share 106 of 120 (88.33%), 7-day window, reported 2026-12-10.\"},\n    {\"source_id\": \"secondary-report_2514\", \"detail\": \"Current audit for ad_23 in scope_521: approved poster share 98 of 120 (81.67%), 7-day window, reported 2026-12-10.\"},\n    {\"source_id\": \"secondary-report_2515\", \"detail\": \"Earlier audit for ad_23 in scope_521 (107 of 120), reported 2026-12-07; not the current audit and does not change the decision.\"},\n    {\"source_id\": \"delivery_1107\", \"detail\": \"ad_21 in scope_521 delivery on 2026-11-25: 52,718 impressions, USD 538.79 spend.\"},\n    {\"source_id\": \"delivery_1108\", \"detail\": \"ad_23 in scope_521 delivery on 2026-11-25: 63,383 impressions, USD 538.79 spend.\"},\n    {\"source_id\": \"delivery_1109\", \"detail\": \"ad_21 in scope_522 delivery on 2026-11-25: 75,725 impressions; excluded because the scope is not eligible.\"}\n  ],\n  \"rationale\": \"Spending the full USD 135 on the Greater London version of ad_21 gives the lowest cost per confirmed claim among the cuts that pass every condition, with 56 claims at USD 9.62 each. Its approved-poster share of 88.33% in the current audit clears the 85% limit, so the plan protects the poster traffic the retailer contract requires. The alternative in the same area, ad_23, produced a lower cost per claim but its 81.67% audit share fails the limit, so it is not funded.\"\n}\n```",
+   "error": null,
+   "seconds": 21.8,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 22485,
+    "output_tokens": 4431,
+    "reasoning_tokens": 2999,
+    "cost": 0.00630988,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 20365
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 22485,
+  "output_tokens": 4431,
+  "reasoning_tokens": 2999,
+  "cost": 0.00630988,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 20365
+ },
+ "seconds": 21.8
+}

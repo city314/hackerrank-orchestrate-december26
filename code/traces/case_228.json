@@ -1,0 +1,182 @@
+{
+ "case_id": "case_228",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_228"
+   },
+   "result_chars": 1139
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result_chars": 680
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_228"
+   },
+   "result_chars": 642
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_228"
+   },
+   "result_chars": 3742
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_228"
+   },
+   "result_chars": 1978
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result_chars": 2121
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_228"
+   },
+   "result_chars": 2323
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_228"
+   },
+   "result_chars": 1639
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_228"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_113"
+   },
+   "result_chars": 4472
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_114"
+   },
+   "result_chars": 4472
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_115"
+   },
+   "result_chars": 3983
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_116"
+   },
+   "result_chars": 4472
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_179"
+   },
+   "result_chars": 4472
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_180"
+   },
+   "result_chars": 4472
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_198"
+   },
+   "result_chars": 4472
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_199"
+   },
+   "result_chars": 4472
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_228 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_198\", \"scope_id\": \"scope_1174\", \"allocation_usd\": 145}],\n  \"allocation_changes_from_candidate\": \"Moved the full $145 from ad_199 to ad_198 in scope_1174. ad-limit_813 requires that, for the workflow-results slot, viewers see the populated weekly shift schedule and that a window showing only the prompt is insufficient. The footage that played for ad_199 (delivery_2090, video-segment_552 to video-segment_554) covers only 00:00 to 00:05.200, which is prompt only. The footage that played for ad_198 (delivery_2091, video-segment_549 to video-segment_551) covers 00:06.300 to 00:11.500 and includes the populated schedule, so ad_198 is the eligible edit under ad-limit_814. The earlier awareness-slot limits (ad-limit_809 and ad-limit_811) are marked superseded by the signed handoff and do not restrict this allocation.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_198\", \"element\": \"workflow-results window\", \"proposed_change\": \"Go live with the cut that plays 00:06.300 to 00:11.500 as delivered, starting on the populated weekly schedule rather than the prompt.\", \"reference\": \"00:06.300-00:11.500\", \"reason\": \"The window shows 'This week / Damson & Rye Shifts' at 00:06.300-00:07.963 and 'One schedule the whole team can see' at 00:09.991-00:11.500, which meets the populated-schedule requirement in ad-limit_814.\", \"source_id\": \"video-segment_549\"},\n    {\"ad_variant_id\": \"ad_199\", \"element\": \"opening window\", \"proposed_change\": \"Do not run ad_199's 00:00-00:05.200 prompt-only footage as the workflow-results creative.\", \"reference\": \"00:00-00:05.200\", \"reason\": \"ad-limit_813 states that a window showing only the prompt is insufficient. This is the footage that played in delivery_2090, so its lower cost per outcome cannot be used to fund it for this slot.\", \"source_id\": \"video-segment_552\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"analyzed\", \"comparison_id\": \"ab-test_228\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Played footage of the same master: arm_01 (delivery_2091, ad_198) ran 00:06.300-00:11.500 with the populated weekly schedule; arm_02 (delivery_2090, ad_199) ran 00:00-00:05.200, prompt only.\"], \"held_fixed\": [\"Audience, placement, delivery dates, qualifying cohort, offer, destination, ad copy and CTA\"], \"finding\": \"arm_02 posted the lower cost per verified first published project (15.13 vs 20.56) on 53 vs 39 final pilot outcomes, and both arms met the 10.0% verification-failure limit (6.45 vs 7.35). Because arm_02 ran only the prompt window, which ad-limit_813 rules out for the workflow-results slot, its cost advantage cannot be used to fund ad_199. arm_01 is the only arm whose played footage shows the populated schedule, so it is the rollout-ready creative despite the higher cost per outcome.\"},\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"ad_198 as approved: populated schedule window 00:06.300-00:11.500\", \"ad_198 with the group-chat problem opening 00:00-00:01.000 added before the populated schedule window\"], \"varied\": [\"Presence of the group-chat problem opening (00:00-00:01.000, 'Still sorting shifts in the group chat?') ahead of the populated schedule\"], \"held_fixed\": [\"Populated weekly schedule window and its following frames, the copy 'Build the assigned starter workflow, check that it works, and verify the URL after you publish', CTA, audience, placement, offer, destination and eligible scope_1174\"], \"decision_rule\": \"Switch to the opening version only if its cost_per_outcome is lower than the approved arm's at equal spend and its post_publish_verification_failure_rate is at or below 10.0; otherwise keep the approved window.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_228\", \"detail\": \"Verified first published working project is the success event; as_of 2026-02-06; budget 145.0; secondary limit post_publish_verification_failure_rate <= 10.0%.\"},\n    {\"source_id\": \"scope_1174\", \"detail\": \"Only eligible scope (US Northeast, Facebook feed, mobile iOS) with scope cap 145.0; funded at 145.\"},\n    {\"source_id\": \"scope_1175\", \"detail\": \"West Coast scope marked eligible 0; ad_116 is not fundable there and receives no money.\"},\n    {\"source_id\": \"outcome-report_5233\", \"detail\": \"Final attributed pilot outcome for ad_198: 39 verified first published projects, reported 2026-02-06.\"},\n    {\"source_id\": \"outcome-report_5232\", \"detail\": \"Final attributed pilot outcome for ad_199: 53 verified first published projects, reported 2026-02-06.\"},\n    {\"source_id\": \"secondary-report_2141\", \"detail\": \"ad_198 verification failure rate 7.35% (45 of 612), within the 10.0% limit.\"},\n    {\"source_id\": \"secondary-report_2140\", \"detail\": \"ad_199 verification failure rate 6.45% (36 of 558), within the 10.0% limit.\"},\n    {\"source_id\": \"ad-limit_814\", \"detail\": \"In-force limit for ad_198 (max 145.0): workflow-results slot must show the populated weekly shift schedule; applies to footage that played.\"},\n    {\"source_id\": \"ad-limit_813\", \"detail\": \"In-force limit for ad_199 (max 145.0): a window showing only the prompt is insufficient for the workflow-results slot.\"},\n    {\"source_id\": \"ad-limit_811\", \"detail\": \"Preliminary awareness-slot spec for ad_198, superseded by the signed handoff in ad-limit_814.\"},\n    {\"source_id\": \"ad-limit_809\", \"detail\": \"Preliminary awareness-slot spec for ad_199, superseded by the signed handoff in ad-limit_813.\"},\n    {\"source_id\": \"delivery_2091\", \"detail\": \"ad_198 delivery, 801.9 spend, played footage 00:06.300-00:11.500 with the populated schedule.\"},\n    {\"source_id\": \"delivery_2090\", \"detail\": \"ad_199 delivery, 801.9 spend, played footage 00:00-00:05.200, prompt only.\"},\n    {\"source_id\": \"ad_198\", \"detail\": \"Fundable client ad; copy 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.'\"},\n    {\"source_id\": \"ad_199\", \"detail\": \"Client ad with the same copy and media master as ad_198; played footage does not meet ad-limit_813.\"},\n    {\"source_id\": \"ab-test_228\", \"detail\": \"Completed comparison of ad_198 (arm_01, 20.56 cost per outcome) and ad_199 (arm_02, 15.13 cost per outcome), both with 801.9 spend and both meeting the secondary limit.\"},\n    {\"source_id\": \"video-segment_549\", \"detail\": \"ad_198 playback 00:06.300-00:07.963 with 'This week / Damson & Rye Shifts' on screen.\"},\n    {\"source_id\": \"video-segment_551\", \"detail\": \"ad_198 playback 00:09.991-00:11.500 with 'One schedule the whole team can see' above the app UI.\"},\n    {\"source_id\": \"video-segment_552\", \"detail\": \"ad_199 playback 00:00-00:01.663 showing the group-chat problem hook and prompt transition.\"},\n    {\"source_id\": \"video-segment_554\", \"detail\": \"ad_199 playback 00:03.691-00:05.200 ending on the submitted prompt; no populated schedule played.\"}\n  ],\n  \"rationale\": \"Fund ad_198 in scope_1174 with the full $145, since it is the only fundable creative whose played footage (00:06.300-00:11.500) shows the populated weekly schedule required by the signed handoff. The lower cost per verified first published project for ad_199 (15.13) rests on prompt-only footage that the handoff rules out for this slot, so it cannot be used to go live, and ad_198 (20.56, 7.35% verification failure) is the rollout-ready edit. The West Coast scope stays unfunded because it is not eligible.\"\n}\n```",
+   "error": null,
+   "seconds": 57.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 23843,
+    "output_tokens": 13000,
+    "reasoning_tokens": 10085,
+    "cost": 0.010865979999999999,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 21723
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 23843,
+  "output_tokens": 13000,
+  "reasoning_tokens": 10085,
+  "cost": 0.010865979999999999,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 21723
+ },
+ "seconds": 57.2
+}

@@ -1,0 +1,158 @@
+{
+ "case_id": "case_404",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_404"
+   },
+   "result_chars": 865
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result_chars": 658
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_404"
+   },
+   "result_chars": 649
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_404"
+   },
+   "result_chars": 3572
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_404"
+   },
+   "result_chars": 1099
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result_chars": 1488
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_404"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_404"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_404"
+   },
+   "result_chars": 455
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_166"
+   },
+   "result_chars": 2153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_67"
+   },
+   "result_chars": 2153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_68"
+   },
+   "result_chars": 2670
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_69"
+   },
+   "result_chars": 2153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_70"
+   },
+   "result_chars": 2670
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_404 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_67\", \"scope_id\": \"scope_1427\", \"allocation_usd\": 87},\n    {\"ad_variant_id\": \"ad_68\", \"scope_id\": \"scope_1428\", \"allocation_usd\": 58}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The $87 limit for ad_67 in Greater London comes from ad-limit_578, which is in force at the cutoff and replaces the earlier provisional $67 limit in ad-limit_577. The $145 limit in ad-limit_580 takes effect on 2026-12-20, after the cutoff, so it is not used. ad_68 in West Midlands receives the remaining $58 of the $145 budget, which is below its $83 limit in ad-limit_579.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_67\", \"element\": \"video opening\", \"proposed_change\": \"For the test arm only, place a retailer availability line over the first two seconds, before the festive reindeer scene. Keep the existing 'Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.' copy unchanged.\", \"reference\": \"00:00-00:02\", \"reason\": \"In the current cut, the opening 0-2680 ms shows only dancing reindeer and product, with no retailer message until the end card. A retailer line at the start would test whether the availability message needs to come first.\", \"source_id\": \"video-segment_173\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"festive montage first, retailer availability line after the montage (current order)\", \"retailer availability line first, then festive montage\"], \"varied\": [\"position of the retailer availability message relative to the festive montage\"], \"held_fixed\": [\"featured Red Bull multipack as the product\", \"scope and audience (eligible Greater London and West Midlands, Instagram feed, mobile, age 25-44)\", \"CTA 'Learn more'\", \"total video length and reporting window\", \"outcome of a fulfilled featured multipack order counted once\"], \"decision_rule\": \"Move future spend to the availability-first arm only if it has a lower cost per fulfilled_featured_multipack_order than the montage-first arm in the same scope and its stock_related_cancellation_rate is at or below 8.0%. Otherwise keep the current montage-first order.\", \"fits_deadline\": false, \"timing_basis\": \"The test is not yet approved, so the earliest start is the 2026-12-16 cutoff (day zero). Using the existing delivery-to-report pattern, delivery_2433 ran on 2026-12-05 and outcome-report_5102 was reported on 2026-12-10, which is 5 reporting days after delivery. Even with zero delivery days, results would be available around 2026-12-21, after the 2026-12-19 decision deadline. The test therefore cannot inform today's decision.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_404\", \"detail\": \"Question on splitting $145 across two approved markets, cost per fulfilled featured multipack order as the objective, stock_related_cancellation_rate at or below 8.0% as the secondary limit, cutoff 2026-12-16, decision deadline 2026-12-19. The pending creative test is not approved.\"},\n    {\"source_id\": \"scope_1427\", \"detail\": \"Greater London, Instagram feed, mobile iOS, eligible, scope cap $145.\"},\n    {\"source_id\": \"scope_1428\", \"detail\": \"West Midlands, Instagram feed, mobile Android, eligible, scope cap $145.\"},\n    {\"source_id\": \"ad-limit_578\", \"detail\": \"Limit for ad_67 in scope_1427: $87, in force at cutoff, effective 2026-12-15 as current signed spend clearance.\"},\n    {\"source_id\": \"ad-limit_577\", \"detail\": \"Earlier provisional limit for ad_67 of $67, superseded by ad-limit_578.\"},\n    {\"source_id\": \"ad-limit_580\", \"detail\": \"Limit for ad_67 of $145, effective 2026-12-20, not in force at cutoff, not used.\"},\n    {\"source_id\": \"ad-limit_579\", \"detail\": \"Limit for ad_68 in scope_1428: $83, in force at cutoff, effective 2026-12-15.\"},\n    {\"source_id\": \"delivery_2433\", \"detail\": \"ad_67 delivery on 2026-12-05 in scope_1427, spend $1,137.92, 99,401 impressions.\"},\n    {\"source_id\": \"delivery_2434\", \"detail\": \"ad_68 delivery on 2026-12-05 in scope_1428, spend $1,137.92, 115,273 impressions.\"},\n    {\"source_id\": \"outcome-report_5102\", \"detail\": \"ad_67 in scope_1427: 168 fulfilled featured multipack orders, reported 2026-12-10, cost per outcome $6.77.\"},\n    {\"source_id\": \"outcome-report_5104\", \"detail\": \"ad_68 in scope_1428: 112 fulfilled featured multipack orders, reported 2026-12-10, cost per outcome $10.16.\"},\n    {\"source_id\": \"outcome-report_5106\", \"detail\": \"ad_70 in scope_1427: 232 fulfilled featured multipack orders, reported 2026-12-10, not funded because its secondary result fails the limit.\"},\n    {\"source_id\": \"secondary-report_2444\", \"detail\": \"ad_67 stock_related_cancellation_rate 5.33% (32 of 600), reported 2026-12-10, meets the 8.0% limit.\"},\n    {\"source_id\": \"secondary-report_2445\", \"detail\": \"ad_68 stock_related_cancellation_rate 4.88% (32 of 656), reported 2026-12-08, meets the 8.0% limit.\"},\n    {\"source_id\": \"secondary-report_2446\", \"detail\": \"ad_70 stock_related_cancellation_rate 13.04% (120 of 920), reported 2026-12-10, fails the 8.0% limit.\"},\n    {\"source_id\": \"video-segment_173\", \"detail\": \"Festive montage ad_67 opening, 0-2680 ms: reindeer and partygoers dancing, product visible, no retailer message or CTA.\"}\n  ],\n  \"rationale\": \"The $145 budget is fully allocated to the two fundable ads: $87 to ad_67 in Greater London, which has the lower cost per fulfilled featured multipack order ($6.77), and $58 to ad_68 in the West Midlands, both within their in-force limits and meeting the 8.0% cancellation limit. The proposed availability-first creative test should not change today's spend, because it is not yet approved and cannot report before the 2026-12-19 deadline. It should be considered for the next allocation window.\"\n}\n```",
+   "error": null,
+   "seconds": 25.0,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12136,
+    "output_tokens": 5458,
+    "reasoning_tokens": 3179,
+    "cost": 0.00475358,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10016
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12136,
+  "output_tokens": 5458,
+  "reasoning_tokens": 3179,
+  "cost": 0.00475358,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 10016
+ },
+ "seconds": 25.0
+}

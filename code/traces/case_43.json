@@ -1,0 +1,182 @@
+{
+ "case_id": "case_43",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_43"
+   },
+   "result_chars": 723
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 769
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_43"
+   },
+   "result_chars": 300
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_43"
+   },
+   "result_chars": 2646
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_43"
+   },
+   "result_chars": 272
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 2262
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_43"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_43"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 3064
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_43"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_156"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_194"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_195"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_43"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_45"
+   },
+   "result_chars": 4444
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_43 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_41\", \"scope_id\": \"scope_333\", \"allocation_usd\": 160}],\n  \"allocation_changes_from_candidate\": \"none. The candidate plan matches the evidence: ad_41 is fundable (20 confirmed retained outcomes, cost per outcome 4.15, secondary 7.14% meets the 10% limit) and is the most efficient option, and it has no ad-specific limit. The $160 is the scope cap and the remaining budget, so the full amount goes to ad_41.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_43\", \"detail\": \"Question asks whether to commit the last $160 to retained Fold8 switcher orders, requires at least 9 confirmed outcomes before funding an unproven option, and sets secondary limit eligible_fold8_return_rate <= 10%.\"},\n    {\"source_id\": \"scope_333\", \"detail\": \"Only eligible scope (California, Instagram feed, Fold8 shoppers who opened the Smart Switch guide), max_spend_usd 160.0.\"},\n    {\"source_id\": \"ad_41\", \"detail\": \"Fundable in scope_333: spend 82.98, 20 qualifying outcomes, cost_per_outcome 4.15 USD confirmed, secondary 7.14% confirmed (4 of 56) meets limit. Copy: 'Curious what happens to your group chats when you switch?'\"},\n    {\"source_id\": \"delivery_820\", \"detail\": \"ad_41 delivery on 2026-03-13 in scope_333: 4901 impressions, 146 clicks, spend 82.98 USD.\"},\n    {\"source_id\": \"outcome-report_1643\", \"detail\": \"Final unique qualifying retained_eligible_fold8_switcher_order count of 20 for ad_41, reported 2026-03-24 (on the cutoff); the measurement definition is the final reconciled count.\"},\n    {\"source_id\": \"outcome-report_1642\", \"detail\": \"Earlier qualifying report for ad_41 with settles_on 2026-03-23 and no count; superseded by outcome-report_1643, so not used as the outcome count.\"},\n    {\"source_id\": \"secondary-report_889\", \"detail\": \"Return-rate report for ad_41 over a 7-day window: 4 of 56, reported 2026-03-21.\"},\n    {\"source_id\": \"ad_42\", \"detail\": \"Also fundable in scope_333 with 11 confirmed outcomes at 7.54 USD and a secondary of 7.41% (6 of 81). Not allocated because it is less efficient and the scope cap is used by ad_41.\"},\n    {\"source_id\": \"outcome-report_1641\", \"detail\": \"ad_42 retained_eligible_fold8_switcher_order count of 11, reported 2026-03-21.\"},\n    {\"source_id\": \"secondary-report_890\", \"detail\": \"ad_42 return-rate report: 6 of 81, 7-day window, reported 2026-03-22.\"},\n    {\"source_id\": \"ad-limit_71\", \"detail\": \"ad_42 in scope_333 capped at 80 USD, in force at the cutoff. Does not apply to ad_41, and it does not change the allocation because ad_41 is more efficient.\"}\n  ],\n  \"rationale\": \"The $160 goes entirely to ad_41 in scope_333, which has 20 confirmed retained Fold8 switcher outcomes at 4.15 USD each and a 7.14% return rate within the 10% limit, so it clears both the 9-outcome threshold and the secondary limit without relying on an unproven option. This uses the full $160 scope cap and budget, and no ad-specific limit applies to ad_41; I assumed the scope cap applies to new funding because existing spend on the scope already exceeds it. The brief's $620 total and $310 testing allowance differ from the $160 in the request, so the plan follows the request.\"\n}\n```",
+   "error": null,
+   "seconds": 24.7,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 19488,
+    "output_tokens": 5045,
+    "reasoning_tokens": 3720,
+    "cost": 0.0064199,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 19486
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 19488,
+  "output_tokens": 5045,
+  "reasoning_tokens": 3720,
+  "cost": 0.0064199,
+  "cache_read_input_tokens": 0,
+  "cache_creation_input_tokens": 19486
+ },
+ "seconds": 24.8
+}

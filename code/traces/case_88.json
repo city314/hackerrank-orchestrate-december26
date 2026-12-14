@@ -1,0 +1,190 @@
+{
+ "case_id": "case_88",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_88"
+   },
+   "result_chars": 755
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result_chars": 664
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_88"
+   },
+   "result_chars": 544
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_88"
+   },
+   "result_chars": 3485
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_88"
+   },
+   "result_chars": 1001
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result_chars": 2567
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_88"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_88"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_88"
+   },
+   "result_chars": 454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_02"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_03"
+   },
+   "result_chars": 1974
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_04"
+   },
+   "result_chars": 1675
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_05"
+   },
+   "result_chars": 1422
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_143"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_144"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_212"
+   },
+   "result_chars": 1422
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_213"
+   },
+   "result_chars": 1538
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_88 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_01\", \"scope_id\": \"scope_289\", \"allocation_usd\": 81},\n    {\"ad_variant_id\": \"ad_05\", \"scope_id\": \"scope_290\", \"allocation_usd\": 68}\n  ],\n  \"allocation_changes_from_candidate\": \"none. New York stays at $81 because the signed placement clearance (ad-limit_13, in force from January 26) replaces the provisional $91 clearance (ad-limit_12). Chicago stays at $68, the scope cap for scope_290. The Chicago ad_05 pairing passes the 12% limit at 8.89%, while the New York ad_05 pairing fails at 14.29% and is not funded.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"element\": \"image headline\",\n      \"proposed_change\": \"Have the headline 'Anchoring furniture keeps homes safer' reviewed for substantiation before the New York test runs, and let the opening copy 'Check your dresser model' carry the eligibility message.\",\n      \"reference\": \"Headline 'Anchoring furniture keeps homes safer' at 19% vertical position\",\n      \"reason\": \"The image makes an unqualified safety claim and shows no kit or eligibility cue, so the copy has to make the eligibility requirement clear in the test.\",\n      \"source_id\": \"ad_01\"\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"element\": \"opening copy\",\n      \"proposed_change\": \"Consider adding a dresser-model check line to the Chicago opening copy in a later test; keep the current copy in the funded booking.\",\n      \"reference\": \"Chicago copy 'Anchoring furniture keeps homes safer Make your home safer Safer homes start here'\",\n      \"reason\": \"The Chicago booking performs well at $6.07 per confirmed request and 8.89% rejection, but the copy does not screen for eligible models, so a model-check line may reduce rejections. This is untested.\",\n      \"source_id\": \"outcome-report_1507\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"current opening (ad_01 copy)\", \"model-check opening (ad_143 copy: 'Check your dresser model before requesting the free anchoring kit.')\"],\n      \"varied\": [\"Opening copy line\"],\n      \"held_fixed\": [\"Image (free-kit-family-context)\", \"Remaining body copy\", \"CTA 'Learn More'\", \"New York City scope_289 (Facebook feed, mobile, iOS, en-US, 18+, eligible dresser owners)\"],\n      \"decision_rule\": \"Only book this test if at least $33 more is approved, bringing the budget to $199. Do not book it from the $17 balance. If run, switch New York to the model-check opening only if its confirmed cost per eligible kit request is below $4.33 and kit_eligibility_rejection_rate is 12% or lower; otherwise keep ad_01 at $81.\",\n      \"estimated_cost_usd\": 50,\n      \"cost_basis\": \"2 arms x $22 agreed media floor + $6 experiment readout setup = $50; the signed clearance lists no other fee. The $17 balance cannot cover this.\",\n      \"fits_deadline\": true,\n      \"timing_basis\": \"Start January 28 is day zero. One delivery day is enough, since 18 assigned per arm per day covers the 15 recipients needed per arm, so delivery ends January 29. Adding two review days for fulfillment and eligibility reports gives a result date of January 31, which meets the January 31 result deadline.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_88\", \"detail\": \"Budget $166; objective cost per confirmed eligible kit request; secondary limit kit_eligibility_rejection_rate at or below 12%; evidence cutoff January 27\"},\n    {\"source_id\": \"scope_289\", \"detail\": \"New York City, Facebook feed, scope cap $99\"},\n    {\"source_id\": \"scope_290\", \"detail\": \"Chicago, Facebook feed, scope cap $68\"},\n    {\"source_id\": \"delivery_753\", \"detail\": \"ad_01 in New York City: $91 spent, 21 confirmed outcomes\"},\n    {\"source_id\": \"delivery_754\", \"detail\": \"ad_05 in Chicago: $91 spent, 15 confirmed outcomes\"},\n    {\"source_id\": \"outcome-report_1505\", \"detail\": \"ad_01 New York City: 21 confirmed eligible kit requests reported January 19\"},\n    {\"source_id\": \"outcome-report_1507\", \"detail\": \"ad_05 Chicago: 15 confirmed eligible kit requests reported January 19\"},\n    {\"source_id\": \"secondary-report_822\", \"detail\": \"ad_01 New York City: 4 of 48 rejected, 8.33%, meets the 12% limit\"},\n    {\"source_id\": \"secondary-report_823\", \"detail\": \"ad_05 Chicago: 4 of 45 rejected, 8.89%, meets the 12% limit\"},\n    {\"source_id\": \"secondary-report_824\", \"detail\": \"ad_05 New York City: 8 of 56 rejected, 14.29%, fails the 12% limit, so not funded\"},\n    {\"source_id\": \"ad-limit_13\", \"detail\": \"Signed clearance effective January 26 caps ad_01 at $81 and sets the test terms: $22 floor per arm, $6 setup, 15 recipients per arm, 18 per arm per day, 2 review days, January 28 slot\"},\n    {\"source_id\": \"ad-limit_12\", \"detail\": \"Provisional $91 clearance for ad_01, superseded by ad-limit_13\"},\n    {\"source_id\": \"ad_01\", \"detail\": \"Current New York opening: 'Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.'\"},\n    {\"source_id\": \"ad_143\", \"detail\": \"Model-check opening: 'Check your dresser model before requesting the free anchoring kit.' with the same image and body copy as ad_01\"},\n    {\"source_id\": \"ad_05\", \"detail\": \"Chicago copy has no dresser-model check line\"}\n  ],\n  \"rationale\": \"We recommend booking $81 for ad_01 in New York City and $68 for ad_05 in Chicago, which uses $149 of the $166 budget and keeps both bookings at or below the 12% rejection limit. The remaining $17 cannot buy the model-check opening test, since the signed quote is $50 (two $22 arms plus $6 setup) and the New York slot is capped by the $81 clearance and the $99 scope cap. The test would still meet the January 31 result date if at least $33 more is approved.\"\n}\n```",
+   "error": null,
+   "seconds": 39.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12309,
+    "output_tokens": 8828,
+    "reasoning_tokens": 6535,
+    "cost": 0.00647318,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10189
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12309,
+  "output_tokens": 8828,
+  "reasoning_tokens": 6535,
+  "cost": 0.00647318,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 10189
+ },
+ "seconds": 39.5
+}

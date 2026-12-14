@@ -1,0 +1,182 @@
+{
+ "case_id": "case_394",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_394"
+   },
+   "result_chars": 1065
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 1100
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_394"
+   },
+   "result_chars": 887
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_394"
+   },
+   "result_chars": 5596
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_394"
+   },
+   "result_chars": 1980
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 2441
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_394"
+   },
+   "result_chars": 2397
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_394"
+   },
+   "result_chars": 1622
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 3218
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_394"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_14"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_146"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_15"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_16"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result_chars": 1841
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_192"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_193"
+   },
+   "result_chars": 4
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_394 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_193\", \"scope_id\": \"scope_896\", \"allocation_usd\": 130}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_193\", \"element\": \"pickup-time selector\", \"proposed_change\": \"Confirm that the pickup-time selector is visibly working on the full-length cut before it goes live today.\", \"reference\": \"00:00-00:10.0\", \"reason\": \"The current signed handoff makes a visible, working pickup-time selector a condition of publisher clearance, and the material reviewed does not include a frame-level description of the Starbucks video that confirms it.\", \"source_id\": \"ad-limit_778\"},\n    {\"ad_variant_id\": \"ad_193\", \"element\": \"opening frame\", \"proposed_change\": \"In the follow-up test, re-edit only the first 3.2 seconds so the order-ahead line and pickup-time selector appear sooner, and leave the rest of the cut unchanged.\", \"reference\": \"00:00-00:03.2\", \"reason\": \"This opening window produced the largest drop in plays of any segment, from 10,505 starts to 8,298 by 00:03.2, so it is where the test is most likely to matter. The strongest CTA window is 00:03.2-00:07.1, with 78 clicks.\", \"source_id\": \"video-segment_513\"},\n    {\"ad_variant_id\": \"ad_192\", \"element\": \"video length\", \"proposed_change\": \"Do not run the 4-second cut. Use the full-length presentation approved for this slot.\", \"reference\": \"00:00-00:03.9\", \"reason\": \"The ad_192 cut played only to 00:03.9, while the signed handoff approves the full-length presentation for this placement.\", \"source_id\": \"video-segment_518\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"analyzed\", \"comparison_id\": \"ab-test_394\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Played cut length: arm_01 ran the full 0 to 10.0 seconds, arm_02 ran 0 to 3.9 seconds\", \"CTA: arm_01 uses Install Now, arm_02 uses Learn More\"], \"held_fixed\": [\"Seattle Instagram placement (scope_896)\", \"Randomized audience and qualifying cohort\", \"Delivery dates\", \"Same video file and copy line\", \"Offer and destination\", \"Spend of $593.44 per arm\"], \"finding\": \"arm_01 (ad_193) produced 38 final first fulfilled app orders at $15.62 each, with a seven-day uninstall rate of 6.54%, within the 10% limit. arm_02 (ad_192) produced 28 at $21.19, with an uninstall rate of 5.13%, also within the limit. Because the cut length and CTA changed together, the test does not show which change caused the gap. The result supports running the full-length Install Now ad, not crediting either element alone. The final counts of 38 and 28 replace the May 23 interim counts of 92 and 40.\"},\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"Current 10-second cut, opening as delivered (00:00-00:03.2)\", \"Same cut with the first 3.2 seconds re-edited to show the order-ahead line and pickup-time selector sooner\"], \"varied\": [\"Opening 0 to 3.2 seconds of the video\"], \"held_fixed\": [\"Order-ahead copy line\", \"Install Now CTA\", \"Seattle Instagram placement (scope_896)\", \"Audience\", \"Offer\", \"Destination\", \"Content after 00:03.2\", \"Delivery dates\"], \"decision_rule\": \"Roll out the re-edited opening if its final cost per first fulfilled app order is lower than the current opening's and its seven-day uninstall rate stays at or below 10%. Otherwise keep the current 10-second cut.\", \"fits_deadline\": false, \"timing_basis\": \"Counting 2026-06-05 as day zero, the final outcome report for ad_193 arrived 18 days after its 2026-05-18 delivery. A new test would therefore not produce a final cost per order before 2026-06-23, even with zero delivery days. That is after the 2026-06-07 decision deadline.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_394\", \"detail\": \"Seattle reopening question with an as-of date of 2026-06-05, a $130 budget, a first fulfilled attributed app order as the success event, a 10% seven-day uninstall limit and a decision deadline of 2026-06-07.\"},\n    {\"source_id\": \"scope_896\", \"detail\": \"Seattle Instagram, iPhone users aged 35-44, eligible, with a $130 scope cap.\"},\n    {\"source_id\": \"scope_895\", \"detail\": \"Seattle Facebook, not eligible, so not funded.\"},\n    {\"source_id\": \"scope_897\", \"detail\": \"Boston Facebook, not eligible, so not funded.\"},\n    {\"source_id\": \"ad_193\", \"detail\": \"Install Now CTA; copy line 'Order in the Starbucks app and choose a pickup time at a participating store.'; full-length 10.0-second cut.\"},\n    {\"source_id\": \"ad_192\", \"detail\": \"Learn More CTA with the same copy line; the cut played only 0 to 3.9 seconds in delivery.\"},\n    {\"source_id\": \"delivery_1690\", \"detail\": \"ad_193 delivered 2026-05-18 at $593.44 with full-length playback (0 to 10,005 ms).\"},\n    {\"source_id\": \"delivery_1689\", \"detail\": \"ad_192 delivered 2026-05-18 at $593.44; playback ended at 3,900 ms.\"},\n    {\"source_id\": \"outcome-report_5221\", \"detail\": \"ad_193 final first fulfilled attributed app orders: 38, reported 2026-06-05 under the randomized pilot definition.\"},\n    {\"source_id\": \"outcome-report_5220\", \"detail\": \"ad_192 final first fulfilled attributed app orders: 28, reported 2026-06-05 under the randomized pilot definition.\"},\n    {\"source_id\": \"outcome-report_3552\", \"detail\": \"ad_193 interim count of 92 from 2026-05-23; superseded by the final count, not used.\"},\n    {\"source_id\": \"outcome-report_3550\", \"detail\": \"ad_192 interim count of 40 from 2026-05-23; superseded by the final count, not used.\"},\n    {\"source_id\": \"secondary-report_1759\", \"detail\": \"ad_193 seven-day uninstall rate of 6.54% (35 of 535), reported 2026-05-26, within the 10% limit.\"},\n    {\"source_id\": \"secondary-report_1758\", \"detail\": \"ad_192 seven-day uninstall rate of 5.13% (16 of 312), reported 2026-05-28, within the 10% limit.\"},\n    {\"source_id\": \"ad-limit_778\", \"detail\": \"Current signed handoff, effective 2026-06-04: full-length presentation approved for ad_193, with a visible working pickup-time selector required for clearance.\"},\n    {\"source_id\": \"ad-limit_777\", \"detail\": \"Same signed handoff, effective 2026-06-04, applied to ad_192: full-length presentation approved, with a visible working pickup-time selector required.\"},\n    {\"source_id\": \"ad-limit_773\", \"detail\": \"Earlier 4-second slot spec for ad_192, which its own reason text says was superseded by the signed handoff.\"},\n    {\"source_id\": \"ad-limit_775\", \"detail\": \"Earlier 4-second slot spec for ad_193, which its own reason text says was superseded by the signed handoff.\"},\n    {\"source_id\": \"video-segment_513\", \"detail\": \"ad_193 playback from 00:00 to 00:03.2: 10,505 starts falling to 8,298 plays, 46 CTA clicks.\"},\n    {\"source_id\": \"video-segment_514\", \"detail\": \"ad_193 playback from 00:03.2 to 00:07.1: 8,298 falling to 6,513 plays, 78 CTA clicks, the highest of the three windows.\"},\n    {\"source_id\": \"video-segment_518\", \"detail\": \"ad_192 playback from 00:02.8 to 00:03.9: 6,157 falling to 5,462 plays, 45 CTA clicks, the final window of its truncated cut.\"},\n    {\"source_id\": \"ab-test_394\", \"detail\": \"Completed randomized pilot in scope_896 comparing ad_193 and ad_192 under identical spend, audience and dates, with the cut length and CTA differing.\"}\n  ],\n  \"rationale\": \"Fund ad_193 at $130 in the Seattle Instagram placement, since its full-length cut produced the lower cost per first fulfilled app order ($15.62 across 38 final outcomes) with a seven-day uninstall rate of 6.54%, inside the 10% limit. Confirm that the pickup-time selector is visible on the full-length cut before it goes live today, and leave the Seattle Facebook and Boston scopes unfunded because they are not eligible. The comparison with ad_192 is directional only, because its shorter cut and Learn More CTA changed together with the presentation, so the follow-up test isolates the opening three seconds of the full-length cut.\"\n}\n```",
+   "error": null,
+   "seconds": 80.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12826,
+    "output_tokens": 18751,
+    "reasoning_tokens": 15643,
+    "cost": 0.011538080000000003,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10706
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12826,
+  "output_tokens": 18751,
+  "reasoning_tokens": 15643,
+  "cost": 0.011538080000000003,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 10706
+ },
+ "seconds": 80.3
+}

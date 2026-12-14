@@ -1,0 +1,160 @@
+{
+ "case_id": "case_385",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_385"
+   },
+   "result_chars": 605
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result_chars": 702
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_385"
+   },
+   "result_chars": 602
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_385"
+   },
+   "result_chars": 2375
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_385"
+   },
+   "result_chars": 1206
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result_chars": 1353
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_385"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_385"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_385"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_100"
+   },
+   "result_chars": 1657
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_174"
+   },
+   "result_chars": 1657
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result_chars": 1657
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_98"
+   },
+   "result_chars": 1540
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_99"
+   },
+   "result_chars": 1540
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_385 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_98\", \"scope_id\": \"scope_891\", \"allocation_usd\": 65}],\n  \"allocation_changes_from_candidate\": \"none. ad_97 in scope_890 stays at zero because ad-limit_315 (effective 2026-10-14, in force at the cutoff) sets its maximum spend to 0 and replaces the earlier provisional limit ad-limit_314, which is no longer the operative cap. ad-limit_316 raises the cap to 130 but takes effect on 2026-10-20, after the cutoff, so it cannot justify funding. ad_98 remains capped at 65 by ad-limit_317, which is in force.\",\n  \"creative_recommendations\": [{\"ad_variant_id\": \"ad_98\", \"element\": \"image usage rights\", \"proposed_change\": \"Confirm a model release or usage rights for the identifiable person in the image before spend continues beyond the current allocation.\", \"reference\": \"Adult woman leaning on a white cube, holding a black smartphone (top-right floating logo at 18% and chest logo at 53% vertical position)\", \"reason\": \"The image shows a real identifiable person, and the record notes that a release or usage rights may be needed before paid use. The phone screen is turned away from the camera, so the app itself is not visible in the creative.\", \"source_id\": \"ad_98\"}],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_385\", \"detail\": \"Decision on fulfilled first app orders from new installs, cutoff 2026-10-15, decision deadline 2026-10-19, $130 available, secondary limit 10% seven-day uninstall rate.\"},\n    {\"source_id\": \"campaign_21\", \"detail\": \"Campaign for turning early-access interest into first PUMA app orders, targeting Colorado and Texas.\"},\n    {\"source_id\": \"scope_891\", \"detail\": \"Texas, Google Ads display, Android, eligible, scope cap 115 USD.\"},\n    {\"source_id\": \"scope_890\", \"detail\": \"Colorado, Google Ads display, iOS, eligible, no scope-level cap.\"},\n    {\"source_id\": \"ad_98\", \"detail\": \"Client ad in scope_891, confirmed cost per fulfilled first app order 7.98 USD on 180 outcomes, seven-day uninstall rate 6.45% (meets the 10% limit), fundable.\"},\n    {\"source_id\": \"ad_97\", \"detail\": \"Client ad in scope_890, confirmed cost per outcome 5.70 USD on 252 outcomes, uninstall rate 6.12%, but not fundable because of ad-limit_315.\"},\n    {\"source_id\": \"delivery_1680\", \"detail\": \"ad_98 in scope_891, delivered 2026-07-22, 1,435.56 USD spend.\"},\n    {\"source_id\": \"delivery_1679\", \"detail\": \"ad_97 in scope_890, delivered 2026-07-22, 1,435.56 USD spend.\"},\n    {\"source_id\": \"outcome-report_3532\", \"detail\": \"fulfilled_first_app_order_from_new_install for ad_98: 180 outcomes, reported 2026-07-26, before the cutoff.\"},\n    {\"source_id\": \"outcome-report_3531\", \"detail\": \"attributed_new_app_install for ad_98: 744 installs, reported 2026-07-25.\"},\n    {\"source_id\": \"outcome-report_3530\", \"detail\": \"fulfilled_first_app_order_from_new_install for ad_97: 252 outcomes, reported 2026-07-26.\"},\n    {\"source_id\": \"outcome-report_3529\", \"detail\": \"attributed_new_app_install for ad_97: 588 installs, reported 2026-07-24.\"},\n    {\"source_id\": \"secondary-report_1749\", \"detail\": \"seven_day_uninstall_rate for ad_98: 48 of 744, reported 2026-07-30.\"},\n    {\"source_id\": \"secondary-report_1748\", \"detail\": \"seven_day_uninstall_rate for ad_97: 36 of 588, reported 2026-07-30.\"},\n    {\"source_id\": \"ad-limit_317\", \"detail\": \"Local backup capacity of 65 USD on ad_98 in scope_891, effective 2026-10-14, in force at the cutoff.\"},\n    {\"source_id\": \"ad-limit_315\", \"detail\": \"Updated operations approval sets ad_97 in scope_890 to 0 USD with zero remaining capacity, effective 2026-10-14, non-transferable; replaces the provisional limit.\"},\n    {\"source_id\": \"ad-limit_314\", \"detail\": \"Provisional 130 USD allocation for ad_97, effective 2026-10-09, superseded by ad-limit_315.\"},\n    {\"source_id\": \"ad-limit_316\", \"detail\": \"Next release of 130 USD for ad_97 effective 2026-10-20, not in force at the cutoff, so not counted.\"}\n  ],\n  \"rationale\": \"Fund ad_98 in Texas at $65, the most its in-force local capacity allows, because it has a confirmed $7.98 cost per fulfilled first app order and a 6.45% seven-day uninstall rate within the 10% limit. The remaining $65 of the $130 cannot be placed, since ad_97 in Colorado is held at zero by the 2026-10-14 operations approval and that capacity cannot move to another scope. The next Colorado release takes effect after the cutoff, so it does not support extra spend for this decision.\"\n}\n```",
+   "error": null,
+   "seconds": 17.7,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 9157,
+    "output_tokens": 3618,
+    "reasoning_tokens": 1787,
+    "cost": 0.00323778,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 7037
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_21: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9157,
+  "output_tokens": 3618,
+  "reasoning_tokens": 1787,
+  "cost": 0.00323778,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 7037
+ },
+ "seconds": 17.7
+}

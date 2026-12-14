@@ -1,0 +1,158 @@
+{
+ "case_id": "case_399",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_399"
+   },
+   "result_chars": 666
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 727
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_399"
+   },
+   "result_chars": 608
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_399"
+   },
+   "result_chars": 3014
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_399"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 1475
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_399"
+   },
+   "result_chars": 2446
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_399"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_399"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result_chars": 1429
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_125"
+   },
+   "result_chars": 1429
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_126"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_182"
+   },
+   "result_chars": 1429
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_399 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_123\", \"scope_id\": \"scope_233\", \"allocation_usd\": 155.0}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\"status\": \"analyzed\", \"comparison_id\": \"ab-test_399\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Opening line added to the caption: arm_01 uses 'Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal…' and arm_02 uses 'Check availability for the Coastal Collection open earbuds first.'\"], \"held_fixed\": [\"Audience eligibility\", \"Instagram feed placement\", \"Delivery date (2026-06-05)\", \"Media asset\", \"Offer\", \"Original body copy\", \"CTA label 'Shop Now'\", \"Total arm spend ($373.40)\"], \"finding\": \"Arm_02 (delivery_685, ad_182) produced 110 retained eligible Coastal Collection orders and $4,246.60 net value, against 65 orders and $2,356.60 for arm_01 (delivery_684, ad_123). Because the copy line is the only change, the lift can be credited to the opening line. Arm_01 is the only arm with a confirmed return rate, at 6.61% (16 of 242), which meets the 8.0% limit. Arm_02's return rate is still pending and settles on 2026-06-24, after the 2026-06-23 decision deadline, so arm_02 cannot yet be shown to meet the limit and cannot be funded.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_399\", \"detail\": \"Net value from retained eligible Coastal Collection orders is the objective. The return-rate limit is 8.0% or lower. Decision deadline is 2026-06-23 and evidence cutoff is 2026-06-20. Budget is $155.\"},\n    {\"source_id\": \"scope_233\", \"detail\": \"New York, Instagram feed, eligible, scope cap $155.00 (the entire budget).\"},\n    {\"source_id\": \"scope_234\", \"detail\": \"Massachusetts, not eligible, so no funding applies there.\"},\n    {\"source_id\": \"ad_123\", \"detail\": \"Client ad, 'Check availability for Bose Sport Open Earbuds' copy with Shop Now CTA. Funded at $155 in scope_233 on confirmed primary and secondary results.\"},\n    {\"source_id\": \"ad_182\", \"detail\": \"Client ad, the arm_02 treatment with the new opening line. Not fundable because its secondary result is pending (meets_limit null).\"},\n    {\"source_id\": \"ad_124\", \"detail\": \"Client ad in scope_234, which is not eligible, so it is not fundable there.\"},\n    {\"source_id\": \"delivery_684\", \"detail\": \"Arm_01 delivery on 2026-06-05 in scope_233: $373.40 spend, 29,722 impressions.\"},\n    {\"source_id\": \"delivery_685\", \"detail\": \"Arm_02 delivery on 2026-06-05 in scope_233: $373.40 spend, 29,722 impressions.\"},\n    {\"source_id\": \"delivery_686\", \"detail\": \"Delivery for ad_124 in scope_234 on 2026-06-05, which is outside the eligible scope.\"},\n    {\"source_id\": \"ab-test_399\", \"detail\": \"Completed comparison (2026-06-18) testing an added opening line in the copy, with the rest of the ad held fixed.\"},\n    {\"source_id\": \"arm_01\", \"detail\": \"Control arm with ad_123: 65 qualifying outcomes, net value $2,356.60, return rate 6.61% (meets limit).\"},\n    {\"source_id\": \"arm_02\", \"detail\": \"Treatment arm with ad_182: 110 qualifying outcomes, net value $4,246.60, return rate pending.\"},\n    {\"source_id\": \"outcome-report_1424\", \"detail\": \"Retained eligible Coastal Collection order count of 65 for ad_123, reported 2026-06-16.\"},\n    {\"source_id\": \"outcome-report_1426\", \"detail\": \"Retained eligible Coastal Collection order count of 110 for ad_182, reported 2026-06-16.\"},\n    {\"source_id\": \"secondary-report_780\", \"detail\": \"Return rate for ad_123: 16 returns out of 242 orders (6.61%), 7-day window, reported 2026-06-19.\"},\n    {\"source_id\": \"secondary-report_781\", \"detail\": \"Return rate for ad_182 with 279 orders in the denominator. Numerator not reported. Settles on 2026-06-24, after the decision deadline.\"}\n  ],\n  \"rationale\": \"The funded ad, ad_123 in New York, keeps the full $155 budget on a confirmed net value of $2,356.60 and a 6.61% return rate, which meets the 8.0% limit. The opening-line edit in ad_182 produced higher net value and more retained orders, but its return-rate result settles on 2026-06-24, after the 2026-06-23 deadline. The team therefore cannot apply the edit in New York before the next flight on the current evidence, and should revisit it once that return-rate result is confirmed.\"\n}\n```",
+   "error": null,
+   "seconds": 18.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 8826,
+    "output_tokens": 3763,
+    "reasoning_tokens": 2004,
+    "cost": 0.00324408,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 6706
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8826,
+  "output_tokens": 3763,
+  "reasoning_tokens": 2004,
+  "cost": 0.00324408,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 6706
+ },
+ "seconds": 18.4
+}

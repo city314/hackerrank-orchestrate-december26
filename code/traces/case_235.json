@@ -1,0 +1,166 @@
+{
+ "case_id": "case_235",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_235"
+   },
+   "result_chars": 757
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result_chars": 753
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_235"
+   },
+   "result_chars": 599
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_235"
+   },
+   "result_chars": 3328
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_235"
+   },
+   "result_chars": 272
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result_chars": 1974
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_235"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_235"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_235"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_160"
+   },
+   "result_chars": 2246
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_161"
+   },
+   "result_chars": 2246
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result_chars": 2246
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "result_chars": 2647
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_56"
+   },
+   "result_chars": 2246
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_57"
+   },
+   "result_chars": 2647
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_235 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_55\", \"scope_id\": \"scope_442\", \"allocation_usd\": 65}],\n  \"allocation_changes_from_candidate\": \"none; the $65 ad limit in force at the cutoff (ad-limit_94, effective 2026-01-12) caps ad_55 in scope_442, and no scope cap applies.\",\n  \"creative_recommendations\": [{\"ad_variant_id\": \"ad_54\", \"element\": \"image dashboard figures\", \"proposed_change\": \"Keep the image unchanged for the current cohort. Before any reuse, verify the $884K, $598,400 and 984M figures or replace them with clearly labelled sample data, and confirm clearance for the Claude-style Opus 4.6 mark.\", \"reference\": \"Image: '$598,400' Claude Opus 4.6 dashboard value and '984M' stat\", \"reason\": \"The figures are unverified, the image shows no call to action, and the subhead's 'where available' is the only qualifier on the team, project or key claim. Any revision decision should wait for the ad_54 primary result, which has not settled.\", \"source_id\": \"ad_54\"}],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_235\", \"detail\": \"Cutoff 2026-01-13, decision deadline 2026-01-17; success event is attended qualified Token Spend Management demo, with a secondary no-show limit of 20% or lower.\"},\n    {\"source_id\": \"scope_442\", \"detail\": \"Eligible US Northeast Facebook feed scope with no scope-level cap; the only fundable scope in this case.\"},\n    {\"source_id\": \"scope_443\", \"detail\": \"West Coast scope marked ineligible, so ad_54 results there cannot be funded.\"},\n    {\"source_id\": \"ad-limit_94\", \"detail\": \"ad_55 in scope_442 capped at $65.00, effective 2026-01-12 and in force at the cutoff.\"},\n    {\"source_id\": \"ad_55\", \"detail\": \"Copy 'Give Finance a clearer view of connected AI spend across supported providers' with CTA 'Request a demo'.\"},\n    {\"source_id\": \"outcome-report_2025\", \"detail\": \"Confirmed 50 attended qualified Token Spend Management demos for ad_55 in scope_442, reported 2026-01-07; primary cost per outcome $9.86.\"},\n    {\"source_id\": \"secondary-report_1056\", \"detail\": \"ad_55 no-show rate 18.06% (52 of 288 booked demos) over a 3-day window, within the 20% limit.\"},\n    {\"source_id\": \"delivery_987\", \"detail\": \"ad_55 delivery on 2025-12-30 with $493.10 spend.\"},\n    {\"source_id\": \"ad_54\", \"detail\": \"Copy 'Need to know which teams own your AI spend?' with CTA 'Learn More'; scope_442 primary result pending.\"},\n    {\"source_id\": \"outcome-report_2026\", \"detail\": \"ad_54 attended qualified demo report in scope_442 reported 2026-01-10 and settling 2026-01-18, after the cutoff; qualification review still open, so no settled count yet.\"},\n    {\"source_id\": \"outcome-report_2030\", \"detail\": \"Dashboard display count of 0 reported 2026-01-13; a placeholder that does not control the decision.\"},\n    {\"source_id\": \"secondary-report_1055\", \"detail\": \"ad_54 no-show rate 17.65% (30 of 170 booked demos) in scope_442, within the 20% limit, but not enough to fund while the primary result is pending.\"},\n    {\"source_id\": \"delivery_986\", \"detail\": \"ad_54 delivery in scope_442 on 2025-12-30 with $415.25 spend.\"}\n  ],\n  \"rationale\": \"I recommend committing $65 now to ad_55 in the US Northeast scope, which has 50 confirmed attended qualified demos at $9.86 each and an 18.06% no-show rate within the 20% limit; the $65 ad ceiling is the binding constraint, so the rest of the budget stays unallocated. ad_54 in the same scope cannot be judged yet because its outcome report settles on 2026-01-18, after the cutoff, and the dashboard count of 0 is only a placeholder, so I do not recommend revising the creative or launching a follow-up test at this point. I would revisit ad_54 once its attendance result settles, and make any creative or test decision then.\"\n}\n```",
+   "error": null,
+   "seconds": 21.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12305,
+    "output_tokens": 4516,
+    "reasoning_tokens": 3027,
+    "cost": 0.00431638,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10185
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12305,
+  "output_tokens": 4516,
+  "reasoning_tokens": 3027,
+  "cost": 0.00431638,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 10185
+ },
+ "seconds": 21.4
+}

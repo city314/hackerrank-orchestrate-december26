@@ -1,0 +1,182 @@
+{
+ "case_id": "case_246",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_246"
+   },
+   "result_chars": 1102
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 719
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_246"
+   },
+   "result_chars": 636
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_246"
+   },
+   "result_chars": 3732
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_246"
+   },
+   "result_chars": 2076
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 2487
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_246"
+   },
+   "result_chars": 2414
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_246"
+   },
+   "result_chars": 1622
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_246"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result_chars": 2997
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_137"
+   },
+   "result_chars": 2997
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_138"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_185"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_186"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_206"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_207"
+   },
+   "result_chars": 2997
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_246 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [],\n  \"allocation_changes_from_candidate\": \"Removed the $125 set for ad_207 in scope_1190. The current signed handoff (ad-limit_856) requires the dialogue teaser's green-sweater discussion shot with the laptop out of frame. The footage that played in delivery_2114 from 00:00 to 00:03 (video-segment_591 to video-segment_593) shows the presenter sitting at an open laptop, which matches the superseded work-session spec in ad-limit_853. ad_206 carries the same requirement under ad-limit_855, and no record confirms its played footage against it. The $125 stays unallocated until the account confirms that the footage playing in this placement is cleared.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_207\",\n      \"element\": \"video opening\",\n      \"proposed_change\": \"Replace the open-laptop talking-head opening with the green-sweater discussion shot, with the laptop out of frame, as the signed dialogue teaser slot requires. Keep the current copy and the Sign Up CTA.\",\n      \"reference\": \"00:00-00:03\",\n      \"reason\": \"The 00:00-00:03 opening that viewers saw shows the presenter at an open laptop, which the current handoff excludes for this slot. The reported segments stop at 00:03 and show no product or CTA, and the product first appears at 00:22.\",\n      \"source_id\": \"ad-limit_856\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_246\",\n      \"arms\": [\"arm_01 (ad_207, delivery_2114)\", \"arm_02 (ad_206, delivery_2113)\"],\n      \"varied\": [\"Presentation of the video\", \"CTA: Sign Up in arm_01 versus Open the starter exercise in arm_02\"],\n      \"held_fixed\": [\"Eligible randomized audience\", \"Placement in scope_1190\", \"Delivery dates\", \"Qualifying cohort\", \"Offer and destination\"],\n      \"finding\": \"arm_01 produced 42 confirmed outcomes at $11.27 per outcome and a 8.70% first exercise test failure rate (36 of 414). arm_02 produced 31 outcomes at $15.26 and 8.96% (36 of 402). Both arms meet the 12.0% limit. Because the presentation and the CTA both changed, the lift cannot be credited to either element alone, so the full ads should be compared. The winning arm's opening shows an open laptop, which the current signed handoff does not clear for this slot, so it cannot be rolled out as delivered.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Current opening: presenter at an open laptop (00:00-00:03)\",\n        \"Revised opening: green-sweater discussion shot with the laptop out of frame\"\n      ],\n      \"varied\": [\"The opening shot, meaning the presenter's setting and whether the laptop is in frame\"],\n      \"held_fixed\": [\"Remaining shots after 00:03\", \"Copy: Open the assigned starter repository, run the tests, then submit your first review.\", \"Sign Up CTA\", \"Audience and placement in scope_1190\", \"LinkedIn feed delivery and dates\"],\n      \"decision_rule\": \"Switch scope_1190 to the revised opening only if its first_exercise_test_failure_rate is at or below 12.0% and its cost_per_outcome is at or below the $11.27 seen for ad_207 in ab-test_246. If the revised opening does not meet both, keep the scope unfunded.\",\n      \"fits_deadline\": false,\n      \"timing_basis\": \"The decision deadline is 2026-10-11, three days after the 2026-10-08 cutoff. In the existing test, delivery started 2026-09-18, the secondary report came 2026-10-01 and the final outcome report came 2026-10-08, about 20 days after delivery began. A new arm cannot be delivered, reported and read by 2026-10-11.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_246\", \"detail\": \"Success event is the first submitted review of a passing agent change, with a 12.0% limit on first exercise test failure rate; budget is USD 125; decision deadline 2026-10-11.\"},\n    {\"source_id\": \"scope_1190\", \"detail\": \"The only eligible scope (US Northeast, LinkedIn feed, no scope cap).\"},\n    {\"source_id\": \"scope_1191\", \"detail\": \"Not eligible (eligible: 0), so ad_137 in this scope cannot be funded.\"},\n    {\"source_id\": \"delivery_2114\", \"detail\": \"Delivery of ad_207 on 2026-09-18 with 8,375 video starts and USD 473.16 spend.\"},\n    {\"source_id\": \"delivery_2113\", \"detail\": \"Delivery of ad_206 on 2026-09-18 with 7,363 video starts and USD 473.16 spend.\"},\n    {\"source_id\": \"outcome-report_5247\", \"detail\": \"Final attributed outcome for ad_207 at 42 first submitted reviews, reported 2026-10-08.\"},\n    {\"source_id\": \"outcome-report_5246\", \"detail\": \"Final attributed outcome for ad_206 at 31 first submitted reviews, reported 2026-10-08.\"},\n    {\"source_id\": \"secondary-report_2162\", \"detail\": \"ad_207 first exercise test failure rate of 36 of 414, reported 2026-09-30.\"},\n    {\"source_id\": \"secondary-report_2161\", \"detail\": \"ad_206 first exercise test failure rate of 36 of 402, reported 2026-10-01.\"},\n    {\"source_id\": \"ad-limit_856\", \"detail\": \"Current signed handoff (in force, effective 2026-10-07) requiring the green-sweater shot with the laptop out of frame and applying to the footage that played; max spend USD 125 for ad_207.\"},\n    {\"source_id\": \"ad-limit_853\", \"detail\": \"Superseded preliminary spec requiring an open laptop for the work-session slot; ad_207 played footage matches this version.\"},\n    {\"source_id\": \"ad-limit_855\", \"detail\": \"Same current handoff requirement applied to ad_206; max spend USD 125 in scope_1190.\"},\n    {\"source_id\": \"ab-test_246\", \"detail\": \"Completed comparison of ad_207 versus ad_206 in scope_1190; ad_207 at USD 11.27 per outcome versus USD 15.26, both meeting the secondary limit.\"},\n    {\"source_id\": \"video-segment_591\", \"detail\": \"ad_207 playbacks of 8,375 at 0 ms, 6,616 at 960 ms, with no product or CTA shown in 0-960 ms.\"},\n    {\"source_id\": \"video-segment_593\", \"detail\": \"ad_207 playbacks of 4,606 remaining at 3,000 ms, the end of the reported window (no product or CTA shown).\"},\n    {\"source_id\": \"video-segment_594\", \"detail\": \"ad_206 first reported segment with 7,363 playbacks at 0 ms and 21 CTA clicks in 0-933 ms.\"}\n  ],\n  \"rationale\": \"No fundable ad can be cleared to go live today, so the full $125 stays unallocated rather than going to footage that does not match the current signed slot. The winning ad_207 test arm does show a better cost per outcome (USD 11.27 versus USD 15.26) and meets the 12.0% limit, but its opening shows an open laptop that the current handoff excludes. The follow-up test on a laptop-out-of-frame opening can show whether the cleared version holds the same result, but it cannot be read before the 2026-10-11 deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 67.3,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 13138,
+    "output_tokens": 14817,
+    "reasoning_tokens": 12223,
+    "cost": 0.00963348,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 11018
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13138,
+  "output_tokens": 14817,
+  "reasoning_tokens": 12223,
+  "cost": 0.00963348,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 11018
+ },
+ "seconds": 67.3
+}

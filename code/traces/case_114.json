@@ -1,0 +1,174 @@
+{
+ "case_id": "case_114",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_114"
+   },
+   "result_chars": 667
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result_chars": 657
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_114"
+   },
+   "result_chars": 312
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_114"
+   },
+   "result_chars": 2613
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_114"
+   },
+   "result_chars": 272
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result_chars": 2077
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_114"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_114"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_114"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_170"
+   },
+   "result_chars": 3003
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_220"
+   },
+   "result_chars": 3700
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_221"
+   },
+   "result_chars": 3003
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_81"
+   },
+   "result_chars": 3003
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_82"
+   },
+   "result_chars": 3700
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_83"
+   },
+   "result_chars": 3003
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_84"
+   },
+   "result_chars": 3700
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_114 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_81\", \"scope_id\": \"scope_372\", \"allocation_usd\": 160}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_114\", \"detail\": \"Question asks whether the last $160 can be committed today for fulfilled first grocery orders, with at least 10 confirmed outcomes required before funding an unproven option; evidence cutoff 2026-07-01.\"},\n    {\"source_id\": \"scope_372\", \"detail\": \"Eligible Atlanta Instagram Reels scope aimed at new grocery customers who opened the delivery postcode checker, with a scope cap of $160.\"},\n    {\"source_id\": \"outcome-report_1783\", \"detail\": \"ad_81 shows 21 final unique fulfilled eligible first grocery orders after reconciliation, reported 2026-07-01 with the success-event definition.\"},\n    {\"source_id\": \"outcome-report_1782\", \"detail\": \"ad_81 interim fulfilled-order report dated 2026-06-28 with no count; qualification review still open, settling 2026-06-30 and superseded by outcome-report_1783.\"},\n    {\"source_id\": \"secondary-report_949\", \"detail\": \"ad_81 substitution rate of 6 of 76 (7.89%) over a 3-day window, reported 2026-06-24, under the 10% limit.\"},\n    {\"source_id\": \"delivery_880\", \"detail\": \"ad_81 delivery on 2026-06-20 with $114.08 spend, 8,027 impressions and 139 clicks.\"},\n    {\"source_id\": \"outcome-report_1781\", \"detail\": \"ad_82 shows 12 fulfilled eligible first grocery orders, reported 2026-06-24, at $9.51 per outcome; not funded because the budget is used by the more efficient ad_81.\"},\n    {\"source_id\": \"secondary-report_950\", \"detail\": \"ad_82 substitution rate of 7 of 93 (7.53%), within the 10% limit.\"},\n    {\"source_id\": \"ad-limit_80\", \"detail\": \"$80 ceiling on ad_82 in scope_372, in force at the cutoff; it does not restrict ad_81, which has no ad-specific limit.\"},\n    {\"source_id\": \"ad_81\", \"detail\": \"Client video ad with copy 'Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.' and a Shop Now CTA.\"}\n  ],\n  \"rationale\": \"Yes, you can commit the full $160 today to ad_81 in the Atlanta Instagram Reels scope. It has 21 confirmed fulfilled first grocery orders at $5.43 each, and its substitution rate of 7.89% (6 of 76) is within the 10% limit. Only the Atlanta scope is open for funding, and this allocation uses the whole remaining budget with nothing left unallocated.\"\n}\n```",
+   "error": null,
+   "seconds": 17.0,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 15908,
+    "output_tokens": 3308,
+    "reasoning_tokens": 2299,
+    "cost": 0.00443298,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 13788
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 15908,
+  "output_tokens": 3308,
+  "reasoning_tokens": 2299,
+  "cost": 0.00443298,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 13788
+ },
+ "seconds": 17.0
+}

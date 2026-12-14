@@ -1,0 +1,160 @@
+{
+ "case_id": "case_158",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_158"
+   },
+   "result_chars": 946
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 727
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_158"
+   },
+   "result_chars": 319
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_158"
+   },
+   "result_chars": 2351
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_158"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 1475
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_158"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_158"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_158"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result_chars": 1429
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_125"
+   },
+   "result_chars": 1429
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_126"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_182"
+   },
+   "result_chars": 1429
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_158 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_123\", \"scope_id\": \"scope_1387\", \"allocation_usd\": 155}],\n  \"allocation_changes_from_candidate\": \"none. At the same $996.93 spend, ad_123 produced 220 retained eligible orders against 176 for ad_124, so its volume outweighs ad_124's $3 higher per-unit terms (outcome-report_5002 and outcome-report_5004).\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_158\", \"detail\": \"Question sets a $155 block, a net-value objective, the retained eligible Coastal Collection order as the success event, and an 8% return-rate limit (<=).\"},\n    {\"source_id\": \"campaign_26\", \"detail\": \"Brief names New York and Massachusetts; only the New York scope (scope_1387) is eligible in the evidence.\"},\n    {\"source_id\": \"scope_1387\", \"detail\": \"Eligible New York Instagram Stories scope with a $155 scope cap, which fits the full block.\"},\n    {\"source_id\": \"ad_123\", \"detail\": \"Campaign ad Sport Open Earbuds: 220 retained eligible orders, return rate 5.13% (44 of 858), meets the 8% limit.\"},\n    {\"source_id\": \"ad_124\", \"detail\": \"Campaign ad QuietComfort Headphones: 176 retained eligible orders, return rate 4.17% (30 of 720), meets the 8% limit.\"},\n    {\"source_id\": \"delivery_2383\", \"detail\": \"ad_123 delivery on 2026-05-31 with $996.93 spend.\"},\n    {\"source_id\": \"delivery_2384\", \"detail\": \"ad_124 delivery on 2026-05-31 with $996.93 spend.\"},\n    {\"source_id\": \"outcome-report_5002\", \"detail\": \"ad_123 retained eligible Coastal Collection orders: 220, reported 2026-06-08.\"},\n    {\"source_id\": \"outcome-report_5004\", \"detail\": \"ad_124 retained eligible Coastal Collection orders: 176, reported 2026-06-08.\"},\n    {\"source_id\": \"secondary-report_2394\", \"detail\": \"ad_123 coastal_collection_return_rate 44 of 858 over a 7-day window, reported 2026-06-09.\"},\n    {\"source_id\": \"secondary-report_2395\", \"detail\": \"ad_124 coastal_collection_return_rate 30 of 720 over a 7-day window, reported 2026-06-10.\"}\n  ],\n  \"rationale\": \"Ad_123 should keep the full $155 in scope_1387, because at equal spend it produced 220 retained eligible orders versus 176 for ad_124, and that volume outweighs ad_124's $25 per-unit terms against $22 for ad_123. Both ads meet the 8% return-rate limit (5.13% and 4.17%), so the block is fully allocated with nothing held back. The $22 and $25 terms you quoted do not match a published limit record in our file, so please confirm them before the 2026-06-20 deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 29.8,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 7464,
+    "output_tokens": 6294,
+    "reasoning_tokens": 5248,
+    "cost": 0.00423718,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 5344
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_26: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7464,
+  "output_tokens": 6294,
+  "reasoning_tokens": 5248,
+  "cost": 0.00423718,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 5344
+ },
+ "seconds": 29.8
+}

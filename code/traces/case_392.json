@@ -1,0 +1,184 @@
+{
+ "case_id": "case_392",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_392"
+   },
+   "result_chars": 1071
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 1025
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_392"
+   },
+   "result_chars": 597
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_392"
+   },
+   "result_chars": 2329
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_392"
+   },
+   "result_chars": 1099
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 2509
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_392"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_392"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_392"
+   },
+   "result_chars": 455
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_149"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_150"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_210"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_211"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_26"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_27"
+   },
+   "result_chars": 2267
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_392 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_24\", \"scope_id\": \"scope_1421\", \"allocation_usd\": 80},\n    {\"ad_variant_id\": \"ad_25\", \"scope_id\": \"scope_1422\", \"allocation_usd\": 45}\n  ],\n  \"allocation_changes_from_candidate\": \"Reduced ad_25 in scope_1422 from $60 to $45 so that ad_24 and ad_25 together stay within the $125 shared cap published and effective 2026-02-17 (case_392). The earlier $148 shared cap from 2026-02-11 is superseded. ad_24 stays at $80, the ad limit in force under ad-limit_566.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_25\", \"element\": \"headline and subhead\", \"proposed_change\": \"Name a finance-specific example in the headline or subhead, such as a bank or payments API ownership case, instead of the generic 'A faster way to tame API sprawl.' and 'Platform engineering tips for a growing API footprint.'\", \"reference\": \"headline at 29.2% vertical position; subhead at 57.5%\", \"reason\": \"The finance focus appears in the brochure title ('Platform Engineering for Financial Services') at 55.0% and in the ad copy, but the headline and subhead are generic, so the finance edition is not clear at a glance. This is the element the proposed comparison tests.\", \"source_id\": \"ad_25\"},\n    {\"ad_variant_id\": \"ad_25\", \"element\": \"headline claim\", \"proposed_change\": \"Give a stated basis for 'A faster way to tame API sprawl.' or replace it with a line that makes no speed claim before the comparison runs.\", \"reference\": \"headline 'A faster way to tame API sprawl.' at 29.2%\", \"reason\": \"The speed claim has no visible basis, and an unsubstantiated claim could weaken the test or create a compliance problem.\", \"source_id\": \"ad_25\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"Current ad_25 copy: generic headline and subhead on the FinServ brochure image\", \"Same brochure image with a headline and subhead that name a finance-specific example\"], \"varied\": [\"Headline and subhead wording (finance-specific example versus generic)\"], \"held_fixed\": [\"FinServ brochure image\", \"'Download' CTA\", \"scope_1422 audience, placement and device\", \"ad_25 budget and ad limit\", \"FinServ guide landing destination\"], \"decision_rule\": \"Switch scope_1422 to the finance-example arm only if its cost per unique confirmed intended guide download is lower than the current arm's and its failed_guide_delivery_rate is at or below 8.0%. Otherwise keep the current copy.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_392\", \"detail\": \"Client states a $125 shared cap for ad_24 and ad_25 effective 2026-02-17 (superseding $148 from 2026-02-11), $140 remaining, the test awaiting approval, and a 2026-02-21 decision deadline.\"},\n    {\"source_id\": \"campaign_05\", \"detail\": \"Primary metric is cost per unique confirmed guide download; qualifying outcome is a confirmed intended download within 48 hours; secondary limit is failed guide delivery at or below 8%.\"},\n    {\"source_id\": \"scope_1421\", \"detail\": \"US LinkedIn feed scope, eligible, scope cap $115, hosts ad_24.\"},\n    {\"source_id\": \"scope_1422\", \"detail\": \"Canada LinkedIn feed scope, eligible, scope cap $140, hosts ad_25.\"},\n    {\"source_id\": \"ad-limit_566\", \"detail\": \"ad_24 in scope_1421 limited to $80, effective 2026-02-17 as the current signed spend clearance, in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_565\", \"detail\": \"Earlier provisional $92 limit for ad_24 in scope_1421 from 2026-02-11, superseded by ad-limit_566.\"},\n    {\"source_id\": \"ad-limit_567\", \"detail\": \"ad_25 in scope_1422 limited to $60 effective 2026-02-17, in force at cutoff; the $125 shared cap is the binding constraint on the pair.\"},\n    {\"source_id\": \"ad-limit_568\", \"detail\": \"$140 limit effective 2026-02-22, not in force at cutoff and after the decision deadline; not used.\"},\n    {\"source_id\": \"delivery_2426\", \"detail\": \"ad_24 delivery on 2025-09-27, the only confirmed delivery record for this ad.\"},\n    {\"source_id\": \"delivery_2427\", \"detail\": \"ad_25 delivery on 2025-09-27, the only confirmed delivery record for this ad.\"},\n    {\"source_id\": \"outcome-report_5088\", \"detail\": \"ad_24 recorded 140 unique confirmed intended guide downloads, reported 2025-09-30.\"},\n    {\"source_id\": \"outcome-report_5090\", \"detail\": \"ad_25 recorded 98 unique confirmed intended guide downloads, reported 2025-09-30.\"},\n    {\"source_id\": \"secondary-report_2437\", \"detail\": \"ad_24 failed guide delivery rate of 4.6% (16 of 348), within the 8% limit.\"},\n    {\"source_id\": \"secondary-report_2438\", \"detail\": \"ad_25 failed guide delivery rate of 5.68% (30 of 528), within the 8% limit.\"},\n    {\"source_id\": \"ad_24\", \"detail\": \"US ad copy 'Teams building the same API twice? Download Postman's platform engineering guide'; general guide artwork.\"},\n    {\"source_id\": \"ad_25\", \"detail\": \"Canada FinServ ad copy 'Building APIs in financial services?'; brochure title targets financial services while headline and subhead stay generic.\"}\n  ],\n  \"rationale\": \"Next week's spend can total $125 under the shared cap in force from 2026-02-17: $80 for ad_24 in the US and $45 for ad_25 in Canada, both within their ad limits, scope caps and the 8% failed-delivery limit. The only confirmed outcome evidence comes from September 2025 deliveries, so the cost per download should be treated as historical. Approving the proposed finance-example test before the 2026-02-21 deadline would show whether finance-specific wording helps people recognize the right guide, and the rest of the $140 stays unallocated.\"\n}\n```",
+   "error": null,
+   "seconds": 39.3,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 13574,
+    "output_tokens": 8843,
+    "reasoning_tokens": 6653,
+    "cost": 0.006733680000000001,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 11454
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_05: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13574,
+  "output_tokens": 8843,
+  "reasoning_tokens": 6653,
+  "cost": 0.006733680000000001,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 11454
+ },
+ "seconds": 39.3
+}

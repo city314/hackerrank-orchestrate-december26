@@ -1,0 +1,174 @@
+{
+ "case_id": "case_397",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_397"
+   },
+   "result_chars": 1095
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 708
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_397"
+   },
+   "result_chars": 621
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_397"
+   },
+   "result_chars": 3706
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_397"
+   },
+   "result_chars": 2110
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 1929
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_397"
+   },
+   "result_chars": 2309
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_397"
+   },
+   "result_chars": 1633
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_397"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "result_chars": 2907
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_129"
+   },
+   "result_chars": 2907
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_130"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_183"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_208"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_209"
+   },
+   "result_chars": 2907
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_397 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_209\", \"scope_id\": \"scope_1277\", \"allocation_usd\": 160}],\n  \"allocation_changes_from_candidate\": \"Changed from ad_208 to ad_209. The signed trafficking handoff of 2026-05-06 (ad-limit_873, which covers both trial variants in this placement) requires a legible Salted Caramel Creme wrapper in the opening second. The 15-second cut (ad_208) shows an unlabeled bar in 00:00-00:01 (video-segment_609), and its flavor is not identified until the closing title near 00:11.5. The 2026-05-04 commuter-story limits (ad-limit_869 and ad-limit_871) were superseded by that handoff. ad_209 meets the opening requirement, with the on-screen text 'HERSHEY'S Salted Caramel Creme KING SIZE' in 00:00-00:01 (video-segment_612). It is fundable at a confirmed $10.55 per outcome with a 7.41% substitution rate, and the $160 allocation is within the ad limit (ad-limit_874) and the scope cap.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_208\", \"element\": \"video opening\", \"proposed_change\": \"Do not run the 15-second opening in the flavor-first placement. If it is reused, overlay a legible Salted Caramel Creme wrapper or on-screen flavor name over the bar in the first second.\", \"reference\": \"00:00-00:01\", \"reason\": \"The signed handoff requires a legible Salted Caramel Creme wrapper in the opening second, and this opening shows an unlabeled bar with no on-screen text.\", \"source_id\": \"video-segment_609\"},\n    {\"ad_variant_id\": \"ad_209\", \"element\": \"video opening\", \"proposed_change\": \"Keep the opening as delivered: a hand holding the Salted Caramel Creme bar with the flavor name on screen.\", \"reference\": \"00:00-00:01\", \"reason\": \"This is the element that satisfies the flavor-first placement requirement, and the variant's result is confirmed within the limits.\", \"source_id\": \"video-segment_612\"},\n    {\"ad_variant_id\": \"ad_209\", \"element\": \"video middle section\", \"proposed_change\": \"In the follow-up test, replace the dancing-only shot with a shot in which the Salted Caramel Creme bar is visibly held, keeping the CTA card at the end.\", \"reference\": \"00:02.2-00:03.1\", \"reason\": \"In this window the 6-second cut shows dancing with no product on screen, so the product is not visible while viewers are still watching.\", \"source_id\": \"video-segment_614\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"analyzed\", \"comparison_id\": \"ab-test_397\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Video creative: arm_01 is the 15-second cut (ad_208, delivery_2232); arm_02 is the 6-second cut (ad_209, delivery_2233), with a different opening and length\"], \"held_fixed\": [\"Ad copy, which is identical in both arms\", \"CTA (Shop Now)\", \"Eligible randomized audience\", \"Placement and scope_1277\", \"Delivery dates (2026-04-24)\", \"Qualifying cohort\", \"Offer and destination\"], \"finding\": \"arm_01 (15-second cut) produced a lower cost per retained featured-bar order at $7.84 from 101 outcomes, against $10.55 from 75 outcomes for arm_02 (6-second cut), with the same $791.44 spend. Both arms met the 10% substitution limit (6.52% and 7.41%). The 6-second cut drew more CTA clicks in each of the first three windows (61, 102 and 82, against 47, 79 and 63). Because the two arms also differ in opening, the full ads are compared, not a single element. The 15-second cut is more efficient but its opening second does not show a legible flavor wrapper, which the signed flavor-first handoff requires, so it cannot be used live in this placement. The 6-second cut meets that requirement and is the creative to roll out.\"},\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current 6-second opening (ad_209 as delivered)\", \"6-second cut with a product shot at 00:02.2-00:03.1\"], \"varied\": [\"The shot at 00:02.2-00:03.1: a dancing-only shot is replaced with a shot of the Salted Caramel Creme bar held visibly\"], \"held_fixed\": [\"Opening at 00:00-00:01 with the legible Salted Caramel Creme wrapper and on-screen text\", \"Affogato reveal at 00:01-00:02.2\", \"Copy: 'Check which featured HERSHEY'S Creme Bars are available at a participating retailer.'\", \"Shop Now CTA and CTA card\", \"Audience, scope_1277 placement, offer, destination and budget\"], \"decision_rule\": \"Switch to the variant if its cost per retained featured-bar order is lower than the 10.55 of ad_209 as delivered and its substitution rate stays at or below 10%, with the opening unchanged. Otherwise keep ad_209 as delivered.\", \"fits_deadline\": false, \"timing_basis\": \"The baseline delivery started on 2026-04-24 and its final outcome report settled on 2026-05-07, 13 days after the start. A test started on 2026-05-07 would not have a final outcome before the 2026-05-11 decision deadline, which is four days away. Its result would therefore inform the next retailer promotion, not today's allocation.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_397\", \"detail\": \"Question asks for one creative for the Northeast placement, a $160 budget, a cost-per-retained-featured-bar-order objective, a 10% substitution limit, and a 2026-05-11 decision deadline, with an evidence cutoff of 2026-05-07.\"},\n    {\"source_id\": \"scope_1277\", \"detail\": \"Northeast YouTube in-feed scope, eligible, with a $160 scope cap; the only scope that can be funded.\"},\n    {\"source_id\": \"scope_1278\", \"detail\": \"Midwest scope, not eligible; ad_130 is not funded here.\"},\n    {\"source_id\": \"ad_209\", \"detail\": \"Allocated $160. Primary $10.55 per outcome, confirmed, from 75 outcomes; substitution 7.41% (32/432), meets the 10% limit; fundable.\"},\n    {\"source_id\": \"ad_208\", \"detail\": \"Not allocated. Primary $7.84 per outcome from 101 outcomes; substitution 6.52% (24/368); its opening second does not meet the flavor-first handoff.\"},\n    {\"source_id\": \"ad-limit_873\", \"detail\": \"Signed handoff effective 2026-05-06: flavor-first placement requires a legible Salted Caramel Creme wrapper in the opening second, for both trial variants.\"},\n    {\"source_id\": \"ad-limit_874\", \"detail\": \"Same signed handoff, applied to ad_209: $160 maximum spend, in force at the cutoff.\"},\n    {\"source_id\": \"ad-limit_869\", \"detail\": \"Commuter-story limit for ad_208 effective 2026-05-04, superseded by the signed handoff.\"},\n    {\"source_id\": \"ad-limit_871\", \"detail\": \"Commuter-story limit for ad_209 effective 2026-05-04, superseded by the signed handoff.\"},\n    {\"source_id\": \"outcome-report_5252\", \"detail\": \"Final attributed retained-order count of 101 for ad_208, reported 2026-05-07, deduplicated under the qualifying rule; supersedes the 105 on 2026-05-01 (outcome-report_4691).\"},\n    {\"source_id\": \"outcome-report_5253\", \"detail\": \"Final attributed retained-order count of 75 for ad_209, reported 2026-05-07; supersedes the 105 on 2026-05-01 (outcome-report_4693).\"},\n    {\"source_id\": \"secondary-report_2260\", \"detail\": \"ad_208 substitution rate of 6.52% (24 of 368), 3-day window, reported 2026-05-03.\"},\n    {\"source_id\": \"secondary-report_2261\", \"detail\": \"ad_209 substitution rate of 7.41% (32 of 432), 3-day window, reported 2026-04-29.\"},\n    {\"source_id\": \"delivery_2232\", \"detail\": \"ad_208 delivery on 2026-04-24, $791.44 spend, 15,070 video starts.\"},\n    {\"source_id\": \"delivery_2233\", \"detail\": \"ad_209 delivery on 2026-04-24, $791.44 spend, 15,685 video starts.\"},\n    {\"source_id\": \"delivery_2234\", \"detail\": \"ad_130 delivery in the ineligible Midwest scope; not funded.\"},\n    {\"source_id\": \"ab-test_397\", \"detail\": \"Completed A/B test in scope_1277: 15-second cut (arm_01) at $7.84 per outcome versus 6-second cut (arm_02) at $10.55; copy and CTA held fixed; both arms met the substitution limit.\"},\n    {\"source_id\": \"video-segment_609\", \"detail\": \"15-second cut, 00:00-00:01: 15,070 starts, 47 CTA clicks; no on-screen text in the opening second.\"},\n    {\"source_id\": \"video-segment_610\", \"detail\": \"15-second cut, 00:01-00:02.2: 79 CTA clicks.\"},\n    {\"source_id\": \"video-segment_611\", \"detail\": \"15-second cut, 00:02.2-00:03.1: 63 CTA clicks.\"},\n    {\"source_id\": \"video-segment_612\", \"detail\": \"6-second cut, 00:00-00:01: 15,685 starts, 61 CTA clicks; on-screen text 'HERSHEY'S Salted Caramel Creme KING SIZE' in the opening second.\"},\n    {\"source_id\": \"video-segment_613\", \"detail\": \"6-second cut, 00:01-00:02.2: 102 CTA clicks; Affogato reveal with on-screen text.\"},\n    {\"source_id\": \"video-segment_614\", \"detail\": \"6-second cut, 00:02.2-00:03.1: 82 CTA clicks; dancing shot with no product on screen.\"}\n  ],\n  \"rationale\": \"Fund the 6-second cut (ad_209) with the full $160 in the Northeast scope, because the signed flavor-first handoff requires a legible Salted Caramel Creme wrapper in the opening second, which the 15-second cut does not show, even though the 15-second cut produced a lower cost per retained featured-bar order ($7.84 against $10.55). Both arms meet the 10% substitution limit, and ad_209's result is confirmed and within the spend cap. The proposed follow-up test on the 6-second cut would change only the 00:02.2-00:03.1 shot, but it cannot finish before the 2026-05-11 deadline, so it should guide the next retailer promotion.\"\n}\n```",
+   "error": null,
+   "seconds": 55.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 20520,
+    "output_tokens": 12895,
+    "reasoning_tokens": 9189,
+    "cost": 0.010148879999999999,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 18400
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 20520,
+  "output_tokens": 12895,
+  "reasoning_tokens": 9189,
+  "cost": 0.010148879999999999,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 18400
+ },
+ "seconds": 55.9
+}

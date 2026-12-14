@@ -1,0 +1,224 @@
+{
+ "case_id": "case_383",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_383"
+   },
+   "result_chars": 1077
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result_chars": 673
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_383"
+   },
+   "result_chars": 637
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_383"
+   },
+   "result_chars": 2374
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_383"
+   },
+   "result_chars": 1099
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result_chars": 3840
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_383"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_383"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result_chars": 4568
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_383"
+   },
+   "result_chars": 455
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_171"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_172"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_189"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_190"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_216"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_217"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_86"
+   },
+   "result_chars": 1043
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_87"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result_chars": 1209
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_89"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_90"
+   },
+   "result_chars": 1043
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result_chars": 1496
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_383 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_85\", \"scope_id\": \"scope_1417\", \"allocation_usd\": 70},\n    {\"ad_variant_id\": \"ad_86\", \"scope_id\": \"scope_1418\", \"allocation_usd\": 50}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The $70 for ad_85 matches ad-limit_558, the $70 limit in force since 2026-11-16, which replaces the earlier $82 limit in ad-limit_557. The $50 for ad_86 matches ad-limit_559. Together they use the $120 shared cap effective 2026-11-16, which replaces the $128 cap effective 2026-11-10. The $120 limit for ad_85 in ad-limit_560 takes effect 2026-11-21, after the decision deadline and the cutoff, so it is not used.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"element\": \"headline and image match\",\n      \"proposed_change\": \"Make the opening copy describe the product shown, or replace the image with a home product that fits the line, before the PIN-code test runs.\",\n      \"reference\": \"copy line 'Start with something for your home.'\",\n      \"reason\": \"The image shows a red waist-twisting disc, which does not match the 'something for your home' line. A mismatch like this can produce clicks from people who then find a different product, which is the kind of mismatched click the PIN-code question is about.\",\n      \"source_id\": \"ad_86\"\n    },\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"image logo\",\n      \"proposed_change\": \"Confirm that use of the Nike logo on the chest of the model is cleared for this Flipkart campaign before the next flight, or use an image without a third-party logo.\",\n      \"reference\": \"NIKE logo at 48% vertical position\",\n      \"reason\": \"The image carries a third-party brand mark in a Flipkart ad, and nothing in the record shows that its use has been cleared.\",\n      \"source_id\": \"ad_85\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_86 current copy with the sentence 'Check delivery to your PIN code'\",\n        \"ad_86 copy with that sentence removed, otherwise identical\"\n      ],\n      \"varied\": [\n        \"presence of the PIN-code eligibility sentence in the copy\"\n      ],\n      \"held_fixed\": [\n        \"image, CTA 'Shop Now', Facebook feed placement, scope_1418 audience, Android mobile, language, age band, and the rest of the copy\",\n        \"budget per arm and flight dates\"\n      ],\n      \"decision_rule\": \"Use the arm with the lower cost per first paid delivered eligible app order among arms whose first_order_delivery_failure_rate is at or below 10%. Keep the PIN-code sentence in the copy only if the arm with it is the winner. If neither arm meets the 10% limit, do not scale either arm.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_383\", \"detail\": \"Question asks for the allocation of $120 left and for a test of the second variant; success event is first paid delivered eligible app order; limit is first_order_delivery_failure_rate at or below 10%.\"},\n    {\"source_id\": \"campaign_19\", \"detail\": \"Flipkart first-order campaign in Hyderabad and Pune with a decision deadline of 2026-11-20.\"},\n    {\"source_id\": \"scope_1417\", \"detail\": \"Hyderabad, Facebook feed, mobile iOS, eligible, scope cap $120.\"},\n    {\"source_id\": \"scope_1418\", \"detail\": \"Pune, Facebook feed, mobile Android, eligible, scope cap $120.\"},\n    {\"source_id\": \"ad_85\", \"detail\": \"Client campaign ad in scope_1417; primary cost per outcome 2.12 USD confirmed; delivery failure rate 7.97% meets the limit.\"},\n    {\"source_id\": \"ad_86\", \"detail\": \"Client campaign ad in scope_1418; primary cost per outcome 2.72 USD confirmed; delivery failure rate 7.79% meets the limit.\"},\n    {\"source_id\": \"outcome-report_5080\", \"detail\": \"first_paid_delivered_eligible_app_order count 216 for ad_85 in scope_1417, reported 2026-03-25.\"},\n    {\"source_id\": \"outcome-report_5082\", \"detail\": \"first_paid_delivered_eligible_app_order count 168 for ad_86 in scope_1418, reported 2026-03-25.\"},\n    {\"source_id\": \"secondary-report_2433\", \"detail\": \"first_order_delivery_failure_rate 7.97% (80 of 1004) for ad_85, 3-day window, reported 2026-03-23.\"},\n    {\"source_id\": \"secondary-report_2434\", \"detail\": \"first_order_delivery_failure_rate 7.79% (48 of 616) for ad_86, 3-day window, reported 2026-03-23.\"},\n    {\"source_id\": \"ad-limit_558\", \"detail\": \"ad_85 in scope_1417 limit $70, effective 2026-11-16, in force at cutoff, current signed spend clearance.\"},\n    {\"source_id\": \"ad-limit_557\", \"detail\": \"ad_85 earlier limit $82, effective 2026-11-10, superseded by ad-limit_558.\"},\n    {\"source_id\": \"ad-limit_560\", \"detail\": \"ad_85 limit $120 effective 2026-11-21, not in force at cutoff and after the decision deadline.\"},\n    {\"source_id\": \"ad-limit_559\", \"detail\": \"ad_86 in scope_1418 limit $50, effective 2026-11-16, in force at cutoff, current signed spend clearance.\"},\n    {\"source_id\": \"delivery_2422\", \"detail\": \"ad_85 delivery dated 2026-03-20, spend $456.88, 3839 clicks.\"},\n    {\"source_id\": \"delivery_2423\", \"detail\": \"ad_86 delivery dated 2026-03-20, spend $456.88, 3679 clicks.\"}\n  ],\n  \"rationale\": \"Of the $120 left, $70 goes to ad_85 in Hyderabad and $50 to ad_86 in Pune. Together this uses the $120 shared cap in force since 2026-11-16, stays within each ad's current limit, and both ads have confirmed first-order delivery failure rates under the 10% limit. The PIN-code question is worth testing: a comparison of ad_86 with and without the PIN-code sentence, judged on cost per first paid delivered eligible app order and on delivery failure rate, would show whether stating eligibility reduces mismatched clicks before the offer changes.\"\n}\n```",
+   "error": null,
+   "seconds": 39.3,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 15522,
+    "output_tokens": 8648,
+    "reasoning_tokens": 6378,
+    "cost": 0.00702578,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 13402
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_19: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 15522,
+  "output_tokens": 8648,
+  "reasoning_tokens": 6378,
+  "cost": 0.00702578,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 13402
+ },
+ "seconds": 39.3
+}

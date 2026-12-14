@@ -1,0 +1,166 @@
+{
+ "case_id": "case_188",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_188"
+   },
+   "result_chars": 701
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 701
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_188"
+   },
+   "result_chars": 600
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_188"
+   },
+   "result_chars": 2968
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_188"
+   },
+   "result_chars": 1479
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 3315
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_188"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_188"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_188"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_153"
+   },
+   "result_chars": 7915
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_32"
+   },
+   "result_chars": 4873
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_33"
+   },
+   "result_chars": 7915
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_34"
+   },
+   "result_chars": 1400
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_35"
+   },
+   "result_chars": 4873
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_36"
+   },
+   "result_chars": 7915
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_188 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_34\", \"scope_id\": \"scope_1156\", \"allocation_usd\": 118}\n  ],\n  \"allocation_changes_from_candidate\": \"Removed ad_33 at $150 and funded ad_34 at $118 in scope_1156. ad-limit_665 states that the paid unit accepts exactly one image, and ad_33 is an eight-image carousel. ad_34 is the single hand-held image, and ad-limit_662 (effective 2026-05-14, in force) caps it at $118, which is lower than the earlier $150 limit in ad-limit_661.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_34\", \"element\": \"still image\", \"proposed_change\": \"Keep a real hand holding the dark-red case with the camera cutout visible, and keep the creative as one image.\", \"reference\": \"image 03 (woman holding a burgundy case-wrapped phone; visible camera cutout)\", \"reason\": \"The paid unit accepts exactly one image, and the accepted render shows a real hand holding the dark-red case with the camera cutout kept visible.\", \"source_id\": \"ad-limit_662\"},\n    {\"ad_variant_id\": \"ad_34\", \"element\": \"case colourway\", \"proposed_change\": \"Do not use a cover that shows several colourways. Show one dark-red case only.\", \"reference\": \"image 01 (six cases in navy, black, red, tan and dark blue) is the multi-colour cover to avoid\", \"reason\": \"The multi-colourway cover is not the accepted render for the paid unit.\", \"source_id\": \"ad-limit_662\"},\n    {\"ad_variant_id\": \"ad_34\", \"element\": \"case logo\", \"proposed_change\": \"Make the DA logo mark legible on the case in the new still, for example by framing the case so the mark is larger in frame.\", \"reference\": \"logo mark at 57% vertical position on the case, too small to read\", \"reason\": \"The brand name cannot currently be confirmed from the image, so shoppers may not connect the case to DailyObjects.\", \"source_id\": \"ad_34\"}\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_188\", \"detail\": \"Stack Leatherette question for campaign_07; success is a retained eligible case order; secondary limit is an eligible case return rate of 10% or less; budget $150.\"},\n    {\"source_id\": \"scope_1156\", \"detail\": \"Mumbai, Instagram feed, eligible, scope cap $150.\"},\n    {\"source_id\": \"scope_1157\", \"detail\": \"Delhi NCR, not eligible, so no funding.\"},\n    {\"source_id\": \"delivery_2066\", \"detail\": \"ad_34 in scope_1156 spent $539.52 on 2025-12-30.\"},\n    {\"source_id\": \"outcome-report_4342\", \"detail\": \"ad_34 had 128 retained eligible Stack case orders, reported 2026-01-06, before the cutoff.\"},\n    {\"source_id\": \"secondary-report_2120\", \"detail\": \"ad_34 eligible case return rate was 7.55% (32 of 424) over 7 days, reported 2026-01-06; meets the 10% limit.\"},\n    {\"source_id\": \"ad-limit_662\", \"detail\": \"ad_34 is capped at $118 from 2026-05-14 and in force at cutoff; requires one image with a real hand holding the dark-red case and a visible camera cutout.\"},\n    {\"source_id\": \"ad-limit_661\", \"detail\": \"Earlier ad_34 limit of $150 from 2026-05-11; the later $118 limit applies.\"},\n    {\"source_id\": \"ad-limit_665\", \"detail\": \"ad_33 is covered by the single-image rule (paid unit accepts exactly one image; multi-colourway cover is not accepted); ad_33 is an eight-image carousel, so it is not funded.\"},\n    {\"source_id\": \"ad_33\", \"detail\": \"Eight-image carousel in scope_1156; not funded because it does not match the single-image paid unit.\"}\n  ],\n  \"rationale\": \"We recommend funding the single-image ad_34 in Mumbai at $118, which is the in-force cap for that creative, leaving $32 of the $150 budget unallocated. Its confirmed cost per retained eligible order of $4.21 is backed by 128 retained orders at a 7.55% eligible return rate, within the 10% limit. For any new still, keep one image of a real hand holding the dark-red case with the camera cutout visible and avoid multi-colour covers.\"\n}\n```",
+   "error": null,
+   "seconds": 29.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 22123,
+    "output_tokens": 6088,
+    "reasoning_tokens": 4573,
+    "cost": 0.0070659799999999995,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 20003
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 22123,
+  "output_tokens": 6088,
+  "reasoning_tokens": 4573,
+  "cost": 0.0070659799999999995,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 20003
+ },
+ "seconds": 29.4
+}

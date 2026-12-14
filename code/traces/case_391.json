@@ -1,0 +1,176 @@
+{
+ "case_id": "case_391",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_391"
+   },
+   "result_chars": 1081
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result_chars": 657
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_391"
+   },
+   "result_chars": 624
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_391"
+   },
+   "result_chars": 3639
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_391"
+   },
+   "result_chars": 1984
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result_chars": 2077
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_391"
+   },
+   "result_chars": 2281
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_391"
+   },
+   "result_chars": 1636
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_391"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_170"
+   },
+   "result_chars": 3003
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_220"
+   },
+   "result_chars": 3700
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_221"
+   },
+   "result_chars": 3003
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_81"
+   },
+   "result_chars": 3003
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_82"
+   },
+   "result_chars": 3700
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_83"
+   },
+   "result_chars": 3003
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_84"
+   },
+   "result_chars": 3700
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_391 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_221\", \"scope_id\": \"scope_1275\", \"allocation_usd\": 160}\n  ],\n  \"allocation_changes_from_candidate\": \"The $160 moves from ad_220 to ad_221. The signed meal-planning handoff (ad-limit_940, effective 2026-07-02) clears a playback window only when the shared meal table is visibly on screen. For ad_220, video-segment_618 to video-segment_620 (00:04.9-00:10.5) show a kitchen table with a woman holding a mug, a husband with a green smoothie, and a woman sipping coffee. No shared meal table appears, so ad_220 cannot go live. For ad_221, video-segment_615 to video-segment_617 (00:04.9-00:10.5) show a woman at a food-filled table with kids, which satisfies ad-limit_939. The earlier pantry-restock limits (ad-limit_935 and ad-limit_937) are marked superseded by the signed handoff, so they do not govern this flight.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_221\",\n      \"element\": \"video opening\",\n      \"proposed_change\": \"Keep ad_221 live as delivered today. For the follow-up test, start the edited cut at 00:05.3 on the table scene instead of the porch shot.\",\n      \"reference\": \"00:05.3-00:10.5\",\n      \"reason\": \"The food-filled table with kids is in frame from 00:05.3, and the porch and phone shots before it are not needed to keep the table visible during the played window.\",\n      \"source_id\": \"video-segment_615\"\n    },\n    {\n      \"ad_variant_id\": \"ad_220\",\n      \"element\": \"video footage\",\n      \"proposed_change\": \"Re-cut ad_220 so a shared meal table is on screen across the played window before it is considered for any flight.\",\n      \"reference\": \"00:04.9-00:10.5\",\n      \"reason\": \"The delivered window shows a kitchen table, a husband and a coffee mug, with no shared meal table, so it does not meet the signed handoff even though its cost per order was $6.04.\",\n      \"source_id\": \"video-segment_618\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_391\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Video footage: arm_01 runs the household-table master (ad_221, delivery_2229); arm_02 runs the fiber-staples master (ad_220, delivery_2230)\"],\n      \"held_fixed\": [\"Copy line 'Check delivery for your ZIP code before building your first Amazon Grocery basket.' and 'Shop Now' CTA, identical in both ads\", \"Atlanta audience, placement, delivery dates, qualifying cohort, offer and destination\"],\n      \"finding\": \"arm_02 (ad_220) produced 110 deduplicated fulfilled first orders at $6.04 each, against 82 at $8.10 for arm_01 (ad_221), and both met the 10% substitution limit (7.41% and 6.38%). Because the footage is the only difference between arms, the cost gap comes from the video. Only arm_01 shows the shared meal table in its played window, so arm_01 is the creative that can go live under the signed handoff.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"Current ad_221 cut, starting at 00:00\", \"Table-first ad_221 cut, starting at 00:05.3\"],\n      \"varied\": [\"Opening: the first 5.3 seconds of porch and phone shots are removed, so the cut opens on the food-filled table scene\"],\n      \"held_fixed\": [\"Copy line 'Check delivery for your ZIP code before building your first Amazon Grocery basket.'\", \"Shop Now CTA and end-card line 'Spend less. Smile more.'\", \"Atlanta audience, placement, offer, destination and delivery dates\"],\n      \"decision_rule\": \"Switch the rollout to the table-first cut if its cost per deduplicated fulfilled first grocery order is below the current cut's $8.10 and its substitution rate stays at or below 10%. Otherwise keep the current cut.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_391\", \"detail\": \"Evidence as of 2026-07-03, decision by 2026-07-07, $160 budget, primary cost per fulfilled first grocery order, substitution rate at or below 10%\"},\n    {\"source_id\": \"campaign_18\", \"detail\": \"Campaign for first grocery basket in eligible ZIP codes\"},\n    {\"source_id\": \"scope_1275\", \"detail\": \"Atlanta Instagram feed, eligible, $160 scope cap; the only fundable scope\"},\n    {\"source_id\": \"scope_1276\", \"detail\": \"Chicago Instagram feed, not eligible, unfunded\"},\n    {\"source_id\": \"delivery_2229\", \"detail\": \"ad_221 household-table cut, $664.08 spend\"},\n    {\"source_id\": \"delivery_2230\", \"detail\": \"ad_220 fiber-staples cut, $664.08 spend\"},\n    {\"source_id\": \"outcome-report_5274\", \"detail\": \"ad_221, 82 fulfilled first grocery orders, deduplicated within the assignment roster, reported 2026-07-03\"},\n    {\"source_id\": \"outcome-report_5275\", \"detail\": \"ad_220, 110 fulfilled first grocery orders, deduplicated within the assignment roster, reported 2026-07-03\"},\n    {\"source_id\": \"secondary-report_2257\", \"detail\": \"ad_221 substitution rate 6.38% (24 of 376), 3-day window\"},\n    {\"source_id\": \"secondary-report_2258\", \"detail\": \"ad_220 substitution rate 7.41% (32 of 432), 3-day window\"},\n    {\"source_id\": \"ad-limit_939\", \"detail\": \"ad_221 meal-planning clearance: shared meal table must be visible in the played window; effective 2026-07-02\"},\n    {\"source_id\": \"ad-limit_940\", \"detail\": \"ad_220 meal-planning clearance with the same condition; the delivered footage does not meet it\"},\n    {\"source_id\": \"ad-limit_935\", \"detail\": \"Pantry-restock solo kitchen-counter spec for ad_221, superseded by the signed handoff\"},\n    {\"source_id\": \"ad-limit_937\", \"detail\": \"Pantry-restock solo kitchen-counter spec for ad_220, superseded by the signed handoff\"},\n    {\"source_id\": \"ab-test_391\", \"detail\": \"Completed comparison: arm_01 ad_221 at $8.10 per order versus arm_02 ad_220 at $6.04 per order, copy and CTA identical\"},\n    {\"source_id\": \"video-segment_615\", \"detail\": \"ad_221, 00:04.9-00:06.7, woman standing behind a food-filled table with kids, 42 CTA clicks\"},\n    {\"source_id\": \"video-segment_616\", \"detail\": \"ad_221, 00:06.7-00:08.9, kids eating snacks at the table, 70 CTA clicks\"},\n    {\"source_id\": \"video-segment_617\", \"detail\": \"ad_221, 00:08.9-00:10.5, girl asks about capocollo, 56 CTA clicks\"},\n    {\"source_id\": \"video-segment_618\", \"detail\": \"ad_220, 00:04.9-00:06.7, woman leaning on kitchen table with a mug, no shared meal table, 50 CTA clicks\"},\n    {\"source_id\": \"video-segment_619\", \"detail\": \"ad_220, 00:06.7-00:08.9, husband with green smoothie in the kitchen, 83 CTA clicks\"},\n    {\"source_id\": \"video-segment_620\", \"detail\": \"ad_220, 00:08.9-00:10.5, woman sipping coffee, 66 CTA clicks\"},\n    {\"source_id\": \"ad_221\", \"detail\": \"Live ad: 'Check delivery for your ZIP code before building your first Amazon Grocery basket.' with Shop Now CTA\"},\n    {\"source_id\": \"ad_83\", \"detail\": \"Uses the household master footage, but its scope is not eligible, so no credit is given to the shared footage\"}\n  ],\n  \"rationale\": \"Spend the full $160 on ad_221 in Atlanta, the only ad whose delivered footage shows the shared meal table that the signed handoff requires; it returned 82 deduplicated fulfilled first orders at $8.10 each, with substitution at 6.38% against the 10% limit. The lower-cost ad_220 at $6.04 per order cannot run because its played footage never shows the shared table. Next, test a table-first cut of ad_221 against the current cut, holding the copy line, CTA and audience fixed, to see whether removing the opening shots lowers cost per order without breaking the secondary limit.\"\n}\n```",
+   "error": null,
+   "seconds": 74.8,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 19026,
+    "output_tokens": 17228,
+    "reasoning_tokens": 14215,
+    "cost": 0.012016580000000002,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 16906
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_18: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 19026,
+  "output_tokens": 17228,
+  "reasoning_tokens": 14215,
+  "cost": 0.012016580000000002,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 16906
+ },
+ "seconds": 74.8
+}

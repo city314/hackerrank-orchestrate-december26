@@ -1,0 +1,182 @@
+{
+ "case_id": "case_408",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_408"
+   },
+   "result_chars": 684
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result_chars": 680
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_408"
+   },
+   "result_chars": 611
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_408"
+   },
+   "result_chars": 3084
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_408"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result_chars": 2121
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_408"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_408"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_408"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_113"
+   },
+   "result_chars": 4808
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_114"
+   },
+   "result_chars": 4808
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_115"
+   },
+   "result_chars": 4067
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_116"
+   },
+   "result_chars": 4808
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_179"
+   },
+   "result_chars": 4808
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_180"
+   },
+   "result_chars": 4808
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_198"
+   },
+   "result_chars": 4808
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_199"
+   },
+   "result_chars": 4808
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_408 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_114\", \"scope_id\": \"scope_536\", \"allocation_usd\": 145}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_408\", \"detail\": \"Question sets the objective as cost per verified first published working project, with post-publish verification failure rate at or below 10%, and a $145 budget. Evidence cutoff is 2026-02-08.\"},\n    {\"source_id\": \"scope_536\", \"detail\": \"US Northeast, LinkedIn feed, mobile iOS, new users with an unpublished draft. Eligible with no scope-level spend cap.\"},\n    {\"source_id\": \"scope_537\", \"detail\": \"US West Coast, LinkedIn feed, mobile Android. Not eligible, so no funding.\"},\n    {\"source_id\": \"ad_114\", \"detail\": \"Client ad in scope_536 with confirmed cost per verified project of $6.17 on $518.40 spend and 84 verified outcomes. Failure rate 8.0% (40 of 500), within the 10% limit. Copy: 'Check the starter workflow before you publish.'\"},\n    {\"source_id\": \"ad_113\", \"detail\": \"Client ad in scope_536 with the lowest confirmed cost per verified project, $4.55, but a failure rate of 11.0% (66 of 600), above the 10% limit, so it cannot be funded. Copy: 'Verify that the required workflow works, then publish it and check the URL.'\"},\n    {\"source_id\": \"delivery_1131\", \"detail\": \"Delivery for ad_114 in scope_536 on 2025-09-22 with $518.40 spend and 8,766 video starts.\"},\n    {\"source_id\": \"outcome-report_2358\", \"detail\": \"Verified first published working project count of 84 for ad_114 in scope_536, reported 2025-09-26, before the cutoff.\"},\n    {\"source_id\": \"secondary-report_1200\", \"detail\": \"Post-publish verification failure rate for ad_114 in scope_536: 40 of 500 (8.0%), window of 3 days, reported 2025-09-25, before the cutoff.\"},\n    {\"source_id\": \"secondary-report_1199\", \"detail\": \"Post-publish verification failure rate for ad_113 in scope_536: 66 of 600 (11.0%), window of 3 days, reported 2025-09-29, before the cutoff.\"}\n  ],\n  \"rationale\": \"The full $145 goes to ad_114 in the US Northeast on LinkedIn, the only client ad in an eligible scope that delivered a confirmed cost per verified first published project and kept the post-publish verification failure rate under the 10% cap at 8.0%. Ad_113 produced a lower cost per project of $4.55 but failed the cap at 11.0%, so it cannot receive the funds despite its efficiency. The results come from September 2025 deliveries and are the most recent reports available at the February 8, 2026 cutoff, so it is worth checking that performance holds before the full spend is committed.\"\n}\n```",
+   "error": null,
+   "seconds": 17.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 21836,
+    "output_tokens": 3072,
+    "reasoning_tokens": 2028,
+    "cost": 0.00550058,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 19716
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 21836,
+  "output_tokens": 3072,
+  "reasoning_tokens": 2028,
+  "cost": 0.00550058,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 19716
+ },
+ "seconds": 17.2
+}

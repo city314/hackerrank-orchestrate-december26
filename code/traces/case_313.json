@@ -1,0 +1,174 @@
+{
+ "case_id": "case_313",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_313"
+   },
+   "result_chars": 856
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result_chars": 657
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_313"
+   },
+   "result_chars": 614
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_313"
+   },
+   "result_chars": 3516
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_313"
+   },
+   "result_chars": 1099
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result_chars": 2077
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_313"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_313"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_313"
+   },
+   "result_chars": 455
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_170"
+   },
+   "result_chars": 2883
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_220"
+   },
+   "result_chars": 3580
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_221"
+   },
+   "result_chars": 2883
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_81"
+   },
+   "result_chars": 2883
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_82"
+   },
+   "result_chars": 3580
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_83"
+   },
+   "result_chars": 2883
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_84"
+   },
+   "result_chars": 3580
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_313 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_81\", \"scope_id\": \"scope_1403\", \"allocation_usd\": 95},\n    {\"ad_variant_id\": \"ad_82\", \"scope_id\": \"scope_1404\", \"allocation_usd\": 65}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The $95 limit for ad_81 comes from ad-limit_530, which is in force at the cutoff and replaces the earlier $75 provisional limit in ad-limit_529. The $160 limit in ad-limit_532 takes effect 2026-07-06 and is not in force, so it does not apply. ad_82 is capped at $90 by ad-limit_531 and at $100 by the Chicago scope, so the remaining $65 of the $160 budget is the binding constraint.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"element\": \"video opening\",\n      \"proposed_change\": \"Keep this video unchanged in the copy-order test so that only the ad text differs between arms.\",\n      \"reference\": \"00:00-00:02\",\n      \"reason\": \"The opening shows delivered Amazon Grocery paper bags on the porch, with no ZIP-code or basket message on screen until the 'Low prices, every day' text appears at 00:02-00:05. Holding the video fixed isolates whether the ZIP check or the basket line affects results.\",\n      \"source_id\": \"video-segment_203\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ZIP availability check before the basket example (ad_221 wording: 'Check delivery for your ZIP code before building your first Amazon Grocery basket.')\",\n        \"Basket example before the ZIP availability check (ad_81 wording: 'Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.')\"\n      ],\n      \"varied\": [\"Order of the ZIP availability check and the basket example in the ad copy\"],\n      \"held_fixed\": [\n        \"Video media/amazon/grocery-feeding-a-household-1075967455322605.mp4\",\n        \"Shop Now CTA\",\n        \"Instagram feed placement\",\n        \"Audience of new Amazon Grocery customers checking ZIP-code delivery\",\n        \"Scopes scope_1403 (Atlanta) and scope_1404 (Chicago)\"\n      ],\n      \"decision_rule\": \"Move future spend toward the ZIP-first arm only if it has a lower cost per fulfilled first grocery order than the basket-first arm and its substitution rate is at or below 10%. Otherwise keep the current split.\",\n      \"fits_deadline\": false,\n      \"timing_basis\": \"Start date 2026-07-01 is day zero. In the current record, deliveries dated 2026-06-20 produced outcome reports on 2026-06-24 (four days later), and the substitution window is three days. Applying the same lag, the earliest outcome report would arrive on 2026-07-05, which is the decision deadline, leaving no time for the comparison window to settle and no time for review.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_313\", \"detail\": \"Question asks for a $160 split across the two approved markets, optimised for cost per fulfilled first grocery order with substitution at or below 10%, and whether the proposed ZIP-check creative test should affect spend.\"},\n    {\"source_id\": \"scope_1403\", \"detail\": \"Atlanta Instagram feed, eligible, scope cap $160.\"},\n    {\"source_id\": \"scope_1404\", \"detail\": \"Chicago Instagram feed, eligible, scope cap $100.\"},\n    {\"source_id\": \"outcome-report_5044\", \"detail\": \"ad_81 in Atlanta: 322 fulfilled eligible first grocery orders, reported 2026-06-24, before the cutoff.\"},\n    {\"source_id\": \"secondary-report_2415\", \"detail\": \"ad_81 in Atlanta: substitution rate 6.67% (42 of 630), 3-day window, reported 2026-06-24.\"},\n    {\"source_id\": \"outcome-report_5046\", \"detail\": \"ad_82 in Chicago: 224 fulfilled eligible first grocery orders, reported 2026-06-24, before the cutoff.\"},\n    {\"source_id\": \"secondary-report_2416\", \"detail\": \"ad_82 in Chicago: substitution rate 7.89% (75 of 950), 3-day window, reported 2026-06-23.\"},\n    {\"source_id\": \"secondary-report_2417\", \"detail\": \"ad_84 in Atlanta: substitution rate 14.95%, above the 10% limit, so it is not fundable.\"},\n    {\"source_id\": \"ad-limit_530\", \"detail\": \"Current signed spend clearance for ad_81 in scope_1403: $95, effective 2026-06-30, in force at the cutoff.\"},\n    {\"source_id\": \"ad-limit_529\", \"detail\": \"Earlier provisional limit of $75 for ad_81, superseded by ad-limit_530.\"},\n    {\"source_id\": \"ad-limit_532\", \"detail\": \"Limit of $160 for ad_81 effective 2026-07-06, not in force at the cutoff.\"},\n    {\"source_id\": \"ad-limit_531\", \"detail\": \"Current signed spend clearance for ad_82 in scope_1404: $90, effective 2026-06-30, in force at the cutoff.\"},\n    {\"source_id\": \"delivery_2404\", \"detail\": \"ad_81 delivery on 2026-06-20 in Atlanta with $1,321.46 spend.\"},\n    {\"source_id\": \"delivery_2405\", \"detail\": \"ad_82 delivery on 2026-06-20 in Chicago with $1,321.46 spend.\"},\n    {\"source_id\": \"ad_221\", \"detail\": \"Copy places the ZIP availability check before the basket: 'Check delivery for your ZIP code before building your first Amazon Grocery basket.'\"},\n    {\"source_id\": \"ad_81\", \"detail\": \"Copy places the basket example before the ZIP check and uses the same video as ad_221.\"},\n    {\"source_id\": \"video-segment_203\", \"detail\": \"Opening 00:00-00:02 of the household video: woman walks out to delivered Amazon Grocery bags, with no ZIP or basket message on screen.\"},\n    {\"source_id\": \"video-segment_204\", \"detail\": \"00:02-00:05 of the household video shows the on-screen text 'Low prices, every day.'\"}\n  ],\n  \"rationale\": \"Keep the current split: $95 for the Atlanta household video (ad_81, $4.10 per fulfilled first grocery order, 6.67% substitution) and $65 for the Chicago fiber-staples video (ad_82, $5.90, 7.89%), which uses the full $160 within the limits in force. The proposed ZIP-check test should not change today's spend, because it has not been approved, no comparison has run yet, and its results would not settle before the 2026-07-05 decision deadline. If approved, run it with the video held fixed and decide on cost per fulfilled first grocery order while keeping substitution at or below 10%.\"\n}\n```",
+   "error": null,
+   "seconds": 38.8,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 16634,
+    "output_tokens": 8421,
+    "reasoning_tokens": 6014,
+    "cost": 0.00713468,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 14514
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 16634,
+  "output_tokens": 8421,
+  "reasoning_tokens": 6014,
+  "cost": 0.00713468,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 14514
+ },
+ "seconds": 38.8
+}

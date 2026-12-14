@@ -1,0 +1,182 @@
+{
+ "case_id": "case_467",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_467"
+   },
+   "result_chars": 621
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 1100
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_467"
+   },
+   "result_chars": 621
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_467"
+   },
+   "result_chars": 2329
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_467"
+   },
+   "result_chars": 1172
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 2441
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_467"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_467"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 3218
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_467"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_14"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_146"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_15"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_16"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result_chars": 1841
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_192"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_193"
+   },
+   "result_chars": 4
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_467 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_13\", \"scope_id\": \"scope_945\", \"allocation_usd\": 130}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_467\", \"detail\": \"Decision deadline 2026-06-05, evidence cutoff 2026-06-03, budget USD 130, secondary limit 7-day uninstall rate at or below 10%.\"},\n    {\"source_id\": \"scope_945\", \"detail\": \"Seattle Facebook feed scope, eligible, scope cap USD 130.\"},\n    {\"source_id\": \"scope_946\", \"detail\": \"Boston Facebook feed scope, eligible, scope cap USD 130.\"},\n    {\"source_id\": \"ad-limit_360\", \"detail\": \"ad_13 in scope_945 limited to USD 130, in force at cutoff, provisional allocation effective 2026-05-28.\"},\n    {\"source_id\": \"ad-limit_361\", \"detail\": \"ad_13 in scope_945 limited to USD 130, in force at cutoff, updated store pickup operations approval effective 2026-06-02.\"},\n    {\"source_id\": \"ad-limit_362\", \"detail\": \"ad_13 in scope_945 next release effective 2026-06-06, not in force at cutoff, not counted.\"},\n    {\"source_id\": \"ad-limit_363\", \"detail\": \"ad_12 in scope_946 limited to USD 65, in force at cutoff, approved local backup capacity.\"},\n    {\"source_id\": \"delivery_1762\", \"detail\": \"ad_13 in scope_945, delivered 2026-05-12, USD 1,320.44 spend, 27,280 video starts.\"},\n    {\"source_id\": \"delivery_1763\", \"detail\": \"ad_12 in scope_946, delivered 2026-05-12, USD 1,320.44 spend.\"},\n    {\"source_id\": \"outcome-report_3702\", \"detail\": \"scope_945 ad_13: 729 attributed new installs, reported 2026-05-14.\"},\n    {\"source_id\": \"outcome-report_3703\", \"detail\": \"scope_945 ad_13: 209 first fulfilled attributed app orders, reported 2026-05-16, cost per outcome USD 6.32.\"},\n    {\"source_id\": \"secondary-report_1831\", \"detail\": \"scope_945 ad_13: seven-day uninstall rate 7.41% (54 of 729), reported 2026-05-20.\"},\n    {\"source_id\": \"outcome-report_3704\", \"detail\": \"scope_946 ad_12: 341 attributed new installs, reported 2026-05-13.\"},\n    {\"source_id\": \"outcome-report_3705\", \"detail\": \"scope_946 ad_12: 143 first fulfilled attributed app orders, reported 2026-05-16, cost per outcome USD 9.23.\"},\n    {\"source_id\": \"secondary-report_1832\", \"detail\": \"scope_946 ad_12: seven-day uninstall rate 6.45% (22 of 341), reported 2026-05-19.\"}\n  ],\n  \"rationale\": \"The full $130 can go to the Seattle scheduled-pickup ad (ad_13), which has a confirmed $6.32 cost per first fulfilled app order and a 7.41% seven-day uninstall rate within the 10% limit, and its $130 limit in force at the cutoff covers the whole budget before the June 5 decision. The Boston ad (ad_12) also meets the uninstall limit but costs $9.23 per order and is capped at $65 by its local backup approval, so it receives no spend because the budget is used by the more efficient Seattle ad. The June 6 limit release was not yet in force at the cutoff and is not counted.\"\n}\n```",
+   "error": null,
+   "seconds": 19.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 9029,
+    "output_tokens": 4011,
+    "reasoning_tokens": 2751,
+    "cost": 0.00340868,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 6909
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9029,
+  "output_tokens": 4011,
+  "reasoning_tokens": 2751,
+  "cost": 0.00340868,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 6909
+ },
+ "seconds": 19.4
+}

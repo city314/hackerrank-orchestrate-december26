@@ -1,0 +1,120 @@
+{
+ "case_id": "case_109",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_109"
+   },
+   "result_chars": 804
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result_chars": 723
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_109"
+   },
+   "result_chars": 616
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_109"
+   },
+   "result_chars": 3619
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_109"
+   },
+   "result_chars": 272
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result_chars": 1435
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_109"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_109"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_109"
+   },
+   "result_chars": 366
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_109 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_61\", \"scope_id\": \"scope_366\", \"allocation_usd\": 67}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_58\", \"element\": \"ad copy\", \"proposed_change\": \"Replace the current copy with the line \\\"Schedule your launch announcement once. Then check that it has gone live on both of your assigned channels.\\\" from ad_62, keeping the same CTA \\\"Schedule a test post\\\".\", \"reference\": \"Schedule your launch announcement once. Then check that it has gone live on both of your assigned channels.\", \"reason\": \"ad_58 has no confirmed first two-channel cross-post in its scope, so the next test should change the message while keeping the CTA fixed. The ad_62 line describes the qualifying action directly.\", \"source_id\": \"ad_62\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"ad_58 current copy\", \"ad_62 copy\"], \"varied\": [\"ad copy\"], \"held_fixed\": [\"scope_366 (US Eastern, Fanout, publishing checklist, desktop, en-US, 18+)\", \"CTA \\\"Schedule a test post\\\"\", \"audience\", \"budget and delivery window\"], \"decision_rule\": \"Switch the plan to the arm that reaches confirmed first two-channel cross-posts at a cost per outcome at or below the $7.33 achieved by ad_61, with a two-channel publication failure rate at or below 12%. Keep the current plan if neither arm meets both conditions.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_109\", \"detail\": \"Client question on revising the next creative after a disappointing launch; budget $135; success event first_confirmed_two_channel_cross_post; secondary limit failure rate <= 12%.\"},\n    {\"source_id\": \"campaign_13\", \"detail\": \"Campaign brief: primary metric cost per first confirmed cross-post, with a testing allowance of up to $280.\"},\n    {\"source_id\": \"scope_366\", \"detail\": \"Eligible US Eastern scope, no scope-level cap.\"},\n    {\"source_id\": \"scope_367\", \"detail\": \"US Pacific scope, not eligible; its ad_58 result is excluded from funding.\"},\n    {\"source_id\": \"ad-limit_79\", \"detail\": \"ad_61 in scope_366 capped at $67, effective 2026-04-06 and in force at the cutoff.\"},\n    {\"source_id\": \"outcome-report_1762\", \"detail\": \"Final reconciled count of 0 first confirmed two-channel cross-posts for ad_58 in scope_366, reported 2026-04-06; this settled count is the basis for the follow-up test.\"},\n    {\"source_id\": \"outcome-report_1761\", \"detail\": \"Earlier ad_58 report still under qualification review, superseded by the final reconciled count in outcome-report_1762.\"},\n    {\"source_id\": \"outcome-report_1760\", \"detail\": \"ad_61 in scope_366: 44 confirmed first two-channel cross-posts, reported 2026-03-30; primary $7.33.\"},\n    {\"source_id\": \"outcome-report_1758\", \"detail\": \"ad_58 in scope_366: 378 announcements scheduled, reported 2026-03-28.\"},\n    {\"source_id\": \"outcome-report_1759\", \"detail\": \"ad_61 in scope_366: 356 announcements scheduled, reported 2026-03-28.\"},\n    {\"source_id\": \"secondary-report_940\", \"detail\": \"ad_58 in scope_366: two-channel publication failure rate 39 of 378, reported 2026-03-30; meets the limit.\"},\n    {\"source_id\": \"secondary-report_941\", \"detail\": \"ad_61 in scope_366: two-channel publication failure rate 36 of 356, reported 2026-03-30; meets the limit.\"},\n    {\"source_id\": \"delivery_871\", \"detail\": \"ad_58 in scope_366 delivery on 2026-03-24 with $271.52 spend and 30,946 impressions.\"},\n    {\"source_id\": \"delivery_872\", \"detail\": \"ad_61 in scope_366 delivery on 2026-03-24 with $322.44 spend and 38,868 impressions.\"},\n    {\"source_id\": \"delivery_873\", \"detail\": \"ad_58 in scope_367 delivery on 2026-03-15 with $135.76 spend; not fundable because the scope is not eligible.\"},\n    {\"source_id\": \"ad_58\", \"detail\": \"Campaign ad with copy \\\"Schedule a test post / Open on the calendar\\\"; zero settled outcomes in scope_366.\"},\n    {\"source_id\": \"ad_61\", \"detail\": \"Campaign ad with copy including \\\"Scheduling checklist\\\" and \\\"Open on the scheduled post preview\\\"; 44 confirmed outcomes at $7.33 each.\"},\n    {\"source_id\": \"ad_62\", \"detail\": \"Campaign ad whose copy names both assigned channels and the qualifying action; used as the second arm of the proposed test.\"}\n  ],\n  \"rationale\": \"We recommend committing $67 to ad_61 in the US Eastern scope, which is the only ad with a confirmed cost per first two-channel cross-post and a failure rate within the 12% limit. The remaining $68 stays unallocated because ad_58 produced no settled outcomes in an eligible scope and the US Pacific scope is not eligible for funding. We recommend a follow-up test of ad_58 against the ad_62 copy, because ad_58's settled count of zero meets the condition for testing a new creative.\"\n}\n```",
+   "error": null,
+   "seconds": 19.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 6468,
+    "output_tokens": 4059,
+    "reasoning_tokens": 2167,
+    "cost": 0.0029204800000000005,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 4348
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_13: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6468,
+  "output_tokens": 4059,
+  "reasoning_tokens": 2167,
+  "cost": 0.0029204800000000005,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 4348
+ },
+ "seconds": 19.2
+}

@@ -1,0 +1,184 @@
+{
+ "case_id": "case_54",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_54"
+   },
+   "result_chars": 1019
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 769
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_54"
+   },
+   "result_chars": 638
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_54"
+   },
+   "result_chars": 3346
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_54"
+   },
+   "result_chars": 1136
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 2262
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_54"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_54"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 3089
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_54"
+   },
+   "result_chars": 453
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_156"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_194"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_195"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_43"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_45"
+   },
+   "result_chars": 4444
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_54 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_41\", \"scope_id\": \"scope_336\", \"allocation_usd\": 150}],\n  \"allocation_changes_from_candidate\": \"Changed. The candidate plan split the budget into $71 for ad_42 and a partial $89 for ad_41. The question allows only one complete signed block, so I booked the ad_41 block under ad-limit_713 ($150, signed, indivisible, in force at the cutoff, capacity included). ad-limit_714 ($156 provisional quote) is superseded by the signed quote per its reason text, so it does not apply. Projection per the question's rule: ad_41 $150 / $1,453.08 x 108 = 11.14, rounded down to 11; ad_42 $71 / $1,453.08 x 156 = 7.62, rounded down to 7. The $10 remainder stays unallocated because no partial block is permitted.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_54\", \"detail\": \"Question: one complete signed block, no partial blocks, projected count = block budget / historical spend x qualifying outcomes, rounded down; eligibility from settled secondary rate; returns limit 10%; as_of 2026-03-26.\"},\n    {\"source_id\": \"campaign_09\", \"detail\": \"Samsung Fold8 switcher campaign; primary metric cost per retained Fold8 switcher order; budget in the request is USD 160.\"},\n    {\"source_id\": \"scope_336\", \"detail\": \"California YouTube in-feed, eligible: 1, max_spend_usd 160; the only eligible scope.\"},\n    {\"source_id\": \"scope_337\", \"detail\": \"Seoul scope, eligible: 0; ad_41 there (288 outcomes) is not fundable.\"},\n    {\"source_id\": \"ad-limit_713\", \"detail\": \"ad_41 in scope_336: $150 signed indivisible booking, effective 2026-03-25, in force at cutoff; used for the allocation.\"},\n    {\"source_id\": \"ad-limit_714\", \"detail\": \"ad_41 in scope_336: $156 provisional quote, effective 2026-03-23; superseded by the signed quote (ad-limit_713), not used.\"},\n    {\"source_id\": \"ad-limit_715\", \"detail\": \"ad_42 in scope_336: $71 signed indivisible booking, effective 2026-03-25; projects 7 retained orders, below ad_41's 11.\"},\n    {\"source_id\": \"delivery_825\", \"detail\": \"ad_41 in scope_336, 2026-03-08, spend $1,453.08; same delivery as the 108 qualifying outcomes used for projection.\"},\n    {\"source_id\": \"delivery_826\", \"detail\": \"ad_42 in scope_336, 2026-03-08, spend $1,453.08, 156 qualifying outcomes.\"},\n    {\"source_id\": \"outcome-report_1654\", \"detail\": \"ad_41 retained eligible Fold8 switcher orders: 108, reported 2026-03-18; signed review that replaces the cumulative snapshot; used as the primary result.\"},\n    {\"source_id\": \"outcome-report_1651\", \"detail\": \"ad_41 cumulative retained count 228 (reported 2026-03-16); replaced by the signed review, not used.\"},\n    {\"source_id\": \"outcome-report_1653\", \"detail\": \"ad_42 retained eligible Fold8 switcher orders: 156, reported 2026-03-16.\"},\n    {\"source_id\": \"secondary-report_894\", \"detail\": \"ad_41 eligible Fold8 return rate 7.63% (90/1,180), 7-day window, reported 2026-03-18; meets the 10% limit.\"},\n    {\"source_id\": \"secondary-report_895\", \"detail\": \"ad_42 eligible Fold8 return rate 7.41% (72/972), 7-day window, reported 2026-03-17; meets the 10% limit.\"}\n  ],\n  \"rationale\": \"The complete signed ad_41 block in scope_336 at $150 gives the most projected retained orders (11 after rounding down, versus 7 for the $71 ad_42 block), and both ads meet the 10% eligible Fold8 return limit (7.63% and 7.41%). The ad_41 count uses the signed review that replaces the cumulative snapshot, and the $10 remainder stays unallocated because partial blocks are not permitted. This answers the question with one booking inside the $160 budget.\"\n}\n```",
+   "error": null,
+   "seconds": 19.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 20425,
+    "output_tokens": 3906,
+    "reasoning_tokens": 2411,
+    "cost": 0.0056443100000000005,
+    "cache_read_input_tokens": 2071,
+    "cache_creation_input_tokens": 18352
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_09: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 20425,
+  "output_tokens": 3906,
+  "reasoning_tokens": 2411,
+  "cost": 0.0056443100000000005,
+  "cache_read_input_tokens": 2071,
+  "cache_creation_input_tokens": 18352
+ },
+ "seconds": 19.4
+}

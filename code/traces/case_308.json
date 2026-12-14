@@ -1,0 +1,158 @@
+{
+ "case_id": "case_308",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_308"
+   },
+   "result_chars": 1045
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result_chars": 698
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_308"
+   },
+   "result_chars": 602
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_308"
+   },
+   "result_chars": 3382
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_308"
+   },
+   "result_chars": 1139
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result_chars": 1473
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_308"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_308"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_308"
+   },
+   "result_chars": 455
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result_chars": 1200
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_132"
+   },
+   "result_chars": 1640
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_133"
+   },
+   "result_chars": 1200
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_134"
+   },
+   "result_chars": 1640
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_184"
+   },
+   "result_chars": 1200
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_308 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_131\", \"scope_id\": \"scope_482\", \"allocation_usd\": 112}],\n  \"allocation_changes_from_candidate\": \"Replaced the earlier split of $55 for ad_132 and $65 for ad_131 with one complete $112 booking for ad_131 in scope_482. The signed indivisible block in ad-limit_734 is $112 with no partial placement, so a $65 amount is not bookable, and the brief allows only one complete block. ad-limit_735 ($118) is a provisional quote that the signed booking supersedes. ad_132's $55 block (ad-limit_736) is the other option, and it produces fewer projected verified first publications than ad_131's block, so it is not booked.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_308\", \"detail\": \"Question asks for one complete signed LinkedIn block, a $120 cap, and a secondary failure-rate limit of 10% or lower.\"},\n    {\"source_id\": \"scope_482\", \"detail\": \"Texas scope, eligible, scope cap $120; the Sydney scope scope_483 is not eligible and is excluded.\"},\n    {\"source_id\": \"delivery_1048\", \"detail\": \"ad_131 in scope_482 delivered on 2026-07-23 with historical spend of $617.33.\"},\n    {\"source_id\": \"outcome-report_2171\", \"detail\": \"Signed review of verified first sandbox publishes for ad_131 at 70, replacing the cumulative snapshot and excluding repeat organizations; this is the count used.\"},\n    {\"source_id\": \"outcome-report_2168\", \"detail\": \"Earlier cumulative snapshot of 140 for ad_131, superseded by outcome-report_2171 and not used.\"},\n    {\"source_id\": \"secondary-report_1117\", \"detail\": \"ad_131 first sandbox publish failure rate of 7.92% (16 of 202), within the 10% limit, reported 2026-07-29.\"},\n    {\"source_id\": \"ad-limit_734\", \"detail\": \"Signed indivisible booking for ad_131 in scope_482 at $112 total, capacity included, no partial placement, effective 2026-08-26 and in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_735\", \"detail\": \"Provisional $118 quote for ad_131, superseded by the signed quote in ad-limit_734 and not used.\"},\n    {\"source_id\": \"delivery_1049\", \"detail\": \"ad_132 in scope_482 delivered on 2026-07-23 with historical spend of $617.33, the basis for its $55 block comparison.\"},\n    {\"source_id\": \"outcome-report_2170\", \"detail\": \"ad_132 verified first sandbox publishes of 98, reported 2026-07-27.\"},\n    {\"source_id\": \"secondary-report_1118\", \"detail\": \"ad_132 failure rate of 7.04% (30 of 426), within the 10% limit, reported 2026-07-27.\"},\n    {\"source_id\": \"ad-limit_736\", \"detail\": \"Signed indivisible booking for ad_132 in scope_482 at $55 total, effective 2026-08-26 and in force at cutoff.\"}\n  ],\n  \"rationale\": \"We recommend booking one complete $112 signed block for ad_131 in the Texas scope, which fits within the $120 budget and the $120 scope cap. Its historical verified first publications project higher per booked dollar than the ad_132 block, and its 7.92% failure rate is within the 10% limit. The Sydney scope is not eligible, so no money goes there, and the remaining $8 stays unallocated.\"\n}\n```",
+   "error": null,
+   "seconds": 17.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 9491,
+    "output_tokens": 3397,
+    "reasoning_tokens": 2172,
+    "cost": 0.00319408,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 7371
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9491,
+  "output_tokens": 3397,
+  "reasoning_tokens": 2172,
+  "cost": 0.00319408,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 7371
+ },
+ "seconds": 17.5
+}

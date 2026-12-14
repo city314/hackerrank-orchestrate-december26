@@ -1,0 +1,184 @@
+{
+ "case_id": "case_165",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_165"
+   },
+   "result_chars": 1108
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 719
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_165"
+   },
+   "result_chars": 611
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_165"
+   },
+   "result_chars": 2374
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_165"
+   },
+   "result_chars": 1103
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 2487
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_165"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_165"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_165"
+   },
+   "result_chars": 457
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result_chars": 2877
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_137"
+   },
+   "result_chars": 2877
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_138"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_185"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_186"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_206"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_207"
+   },
+   "result_chars": 2877
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_165 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_135\", \"scope_id\": \"scope_1388\", \"allocation_usd\": 72},\n    {\"ad_variant_id\": \"ad_136\", \"scope_id\": \"scope_1389\", \"allocation_usd\": 53}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The $72 for ad_135 uses ad-limit_502, the current signed clearance effective 2026-10-05 and in force at the cutoff. It replaces ad-limit_501 ($84, effective 2026-09-29, described as an earlier provisional limit). The $53 for ad_136 uses ad-limit_503, effective 2026-10-05 and in force. ad-limit_504 ($125 for ad_135) takes effect on 2026-10-10, after the decision deadline and not in force at the cutoff, so it does not support more spend. Together the two in-force limits total $125, which matches the shared cap and the remaining budget.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"element\": \"video opening and test-result placement\",\n      \"proposed_change\": \"Show a passing starter-test result on screen before the product first appears, for example a test-pass card in the 00:15-00:22 window, so the test-pass claim in the copy is visible before the demo. Keep the rest of the video unchanged.\",\n      \"reference\": \"00:15-00:22\",\n      \"reason\": \"The copy already says the assigned change must pass the exercise tests before the first review, but the video does not show a test result. The product first appears at 00:22.680, and the end screen shows only the CURSOR logo, with no CTA shown.\",\n      \"source_id\": \"ad_136\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"current opening: talking-head intro, product first shown at 00:22.680, no test result on screen\",\n        \"test-result opening: passing starter-test result shown before the product demo\"\n      ],\n      \"varied\": [\n        \"passing starter-test result on screen before the demo preview\"\n      ],\n      \"held_fixed\": [\n        \"scope and audience (US Northeast and West Coast, LinkedIn feed, desktop, macOS, en-US)\",\n        \"ad copy: 'Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.'\",\n        \"CTA: Sign Up\",\n        \"25-second video length and talking-head format\",\n        \"budget per arm\"\n      ],\n      \"decision_rule\": \"Switch the plan to the test-result arm only if it has a lower cost per first submitted review of a passing agent change than the current arm and its first_exercise_test_failure_rate is at or below 12.0%. Otherwise keep the current opening.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_165\", \"detail\": \"Question: $125 remaining, shared cap covering ad_135 and ad_136, decision deadline 2026-10-09, cutoff 2026-10-06, objective cost per first submitted passing-change review, secondary limit 12.0%.\"},\n    {\"source_id\": \"campaign_29\", \"detail\": \"Brief: US Northeast and West Coast developers setting up the assigned Cursor starter repo; test allowance up to USD 330.\"},\n    {\"source_id\": \"scope_1388\", \"detail\": \"US Northeast, LinkedIn feed, eligible, scope cap USD 125.\"},\n    {\"source_id\": \"scope_1389\", \"detail\": \"US West Coast, LinkedIn feed, eligible, scope cap USD 125.\"},\n    {\"source_id\": \"ad-limit_502\", \"detail\": \"ad_135 in scope_1388: USD 72, effective and reported 2026-10-05, in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_503\", \"detail\": \"ad_136 in scope_1389: USD 53, effective and reported 2026-10-05, in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_501\", \"detail\": \"ad_135 in scope_1388: USD 84, effective 2026-09-29, earlier provisional limit superseded by ad-limit_502.\"},\n    {\"source_id\": \"ad-limit_504\", \"detail\": \"ad_135 in scope_1388: USD 125, effective 2026-10-10, not in force at cutoff, so not used.\"},\n    {\"source_id\": \"delivery_2385\", \"detail\": \"ad_135 in scope_1388, delivered 2026-08-26, spend USD 438.06, 15,852 video starts.\"},\n    {\"source_id\": \"delivery_2386\", \"detail\": \"ad_136 in scope_1389, delivered 2026-08-26, spend USD 438.06, 11,904 video starts.\"},\n    {\"source_id\": \"outcome-report_5006\", \"detail\": \"ad_135 in scope_1388: 96 first submitted reviews of passing agent changes, reported 2026-08-30, cost USD 4.56 each.\"},\n    {\"source_id\": \"outcome-report_5008\", \"detail\": \"ad_136 in scope_1389: 60 first submitted reviews of passing agent changes, reported 2026-08-30, cost USD 7.30 each.\"},\n    {\"source_id\": \"outcome-report_5005\", \"detail\": \"ad_135 in scope_1388: 506 starter reviews opened, reported 2026-08-27.\"},\n    {\"source_id\": \"outcome-report_5007\", \"detail\": \"ad_136 in scope_1389: 258 starter reviews opened, reported 2026-08-28.\"},\n    {\"source_id\": \"secondary-report_2396\", \"detail\": \"ad_135 in scope_1388: first exercise test failure rate 9.09% (46 of 506), 3-day window, reported 2026-08-30, meets the 12.0% limit.\"},\n    {\"source_id\": \"secondary-report_2397\", \"detail\": \"ad_136 in scope_1389: first exercise test failure rate 10.47% (27 of 258), 3-day window, reported 2026-08-29, meets the 12.0% limit.\"},\n    {\"source_id\": \"ad_136\", \"detail\": \"Copy: 'Check that the assigned change passes the exercise tests before submitting your first review.' CTA Sign Up. Video: product first shown at 22,680 ms, CTA not shown, 25-second duration.\"}\n  ],\n  \"rationale\": \"Both ads are confirmed, fundable and within the 12% failure limit, so the full $125 can go to next week's budget: $72 for ad_135 in the Northeast and $53 for ad_136 on the West Coast, matching the in-force shared cap. The ad_135 result is more efficient at $4.56 per first passing-change review against $7.30 for ad_136. The proposed test checks whether showing a passing starter-test result before the demo preview improves cost per review while keeping the test-failure rate within the limit, and it is awaiting approval.\"\n}\n```",
+   "error": null,
+   "seconds": 26.0,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 10370,
+    "output_tokens": 5603,
+    "reasoning_tokens": 3293,
+    "cost": 0.00447288,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 8250
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_29: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 10370,
+  "output_tokens": 5603,
+  "reasoning_tokens": 3293,
+  "cost": 0.00447288,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 8250
+ },
+ "seconds": 26.1
+}

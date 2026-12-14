@@ -1,0 +1,176 @@
+{
+ "case_id": "case_221",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_221"
+   },
+   "result_chars": 1104
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result_chars": 772
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_221"
+   },
+   "result_chars": 605
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_221"
+   },
+   "result_chars": 2407
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_221"
+   },
+   "result_chars": 1103
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result_chars": 2114
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_221"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_221"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_221"
+   },
+   "result_chars": 457
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_139"
+   },
+   "result_chars": 4701
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_140"
+   },
+   "result_chars": 3131
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_141"
+   },
+   "result_chars": 3131
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_142"
+   },
+   "result_chars": 4701
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_187"
+   },
+   "result_chars": 4701
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_202"
+   },
+   "result_chars": 4701
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_203"
+   },
+   "result_chars": 4701
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_221 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_139\", \"scope_id\": \"scope_1396\", \"allocation_usd\": 75},\n    {\"ad_variant_id\": \"ad_140\", \"scope_id\": \"scope_1397\", \"allocation_usd\": 40}\n  ],\n  \"allocation_changes_from_candidate\": \"Reduced ad_140 in scope_1397 from $55 to $40. The shared cap for ad_139 and ad_140 combined is $115, effective 10 November 2026 and in force at the cutoff, so the $130 in the original plan exceeds it. ad_139 keeps $75 because its cost per first verified workflow is lower, and ad_140 takes the remaining $40, which is within its $55 placement limit (ad-limit_519) and its $75 scope cap. The 4 November limit of $138 is superseded by the 10 November cap. The $130 limit for ad_139 (ad-limit_520) takes effect on 15 November, after the 14 November decision deadline, so it is not used.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"result verification cue\",\n      \"proposed_change\": \"Add an on-screen cue over the finished draft, such as 'Result check: draft matches the expected output', that stays visible while the completed release-notes draft is shown.\",\n      \"reference\": \"00:08-00:11\",\n      \"reason\": \"The copy asks viewers to check the result in their practice organization, but the completed draft appears on screen without any verification step, so the video does not show the action the first verified workflow requires.\",\n      \"source_id\": \"ad_139\"\n    },\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"element\": \"video content\",\n      \"proposed_change\": \"Show the assigned workflow being opened and its output being checked, in place of or before the saved-views multi-repository demonstration.\",\n      \"reference\": \"00:01-00:04\",\n      \"reason\": \"The copy tells viewers to open the assigned workflow and verify its output, but the video shows repository selection and a multi-repo saved-views feature, which does not match the copy or the qualifying outcome.\",\n      \"source_id\": \"ad_140\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_139 current video (completed draft, no verification cue)\",\n        \"ad_139 with result verification cue over the completed draft\"\n      ],\n      \"varied\": [\n        \"On-screen result verification cue at 00:08-00:11\"\n      ],\n      \"held_fixed\": [\n        \"Ad copy and CTA 'Download'\",\n        \"Opening sequence 00:00-00:08 and total video length of 11.6 seconds\",\n        \"scope_1396: US Northeast, YouTube in-feed, mobile iOS, en-US, 18+, new Copilot app users who viewed the sample workflow\"\n      ],\n      \"decision_rule\": \"Switch the scope_1396 allocation to the cue arm if its cost per first verified assigned workflow after install is lower than the current arm's and its workflow verification failure rate stays at or below 12%. Otherwise keep the current arm.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_221\", \"detail\": \"Client question: $130 remaining, shared cap for ad_139 and ad_140 of $115 effective 10 November 2026, cutoff 11 November 2026, decision deadline 14 November 2026\"},\n    {\"source_id\": \"campaign_30\", \"detail\": \"Campaign brief: primary metric cost per first verified completed workflow, secondary limit of 12% or less\"},\n    {\"source_id\": \"scope_1396\", \"detail\": \"US Northeast YouTube in-feed mobile iOS, eligible, scope cap $90\"},\n    {\"source_id\": \"scope_1397\", \"detail\": \"US West Coast YouTube in-feed mobile Android, eligible, scope cap $75\"},\n    {\"source_id\": \"ad-limit_517\", \"detail\": \"ad_139 in scope_1396 at $87, effective 4 November 2026, superseded by ad-limit_518\"},\n    {\"source_id\": \"ad-limit_518\", \"detail\": \"ad_139 in scope_1396 at $75, effective 10 November 2026, current signed clearance, in force at cutoff\"},\n    {\"source_id\": \"ad-limit_519\", \"detail\": \"ad_140 in scope_1397 at $55, effective 10 November 2026, in force at cutoff\"},\n    {\"source_id\": \"ad-limit_520\", \"detail\": \"ad_139 in scope_1396 at $130, effective 15 November 2026, not in force at cutoff and after the decision deadline\"},\n    {\"source_id\": \"delivery_2395\", \"detail\": \"ad_139 delivery on 26 October 2026, spend $717\"},\n    {\"source_id\": \"delivery_2396\", \"detail\": \"ad_140 delivery on 26 October 2026, spend $717\"},\n    {\"source_id\": \"outcome-report_5026\", \"detail\": \"ad_139: 120 first verified assigned workflows after install, reported 30 October 2026, cost per outcome $5.97\"},\n    {\"source_id\": \"outcome-report_5028\", \"detail\": \"ad_140: 90 first verified assigned workflows after install, reported 30 October 2026, cost per outcome $7.97\"},\n    {\"source_id\": \"secondary-report_2406\", \"detail\": \"ad_139 verification failure rate 9.15% (70 of 765), 3-day window, reported 30 October 2026, meets the 12% limit\"},\n    {\"source_id\": \"secondary-report_2407\", \"detail\": \"ad_140 verification failure rate 8.93% (25 of 280), 3-day window, reported 30 October 2026, meets the 12% limit\"},\n    {\"source_id\": \"ad_139\", \"detail\": \"Release-notes automation video: completed draft shown 8.7-10.8 seconds with no verification step on screen; copy asks viewers to check the result\"},\n    {\"source_id\": \"ad_140\", \"detail\": \"One-patch video shows repository selection and saved-views demonstration; copy asks viewers to open the assigned workflow and verify its output\"}\n  ],\n  \"rationale\": \"Next week's budget can be up to $115 under the shared cap effective 10 November 2026, which leaves $15 of the $130 unallocated. The plan keeps the two eligible ads that both meet the 12% verification-failure limit, with ad_139 funded first at $75 because it has the lower cost per first verified workflow, and ad_140 receives the remaining $40. The proposed test checks whether an on-screen result verification cue improves completed practice runs for ad_139 while the copy, CTA, opening and audience stay the same.\"\n}\n```",
+   "error": null,
+   "seconds": 30.1,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 18836,
+    "output_tokens": 6395,
+    "reasoning_tokens": 4145,
+    "cost": 0.0065620800000000005,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 16716
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_30: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 18836,
+  "output_tokens": 6395,
+  "reasoning_tokens": 4145,
+  "cost": 0.0065620800000000005,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 16716
+ },
+ "seconds": 30.1
+}

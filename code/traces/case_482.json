@@ -1,0 +1,184 @@
+{
+ "case_id": "case_482",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_482"
+   },
+   "result_chars": 809
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result_chars": 697
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_482"
+   },
+   "result_chars": 607
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_482"
+   },
+   "result_chars": 3611
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_482"
+   },
+   "result_chars": 274
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result_chars": 2701
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_482"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_482"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result_chars": 1529
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_482"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result_chars": 2065
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result_chars": 2072
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_103"
+   },
+   "result_chars": 6440
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_104"
+   },
+   "result_chars": 6440
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result_chars": 1453
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_106"
+   },
+   "result_chars": 5459
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_175"
+   },
+   "result_chars": 2072
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_176"
+   },
+   "result_chars": 2072
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_482 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_101\", \"scope_id\": \"scope_574\", \"allocation_usd\": 67}\n  ],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"headline and featured product shown\",\n      \"proposed_change\": \"Show the featured Da Hong Pao oolong tiramisu drink named in the ad copy, and use one product name in the headline and annotation (currently 'tea'ramisu' in the headline and 'tiramisu Base' in the annotation).\",\n      \"reference\": \"image 1, headline 'tea'ramisu Da Hong Pao Milk tea with Cap' at 88% of image height, with annotation 'tiramisu Base' at 77%\",\n      \"reason\": \"The copy asks people to choose Da Hong Pao oolong or matcha, but the image shows a Da Hong Pao milk tea with a cap. The mismatch and the naming inconsistency may explain why this ad produced no fulfilled featured-drink orders in the final count.\",\n      \"source_id\": \"ad_102\"\n    },\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"element\": \"headline legibility\",\n      \"proposed_change\": \"Keep the funded matcha creative as it is. In the follow-up test, use a plainer headline font than the handwritten script, while keeping the 'Matcha Latte' wording.\",\n      \"reference\": \"image, headline 'tea'ramisu Matcha Latte' at 17% of image height and 'tea'ramisu Matcha Latte with Cap' at 88%\",\n      \"reason\": \"The image uses a handwritten script font inside a polaroid frame, which may be hard to read at small ad sizes. This is a low-risk way to check readability without changing the product shown.\",\n      \"source_id\": \"ad_101\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Revised Da Hong Pao oolong tiramisu image, with the same copy line as ad_102\",\n        \"Matcha tea'ramisu creative from ad_101 (current funded control)\"\n      ],\n      \"varied\": [\"product shown and headline in the image\"],\n      \"held_fixed\": [\n        \"scope_574 Los Angeles targeting, audience and placement\",\n        \"Google Display, mobile, iOS, en-US, age band 35-44\",\n        \"ad copy line 'Which tiramisu tea are you picking up?'\",\n        \"primary metric fulfilled paid featured-drink orders, de-duplicated by order ID\"\n      ],\n      \"decision_rule\": \"Move funding to the revised arm only if it reports a confirmed cost per fulfilled featured-drink order below $11.25 (ad_101's result) and paid_pickup_cancellation_rate at or below 8.0%. Otherwise keep ad_101 at $67 and stop ad_102.\",\n      \"fits_deadline\": false,\n      \"timing_basis\": \"Any new arm would start on 2026-07-22 (day zero). In this case the fastest outcome report came 7 days after delivery (delivery 07-07, report 07-14), so the earliest result would be about 2026-07-29, after the 2026-07-24 decision deadline. The test can inform the next pickup promotion but not this decision.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_482\", \"detail\": \"Decision on 2026-07-24 for fulfilled paid featured tiramisu drink orders; primary cost per outcome; secondary paid pickup cancellation rate at or below 8.0%.\"},\n    {\"source_id\": \"campaign_22\", \"detail\": \"Brief names the featured matcha and Da Hong Pao oolong tiramisu drinks; this request's budget is $135.\"},\n    {\"source_id\": \"scope_574\", \"detail\": \"Los Angeles, Google Display, eligible, scope cap $135.\"},\n    {\"source_id\": \"scope_575\", \"detail\": \"Orange County, not eligible, so nothing can be funded there.\"},\n    {\"source_id\": \"ad-limit_113\", \"detail\": \"ad_101 in scope_574 has a $67 ceiling, effective 2026-07-21 and in force at the cutoff.\"},\n    {\"source_id\": \"outcome-report_2482\", \"detail\": \"ad_101 in scope_574: 48 fulfilled paid featured tiramisu drink orders, cost per outcome $11.25, reported 2026-07-14.\"},\n    {\"source_id\": \"secondary-report_1257\", \"detail\": \"ad_101 in scope_574: paid pickup cancellation 18 of 303, 5.94%, within the 8.0% limit, reported 2026-07-14.\"},\n    {\"source_id\": \"delivery_1188\", \"detail\": \"ad_101 in scope_574 delivered 2026-07-07 with $540.00 spend.\"},\n    {\"source_id\": \"outcome-report_2484\", \"detail\": \"ad_102 in scope_574: final reconciled count of 0 fulfilled featured tiramisu drink orders, reported 2026-07-21.\"},\n    {\"source_id\": \"outcome-report_2483\", \"detail\": \"ad_102 in scope_574: earlier report with qualification review still open, superseded by the final reconciled count.\"},\n    {\"source_id\": \"outcome-report_2487\", \"detail\": \"Dashboard placeholder showing 0; the signed qualifying outcome report controls the decision.\"},\n    {\"source_id\": \"secondary-report_1256\", \"detail\": \"ad_102 in scope_574: paid pickup cancellation 18 of 324, 5.56%, reported 2026-07-14.\"},\n    {\"source_id\": \"delivery_1187\", \"detail\": \"ad_102 in scope_574 delivered 2026-07-07 with $454.72 spend.\"},\n    {\"source_id\": \"delivery_1189\", \"detail\": \"ad_102 in scope_575 delivered 2026-06-28 with 8 qualifying outcomes at $28.42 each; not fundable because the scope is not eligible.\"},\n    {\"source_id\": \"ad_102\", \"detail\": \"Copy asks for Da Hong Pao oolong or matcha, but the image shows a Da Hong Pao milk tea with cap and a 'tea'ramisu' / 'tiramisu Base' naming inconsistency.\"},\n    {\"source_id\": \"ad_101\", \"detail\": \"Matcha tea'ramisu image that matches its copy; the handwritten script font may affect readability.\"}\n  ],\n  \"rationale\": \"Commit $67 to ad_101 in the Los Angeles scope, which has confirmed results of 48 fulfilled featured tiramisu orders at $11.25 each and 5.94% paid pickup cancellation, within the 8.0% limit and the ad's current $67 ceiling. Do not fund ad_102: its final reconciled count is zero and its primary result is unavailable, and the Orange County scope is not eligible. Because the settled count is zero, a follow-up creative test for ad_102 is worth running after the decision deadline, but it cannot report before 2026-07-24.\"\n}\n```",
+   "error": null,
+   "seconds": 45.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 19957,
+    "output_tokens": 10090,
+    "reasoning_tokens": 7707,
+    "cost": 0.00863378,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 17837
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_22: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 19957,
+  "output_tokens": 10090,
+  "reasoning_tokens": 7707,
+  "cost": 0.00863378,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 17837
+ },
+ "seconds": 45.4
+}

@@ -1,0 +1,174 @@
+{
+ "case_id": "case_132",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_132"
+   },
+   "result_chars": 740
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 924
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_132"
+   },
+   "result_chars": 631
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_132"
+   },
+   "result_chars": 2991
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_132"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 2156
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_132"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_132"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 3082
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_132"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_06"
+   },
+   "result_chars": 1358
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_07"
+   },
+   "result_chars": 1398
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_08"
+   },
+   "result_chars": 1358
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result_chars": 2063
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_10"
+   },
+   "result_chars": 1535
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "result_chars": 1325
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_145"
+   },
+   "result_chars": 2063
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_132 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_09\", \"scope_id\": \"scope_1127\", \"allocation_usd\": 125.0}],\n  \"allocation_changes_from_candidate\": \"none. ad_09 in scope_1127 stays the only funded pair. ad_11 is also fundable there with the same 170 confirmed outcomes and a lower late-gift rate, but its creative (outcome record for ad_11 and its image) shows AirPods Max 2, not Apple Watch, so it cannot satisfy the placement requirement for an Apple Watch close-up. ad_145 is not fundable because scope_1128 is not eligible.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"element\": \"product image\",\n      \"proposed_change\": \"Keep the Apple Watch Series 12 product shot in dark brown Milanese loop with the watch face and green sensor on the case back in frame as the close-up the placement review requires.\",\n      \"reference\": \"vertical_position_pct 19 to 65 (product shot, face and case back)\",\n      \"reason\": \"This is the only fundable Apple Watch creative, and it is the asset that satisfies the placement approval.\",\n      \"source_id\": \"ad_09\"\n    },\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"element\": \"on-image headline and URL\",\n      \"proposed_change\": \"Before shipping, confirm that the on-image headline 'The most accurate heart rate sensing in a wearable' and the apple.com/HRAccuracy address are approved for a Target ad. Their claim comes from an Apple-conducted study, and the URL points away from Target, so the image may need a version without them.\",\n      \"reference\": \"headline at 19%; address at 73.5%\",\n      \"reason\": \"The claim depends on an Apple study dated July to August 2026, and the URL sends shoppers off Target. Neither is part of the Target offer copy the campaign is funding.\",\n      \"source_id\": \"ad_09\"\n    },\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"element\": \"ad copy offer line\",\n      \"proposed_change\": \"Keep the copy line 'Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target' with the Shop Now CTA.\",\n      \"reference\": \"Copy line 'Apple Watch Series 12. Buy now & save 5% with Target Circle Card.'\",\n      \"reason\": \"This copy is attached to the funded ad_09 record and the Target-branded offer and terms line should stay with the Apple Watch image.\",\n      \"source_id\": \"ad_09\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Apple Watch Series 12 image with product and offer copy first: 'Apple Watch Series 12. Buy now & save 5% with Target Circle Card.'\",\n        \"Apple Watch Series 12 image with pickup availability first: 'Check holiday pickup availability for this Apple Watch before you order.' followed by the same offer line\"\n      ],\n      \"varied\": [\"Opening line: product and offer first versus holiday pickup availability first\"],\n      \"held_fixed\": [\n        \"Apple Watch Series 12 product image\",\n        \"Shop Now CTA\",\n        \"Target Circle Card offer line and terms\",\n        \"scope_1127 Twin Cities, Google Display, mobile, iOS, en-US, 18-24\"\n      ],\n      \"decision_rule\": \"Lead with pickup availability only if the pickup-led arm has more confirmed net fulfilled featured Apple units than the product-led arm, and its late_gift_fulfillment_rate is at or below 6.0%.\",\n      \"timing_basis\": \"Start on 2026-12-18 as day zero. Delivery takes 3 days (through 2026-12-21). Outcome reports arrived 5 days after delivery in delivery_2025 (delivery 2026-12-07, outcome-report_4255 on 2026-12-12), so the earliest reading is about 2026-12-26, after the 2026-12-21 decision deadline. The test could inform the next holiday fulfillment window, not this decision.\",\n      \"fits_deadline\": false\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_132\", \"detail\": \"Question on the placement review, pickup headline, Apple Watch close-up requirement, net fulfilled featured Apple unit outcome, late gift fulfillment limit of 6.0%, budget 125.0 USD as of 2026-12-18.\"},\n    {\"source_id\": \"scope_1127\", \"detail\": \"Eligible Twin Cities Google Display mobile scope with a 125.0 USD cap; the only eligible scope in the evidence.\"},\n    {\"source_id\": \"scope_1128\", \"detail\": \"Chicago scope marked not eligible; ad_145 ran here and is not fundable.\"},\n    {\"source_id\": \"ad_09\", \"detail\": \"Apple Watch Series 12 campaign ad in scope_1127; 170 confirmed net fulfilled outcomes, late gift fulfillment 4.17% (20/480) meeting the 6.0% limit.\"},\n    {\"source_id\": \"delivery_2025\", \"detail\": \"ad_09 delivery on 2026-12-07 with 790.8 USD spend and 87,969 impressions.\"},\n    {\"source_id\": \"outcome-report_4255\", \"detail\": \"Net fulfilled featured Apple unit outcome count of 170, reported 2026-12-12 before the cutoff.\"},\n    {\"source_id\": \"outcome-report_4254\", \"detail\": \"Featured units ordered count of 480 for ad_09, reported 2026-12-10.\"},\n    {\"source_id\": \"secondary-report_2086\", \"detail\": \"Late gift fulfillment for ad_09: 20 of 480 with a 3-day window, reported 2026-12-11.\"},\n    {\"source_id\": \"ad_11\", \"detail\": \"AirPods Max 2 ad in scope_1127 with 170 confirmed outcomes and 2.94% late gift fulfillment; not funded because its creative does not show Apple Watch.\"},\n    {\"source_id\": \"ad_145\", \"detail\": \"Pickup-led Apple Watch ad with 230 outcomes and 3.7% late gift fulfillment in scope_1128, not fundable because the scope is not eligible.\"},\n    {\"source_id\": \"ad_06\", \"detail\": \"Apple holiday assortment ad whose copy asks shoppers to check ZIP-code delivery; no fundable performance record exists for this ad.\"}\n  ],\n  \"rationale\": \"We recommend funding ad_09 at 125 USD in the Twin Cities scope, the only eligible placement, because it is the only fundable Apple Watch creative with 170 confirmed net fulfilled featured units and a 4.17% late gift fulfillment rate under the 6.0% limit. Keep the Apple Watch product shot and the 5% Circle Card offer line visible, and check the image's Apple study claim and apple.com link before launch. No fundable evidence shows that pickup availability should lead the ad, since the only pickup-led version ran in an ineligible scope, so we propose a test that will not read before the 21 December deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 34.1,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12076,
+    "output_tokens": 7258,
+    "reasoning_tokens": 4820,
+    "cost": 0.00564158,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 9956
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12076,
+  "output_tokens": 7258,
+  "reasoning_tokens": 4820,
+  "cost": 0.00564158,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 9956
+ },
+ "seconds": 34.2
+}

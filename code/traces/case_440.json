@@ -1,0 +1,202 @@
+{
+ "case_id": "case_440",
+ "source": "model_repaired",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_440"
+   },
+   "result_chars": 1089
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result_chars": 1101
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_440"
+   },
+   "result_chars": 634
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_440"
+   },
+   "result_chars": 3051
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_440"
+   },
+   "result_chars": 1135
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result_chars": 2489
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_440"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_440"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_440"
+   },
+   "result_chars": 453
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_151"
+   },
+   "result_chars": 2168
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_152"
+   },
+   "result_chars": 2168
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_196"
+   },
+   "result_chars": 4753
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_197"
+   },
+   "result_chars": 4753
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result_chars": 2168
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "result_chars": 4753
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_30"
+   },
+   "result_chars": 4753
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_31"
+   },
+   "result_chars": 2168
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_440 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_29\", \"scope_id\": \"scope_556\", \"allocation_usd\": 138}],\n  \"allocation_changes_from_candidate\": \"The starting split of $65 for ad_28 and $80 for ad_29 is replaced. ad_limit_712 (in force at the cutoff) is a signed, indivisible $138 booking for ad_29 in scope_556 with no partial placement, so the $80 amount cannot be bought. ad_limit_710 sets the ad_28 block at $65, and that block cannot be added alongside the $138 block within the $145 budget, so ad_28 receives nothing. The $65 ad_28 quote is also the lower projection: $65 of its historical spend yields about 12 outcomes against about 19 for the $138 ad_29 block. ad_limit_711 ($71) is superseded by the signed quote and is not used.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"element\": \"legal disclaimer in closing frame\",\n      \"proposed_change\": \"Correct 'Terms & rest's apply' to 'Terms & restrictions apply' before the block launches.\",\n      \"reference\": \"00:10-00:12\",\n      \"reason\": \"The closing frame carries the offer terms and the word 'rest's' is a typo in the disclaimer. Fixing it before the $138 block runs keeps the funded ad's qualifiers accurate for the four-line offer.\",\n      \"source_id\": \"video-segment_536\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_440\", \"detail\": \"Question sets a $145 budget, one indivisible block, projected count from historical spend and outcomes, and a transfer failure limit of 10% or less.\"},\n    {\"source_id\": \"campaign_06\", \"detail\": \"Primary outcome is four distinct lines active with ports complete within seven days; secondary limit is number transfer failure rate at or below 10%.\"},\n    {\"source_id\": \"scope_556\", \"detail\": \"Dallas–Fort Worth, Instagram feed, eligible, no scope-level cap; the only eligible scope in the bundle.\"},\n    {\"source_id\": \"scope_557\", \"detail\": \"Monterrey, not eligible for funding; excluded despite 108 qualifying outcomes for ad_28.\"},\n    {\"source_id\": \"ad-limit_712\", \"detail\": \"Signed indivisible $138 booking for ad_29 in scope_556, effective 2026-03-12, in force at the cutoff; the block is taken in full.\"},\n    {\"source_id\": \"ad-limit_710\", \"detail\": \"Signed indivisible $65 booking for ad_28 in scope_556, effective 2026-03-12; not affordable alongside the $138 block within $145.\"},\n    {\"source_id\": \"ad-limit_711\", \"detail\": \"Provisional $71 quote for ad_28, superseded by the signed quote; not used.\"},\n    {\"source_id\": \"delivery_1161\", \"detail\": \"ad_29 in scope_556, 2026-02-27, spend $447.08 with 64 qualifying outcomes; basis for the projected count.\"},\n    {\"source_id\": \"delivery_1160\", \"detail\": \"ad_28 in scope_556, 2026-02-27, spend $447.08 with 88 qualifying outcomes; compared against ad_29.\"},\n    {\"source_id\": \"outcome-report_2426\", \"detail\": \"ad_29 four distinct lines active and ports complete: 64 outcomes, reported 2026-03-10, before the cutoff.\"},\n    {\"source_id\": \"outcome-report_2424\", \"detail\": \"ad_28 four distinct lines active and ports complete: 88 outcomes, reported 2026-03-10, before the cutoff.\"},\n    {\"source_id\": \"secondary-report_1230\", \"detail\": \"ad_29 number transfer failure rate: 20 of 268, 7.46%, reported 2026-03-05, within the 10% limit.\"},\n    {\"source_id\": \"secondary-report_1229\", \"detail\": \"ad_28 number transfer failure rate: 36 of 468, 7.69%, reported 2026-03-05, within the 10% limit.\"},\n    {\"source_id\": \"video-segment_536\", \"detail\": \"ad_29 closing frame, 00:10-00:12, shows the offer terms with the 'rest's apply' typo.\"}\n  ],\n  \"rationale\": \"The $138 signed block for ad_29 in Dallas–Fort Worth is the only option that fits the $145 budget and has the higher projected count of about 19 completed households, against about 12 for the $65 ad_28 block, which cannot be combined with it. Both ads meet the transfer failure limit of 10% or less (7.46% for ad_29), and the Monterrey scope is excluded because it is not eligible. The remaining $7 is not enough for any signed block, so it stays unspent.\"\n}\n```",
+   "error": null,
+   "seconds": 24.7,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 18850,
+    "output_tokens": 4907,
+    "reasoning_tokens": 3271,
+    "cost": 0.0058208800000000005,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 16730
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "message": "Your plan for case_440 failed these hard checks:\n- text mentions internal tooling ('in the bundle'); write as the analyst speaking to the client\nHere was your answer:\n```json\n{\"allocations\": [{\"ad_variant_id\": \"ad_29\", \"scope_id\": \"scope_556\", \"allocation_usd\": 138}], \"allocation_changes_from_candidate\": \"The starting split of $65 for ad_28 and $80 for ad_29 is replaced. ad_limit_712 (in force at the cutoff) is a signed, indivisible $138 booking for ad_29 in scope_556 with no partial placement, so the $80 amount cannot be bought. ad_limit_710 sets the ad_28 block at $65, and that block cannot be added alongside the $138 block within the $145 budget, so ad_28 receives nothing. The $65 ad_28 quote is also the lower projection: $65 of its historical spend yields about 12 outcomes against about 19 for the $138 ad_29 block. ad_limit_711 ($71) is superseded by the signed quote and is not used.\", \"creative_recommendations\": [{\"ad_variant_id\": \"ad_29\", \"element\": \"legal disclaimer in closing frame\", \"proposed_change\": \"Correct 'Terms & rest's apply' to 'Terms & restrictions apply' before the block launches.\", \"reference\": \"00:10-00:12\", \"reason\": \"The closing frame carries the offer terms and the word 'rest's' is a typo in the disclaimer. Fixing it before the $138 block runs keeps the funded ad's qualifiers accurate for the four-line offer.\", \"source_id\": \"video-segment_536\"}], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"case_440\", \"detail\": \"Question sets a $145 budget, one indivisible block, projected count from historical spend and outcomes, and a transfer failure limit of 10% or less.\"}, {\"source_id\": \"campaign_06\", \"detail\": \"Primary outcome is four distinct lines active with ports complete within seven days; secondary limit is number transfer failure rate at or below 10%.\"}, {\"source_id\": \"scope_556\", \"detail\": \"Dallas–Fort Worth, Instagram feed, eligible, no scope-level cap; the only eligible scope in the bundle.\"}, {\"source_id\": \"scope_557\", \"detail\": \"Monterrey, not eligible for funding; excluded despite 108 qualifying outcomes for ad_28.\"}, {\"source_id\": \"ad-limit_712\", \"detail\": \"Signed indivisible $138 booking for ad_29 in scope_556, effective 2026-03-12, in force at the cutoff; the block is taken in full.\"}, {\"source_id\": \"ad-limit_710\", \"detail\": \"Signed indivisible $65 booking for ad_28 in scope_556, effective 2026-03-12; not affordable alongside the $138 block within $145.\"}, {\"source_id\": \"ad-limit_711\", \"detail\": \"Provisional $71 quote for ad_28, superseded by the signed quote; not used.\"}, {\"source_id\": \"delivery_1161\", \"detail\": \"ad_29 in scope_556, 2026-02-27, spend $447.08 with 64 qualifying outcomes; basis for the projected count.\"}, {\"source_id\": \"delivery_1160\", \"detail\": \"ad_28 in scope_556, 2026-02-27, spend $447.08 with 88 qualifying outcomes; compared against ad_29.\"}, {\"source_id\": \"outcome-report_2426\", \"detail\": \"ad_29 four distinct lines active and ports complete: 64 outcomes, reported 2026-03-10, before the cutoff.\"}, {\"source_id\": \"outcome-report_2424\", \"detail\": \"ad_28 four distinct lines active and ports complete: 88 outcomes, reported 2026-03-10, before the cutoff.\"}, {\"source_id\": \"secondary-report_1230\", \"detail\": \"ad_29 number transfer failure rate: 20 of 268, 7.46%, reported 2026-03-05, within the 10% limit.\"}, {\"source_id\": \"secondary-report_1229\", \"detail\": \"ad_28 number transfer failure rate: 36 of 468, 7.69%, reported 2026-03-05, within the 10% limit.\"}, {\"source_id\": \"video-segment_536\", \"detail\": \"ad_29 closing frame, 00:10-00:12, shows the offer terms with the 'rest's apply' typo.\"}], \"rationale\": \"The $138 signed block for ad_29 in Dallas–Fort Worth is the only option that fits the $145 budget and has the higher projected count of about 19 completed households, against about 12 for the $65 ad_28 block, which cannot be combined with it. Both ads meet the transfer failure limit of 10% or less (7.46% for ad_29), and the Monterrey scope is excluded because it is not eligible. The r",
+   "text": "```json\n{\"allocations\": [{\"ad_variant_id\": \"ad_29\", \"scope_id\": \"scope_556\", \"allocation_usd\": 138}], \"allocation_changes_from_candidate\": \"The initial split of $65 for ad_28 and $80 for ad_29 is replaced. ad-limit_712, in force at the cutoff, is a signed, indivisible $138 booking for ad_29 in scope_556 with no partial placement, so the $80 amount cannot be bought. ad-limit_710 sets the ad_28 block at $65, and that block cannot be added alongside the $138 block within the $145 budget, so ad_28 receives nothing. ad-limit_711 ($71) is a provisional quote that the signed quote supersedes, so it is not used.\", \"creative_recommendations\": [{\"ad_variant_id\": \"ad_29\", \"element\": \"legal disclaimer in closing frame\", \"proposed_change\": \"Correct 'Terms & rest's apply' to 'Terms & restrictions apply' before the $138 block launches.\", \"reference\": \"00:10.3-00:11.6\", \"reason\": \"The closing frame carries the offer terms, and 'rest's' is a typo in the disclaimer. Fixing it before the funded block runs keeps the qualifiers accurate for the four-line offer.\", \"source_id\": \"video-segment_536\"}], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"case_440\", \"detail\": \"Question sets a $145 budget, one indivisible block, a projected count from historical spend and outcomes, and a transfer failure limit of 10% or less.\"}, {\"source_id\": \"campaign_06\", \"detail\": \"Primary outcome is four distinct lines active with ports complete within seven days; secondary limit is number transfer failure rate at or below 10%.\"}, {\"source_id\": \"scope_556\", \"detail\": \"Dallas–Fort Worth, Instagram feed, eligible, no scope-level cap; the only eligible scope in this campaign.\"}, {\"source_id\": \"scope_557\", \"detail\": \"Monterrey, not eligible for funding; excluded despite 108 qualifying outcomes for ad_28.\"}, {\"source_id\": \"ad-limit_712\", \"detail\": \"Signed indivisible $138 booking for ad_29 in scope_556, effective 2026-03-12, in force at the cutoff; the block is taken in full.\"}, {\"source_id\": \"ad-limit_710\", \"detail\": \"Signed indivisible $65 booking for ad_28 in scope_556, effective 2026-03-12; not affordable alongside the $138 block within $145.\"}, {\"source_id\": \"ad-limit_711\", \"detail\": \"Provisional $71 quote for ad_28, superseded by the signed quote; not used.\"}, {\"source_id\": \"delivery_1161\", \"detail\": \"ad_29 in scope_556, delivered 2026-02-27, spend $447.08 with 64 qualifying outcomes; basis for the projected count.\"}, {\"source_id\": \"delivery_1160\", \"detail\": \"ad_28 in scope_556, delivered 2026-02-27, spend $447.08 with 88 qualifying outcomes; compared against ad_29.\"}, {\"source_id\": \"outcome-report_2426\", \"detail\": \"ad_29 four distinct lines active and ports complete: 64 outcomes, reported 2026-03-10, before the cutoff.\"}, {\"source_id\": \"outcome-report_2424\", \"detail\": \"ad_28 four distinct lines active and ports complete: 88 outcomes, reported 2026-03-10, before the cutoff.\"}, {\"source_id\": \"secondary-report_1230\", \"detail\": \"ad_29 number transfer failure rate: 20 of 268, 7.46%, reported 2026-03-05, within the 10% limit.\"}, {\"source_id\": \"secondary-report_1229\", \"detail\": \"ad_28 number transfer failure rate: 36 of 468, 7.69%, reported 2026-03-05, within the 10% limit.\"}, {\"source_id\": \"video-segment_536\", \"detail\": \"ad_29 closing frame, 10.3-11.6 seconds, shows the offer terms with the 'rest's apply' typo.\"}],\n\"rationale\": \"The signed $138 block for ad_29 in Dallas–Fort Worth is the only option that fits the $145 budget and projects a higher completed-household count than the $65 ad_28 block, which cannot be combined with it. Both ads meet the transfer failure limit of 10% or less (7.46% for ad_29), and the Monterrey scope is excluded because it is not eligible. The remaining budget is not enough for any signed block, so it stays unallocated.\"}\n```",
+   "error": null,
+   "seconds": 14.8,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 20478,
+    "output_tokens": 2972,
+    "reasoning_tokens": 1432,
+    "cost": 0.00517898,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 18358
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_06: unknown id",
+  "dropped evidence ref campaign_06: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 2,
+  "input_tokens": 39328,
+  "output_tokens": 7879,
+  "reasoning_tokens": 4703,
+  "cost": 0.01099986,
+  "cache_read_input_tokens": 4236,
+  "cache_creation_input_tokens": 35088
+ },
+ "seconds": 39.6
+}

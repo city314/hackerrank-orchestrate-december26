@@ -1,0 +1,176 @@
+{
+ "case_id": "case_189",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_189"
+   },
+   "result_chars": 1093
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result_chars": 772
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_189"
+   },
+   "result_chars": 634
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_189"
+   },
+   "result_chars": 3968
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_189"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result_chars": 2114
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_189"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_189"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_189"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_139"
+   },
+   "result_chars": 4941
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_140"
+   },
+   "result_chars": 3131
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_141"
+   },
+   "result_chars": 3131
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_142"
+   },
+   "result_chars": 4941
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_187"
+   },
+   "result_chars": 4941
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_202"
+   },
+   "result_chars": 4941
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_203"
+   },
+   "result_chars": 4941
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_189 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_139\", \"scope_id\": \"scope_415\", \"allocation_usd\": 130}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_189\", \"detail\": \"Objective is lowest cost per first verified assigned workflow after install, with a practice-organization share of at least 82%, a $130 budget and a 16 November 2026 decision deadline.\"},\n    {\"source_id\": \"scope_415\", \"detail\": \"US Northeast, YouTube in-feed, eligible, $130 scope cap, the only fundable scope.\"},\n    {\"source_id\": \"scope_416\", \"detail\": \"Poland (Warsaw) scope, not eligible, so no funding.\"},\n    {\"source_id\": \"delivery_946\", \"detail\": \"ad_139 in scope_415 delivered on 30 October 2026 for $559.38 spend, the basis for its cost per outcome.\"},\n    {\"source_id\": \"outcome-report_1934\", \"detail\": \"ad_139 in scope_415 shows 84 first verified assigned workflows after install, a signed review reported 9 November 2026 that replaces the earlier cumulative count, giving a confirmed cost of $6.66.\"},\n    {\"source_id\": \"outcome-report_1931\", \"detail\": \"Earlier cumulative count of 144 for ad_139 in scope_415, superseded by the signed review outcome-report_1934.\"},\n    {\"source_id\": \"secondary-report_2516\", \"detail\": \"ad_139 in scope_415 audit: 50 of 60 audited first workflow starts in the assigned practice organization (83.33%), reported 12 November 2026, meeting the 82% limit.\"},\n    {\"source_id\": \"outcome-report_1933\", \"detail\": \"ad_140 in scope_415 shows 108 first verified workflows, a lower confirmed cost of $5.18, but its audit is not yet settled.\"},\n    {\"source_id\": \"secondary-report_2517\", \"detail\": \"Latest audit snapshot for ad_140 in scope_415, reported 12 November 2026 with the numerator pending and settling on 18 November 2026, so the ad is deferred.\"},\n    {\"source_id\": \"secondary-report_2519\", \"detail\": \"Audit report for ad_140 published after the 13 November 2026 evidence cutoff, so it was not used.\"},\n    {\"source_id\": \"delivery_948\", \"detail\": \"ad_139 in scope_416 delivered on 30 October 2026 for $559.38 spend, outside the eligible scope.\"}\n  ],\n  \"rationale\": \"I recommend spending the full $130 on ad_139 in the US Northeast, which is the only fundable pair: it has a confirmed cost of $6.66 per verified first workflow and its latest practice-organization audit (50 of 60, 83.33%) clears the 82% limit. The lower-cost ad_140 at $5.18 cannot be booked yet because its latest audit is still pending until 18 November, after the 16 November decision deadline, so it is deferred. The Warsaw scope is not eligible, so no budget goes there.\"\n}\n```",
+   "error": null,
+   "seconds": 17.6,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 19424,
+    "output_tokens": 3486,
+    "reasoning_tokens": 2424,
+    "cost": 0.005225179999999999,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 17304
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref secondary-report_2519: after cutoff"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 19424,
+  "output_tokens": 3486,
+  "reasoning_tokens": 2424,
+  "cost": 0.005225179999999999,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 17304
+ },
+ "seconds": 17.7
+}

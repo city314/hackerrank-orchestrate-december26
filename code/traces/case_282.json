@@ -1,0 +1,169 @@
+{
+ "case_id": "case_282",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_282"
+   },
+   "result_chars": 1235
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 701
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_282"
+   },
+   "result_chars": 588
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_282"
+   },
+   "result_chars": 2979
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_282"
+   },
+   "result_chars": 890
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 3315
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_282"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_282"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_282"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_153"
+   },
+   "result_chars": 7915
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_32"
+   },
+   "result_chars": 4873
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_33"
+   },
+   "result_chars": 7915
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_34"
+   },
+   "result_chars": 1400
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_35"
+   },
+   "result_chars": 4873
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_36"
+   },
+   "result_chars": 7915
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_282 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_34\", \"scope_id\": \"scope_471\", \"allocation_usd\": 150}],\n  \"allocation_changes_from_candidate\": \"none. The plan keeps the candidate allocation of the full $150 to ad_34 in scope_471. ad_34 and ad_33 are full-budget alternatives, and ad_34's signed contribution of $9.40 per qualifying order (ad-limit_748) gives it the stronger net value after the $0.65 per-order incentive. Its $150 booking is within the scope cap (scope_471) and the ad limit in force at the cutoff (ad-limit_748).\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_282\", \"detail\": \"Net-value question for Stack Leatherette in Mumbai, $150 budget, $0.65 per-order incentive, 10% eligible return-rate limit, as of 2026-05-15\"},\n    {\"source_id\": \"campaign_07\", \"detail\": \"Stack Leatherette campaign; success event is a retained eligible Stack case order\"},\n    {\"source_id\": \"scope_471\", \"detail\": \"Mumbai Facebook feed scope, eligible, scope cap $150\"},\n    {\"source_id\": \"scope_472\", \"detail\": \"Dubai scope, not eligible, so excluded from funding\"},\n    {\"source_id\": \"ad-limit_748\", \"detail\": \"Signed $150 booking terms for ad_34 in scope_471, contribution $9.40 per qualifying order, in force at cutoff\"},\n    {\"source_id\": \"ad-limit_746\", \"detail\": \"Signed $150 booking terms for ad_33 in scope_471, contribution $6.00 per qualifying order, in force at cutoff\"},\n    {\"source_id\": \"ad_34\", \"detail\": \"Campaign image ad (fit-and-finish image 03), no CTA or offer text in the ad\"},\n    {\"source_id\": \"ad_33\", \"detail\": \"Campaign carousel ad, same scope; contribution is lower per qualifying order\"},\n    {\"source_id\": \"delivery_1032\", \"detail\": \"ad_34 delivery on 2026-05-04, $904.12 spend, 5,465 interactions\"},\n    {\"source_id\": \"delivery_1031\", \"detail\": \"ad_33 delivery on 2026-05-04, $904.12 spend, 2,954 interactions\"},\n    {\"source_id\": \"outcome-report_2132\", \"detail\": \"ad_34 retained eligible Stack case orders: 154, reported 2026-05-11\"},\n    {\"source_id\": \"outcome-report_2131\", \"detail\": \"ad_34 case orders placed: 483, reported 2026-05-07\"},\n    {\"source_id\": \"outcome-report_2130\", \"detail\": \"ad_33 retained eligible Stack case orders: 196, reported 2026-05-11\"},\n    {\"source_id\": \"outcome-report_2129\", \"detail\": \"ad_33 case orders placed: 826, reported 2026-05-06\"},\n    {\"source_id\": \"secondary-report_1101\", \"detail\": \"ad_34 eligible case return rate 7.25% (35 of 483), 7-day window, reported 2026-05-14, meets the 10% limit\"},\n    {\"source_id\": \"secondary-report_1100\", \"detail\": \"ad_33 eligible case return rate 7.63% (63 of 826), 7-day window, reported 2026-05-13, meets the 10% limit\"},\n    {\"source_id\": \"outcome-report_2133\", \"detail\": \"ad_33 later outcome report published after the 2026-05-15 cutoff, not used\"}\n  ],\n  \"rationale\": \"The ad_34 reservation gives the stronger net return on the full $150 booking, because its signed contribution of $9.40 per qualifying order outweighs ad_33's $6.00 even though ad_33 converts more per dollar. Both reservations keep the eligible return rate within the 10% limit, and the $150 allocation stays inside the scope cap and the ad limit in force. The plan therefore funds ad_34 in Mumbai and leaves no budget unallocated.\"\n}\n```",
+   "error": null,
+   "seconds": 18.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 21986,
+    "output_tokens": 3677,
+    "reasoning_tokens": 2286,
+    "cost": 0.005833080000000001,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 19866
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_07: unknown id",
+  "dropped evidence ref outcome-report_2133: after cutoff"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 21986,
+  "output_tokens": 3677,
+  "reasoning_tokens": 2286,
+  "cost": 0.005833080000000001,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 19866
+ },
+ "seconds": 19.0
+}

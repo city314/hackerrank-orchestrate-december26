@@ -1,0 +1,160 @@
+{
+ "case_id": "case_296",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_296"
+   },
+   "result_chars": 946
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 727
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_296"
+   },
+   "result_chars": 319
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_296"
+   },
+   "result_chars": 2357
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_296"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 1475
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_296"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_296"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_296"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result_chars": 1429
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_125"
+   },
+   "result_chars": 1429
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_126"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_182"
+   },
+   "result_chars": 1429
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_296 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_124\", \"scope_id\": \"scope_1402\", \"allocation_usd\": 155}],\n  \"allocation_changes_from_candidate\": \"Shifted the full $155 block from ad_123 to ad_124 in scope_1402. Your signed contribution terms, effective 2026-06-16 and before the 2026-06-17 cutoff, pay $25 per qualifying unit for ad_124 against $18 for ad_123, and the question asks us to maximize contribution on that basis. Both ads are fundable, with confirmed primary results and secondary returns below your 8% limit, so the switch changes only which product leads.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_296\", \"detail\": \"Signed contribution terms effective 2026-06-16: $18 per qualifying unit for ad_123 and $25 for ad_124, already net of returns and offer credits; secondary limit is coastal_collection_return_rate at or below 8.0%.\"},\n    {\"source_id\": \"campaign_26\", \"detail\": \"Bose Coastal Collection campaign; qualifying outcome is a paid, fulfilled retained eligible Coastal Collection order.\"},\n    {\"source_id\": \"scope_1402\", \"detail\": \"Eligible US, New York, Instagram Stories scope with a scope cap of $155.00, equal to the block being allocated.\"},\n    {\"source_id\": \"ad_124\", \"detail\": \"QuietComfort Headphones (2nd Gen) video; 192 retained eligible orders reported, fundable, primary confirmed.\"},\n    {\"source_id\": \"ad_123\", \"detail\": \"Bose Sport Open Earbuds image; 240 retained eligible orders reported, fundable, primary confirmed, $18 per qualifying unit.\"},\n    {\"source_id\": \"delivery_2403\", \"detail\": \"ad_124 delivery on 2026-06-05, $1,090.08 spend, 71,044 impressions.\"},\n    {\"source_id\": \"delivery_2402\", \"detail\": \"ad_123 delivery on 2026-06-05, $1,090.08 spend, 96,056 impressions.\"},\n    {\"source_id\": \"outcome-report_5042\", \"detail\": \"ad_124 retained eligible Coastal Collection orders: 192, reported 2026-06-13.\"},\n    {\"source_id\": \"outcome-report_5040\", \"detail\": \"ad_123 retained eligible Coastal Collection orders: 240, reported 2026-06-13.\"},\n    {\"source_id\": \"secondary-report_2414\", \"detail\": \"ad_124 coastal_collection_return_rate 4.17% (28 of 672), within the 8.0% limit, reported 2026-06-13.\"},\n    {\"source_id\": \"secondary-report_2413\", \"detail\": \"ad_123 coastal_collection_return_rate 5.13% (48 of 936), within the 8.0% limit, reported 2026-06-14.\"}\n  ],\n  \"rationale\": \"Lead with ad_124, the QuietComfort Headphones (2nd Gen) video, because it earns $25 per retained eligible order against $18 for the Sport Open Earbuds and both ads cleared your 8% return limit at the cutoff (4.17% versus 5.13%). The full $155 block goes to ad_124 in scope_1402, which fits within the scope cap and the block size, and no further budget is committed. This answers your question: on your signed contribution terms, ad_124 is the product to lead the block.\"\n}\n```",
+   "error": null,
+   "seconds": 19.0,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 7470,
+    "output_tokens": 3798,
+    "reasoning_tokens": 2619,
+    "cost": 0.00299038,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 5350
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_26: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7470,
+  "output_tokens": 3798,
+  "reasoning_tokens": 2619,
+  "cost": 0.00299038,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 5350
+ },
+ "seconds": 19.0
+}

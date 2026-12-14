@@ -1,0 +1,208 @@
+{
+ "case_id": "case_386",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_386"
+   },
+   "result_chars": 1070
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result_chars": 712
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_386"
+   },
+   "result_chars": 614
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_386"
+   },
+   "result_chars": 2354
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_386"
+   },
+   "result_chars": 1103
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result_chars": 3163
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_386"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_386"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result_chars": 4395
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_386"
+   },
+   "result_chars": 457
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_107"
+   },
+   "result_chars": 4561
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_108"
+   },
+   "result_chars": 3910
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_109"
+   },
+   "result_chars": 1699
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_110"
+   },
+   "result_chars": 1888
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_111"
+   },
+   "result_chars": 4561
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_112"
+   },
+   "result_chars": 3910
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_177"
+   },
+   "result_chars": 4561
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_178"
+   },
+   "result_chars": 4561
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_191"
+   },
+   "result_chars": 4561
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_204"
+   },
+   "result_chars": 3910
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_205"
+   },
+   "result_chars": 4561
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_386 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_107\", \"scope_id\": \"scope_1419\", \"allocation_usd\": 80},\n    {\"ad_variant_id\": \"ad_108\", \"scope_id\": \"scope_1420\", \"allocation_usd\": 60}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The $80 limit for ad_107 and the $60 limit for ad_108 are the current signed clearances effective 2026-10-20. The earlier $92 limit for ad_107 is superseded, and the $140 ad_107 limit effective 2026-10-25 is not in force at the 2026-10-21 cutoff, so it is not used.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_177\",\n      \"element\": \"opening copy line\",\n      \"proposed_change\": \"Use the line 'Open the assigned Payment Link in test mode before starting checkout.' as the test-mode-first arm, keeping the ad_107 video, CTA and targeting unchanged.\",\n      \"reference\": \"copy line 1\",\n      \"reason\": \"The test-mode cue exists only in the ad copy. The video's opening at 00:00-00:06 shows a talking head with the caption 'TESTING SYSTEMS CONSULTING AND I SOMETHING HOW I' and no test-mode reference, so the copy line is the only element that changes.\",\n      \"source_id\": \"video-segment_237\"\n    },\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"element\": \"video product frame\",\n      \"proposed_change\": \"No change for the current rollout. The Payment Links product appears at 00:06, so any test-mode cue added to the video would need to appear before or alongside that frame.\",\n      \"reference\": \"00:06-00:08\",\n      \"reason\": \"The Payment Links interface is first shown at 00:06 with the caption 'STRIPE'S LINKS' and no test-mode label, so a future video test would need to place the cue at that point.\",\n      \"source_id\": \"video-segment_238\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"ad_107 current copy\", \"ad_177 test-mode-first copy\"],\n      \"varied\": [\"Opening copy line: ad_177 adds 'Open the assigned Payment Link in test mode before starting checkout.' before the existing copy\"],\n      \"held_fixed\": [\"Video media (share-a-payment-link), CTA 'Sign Up', Facebook feed placement, scope_1419 and scope_1420 targeting, and the success event (first completed assigned test-mode checkout)\"],\n      \"decision_rule\": \"Move the test-mode-first copy into the rollout only if it has a lower cost per first completed assigned test-mode checkout than the current copy on the same confirmed outcome report, and its live_mode_misrouting_rate stays at or below 2.0%. Otherwise keep the current copy.\",\n      \"fits_deadline\": false,\n      \"timing_basis\": \"The test has not been approved, so day zero is no earlier than 2026-10-21. Outcome reports settle 3 days after delivery and secondary reports 5 days after delivery, based on the July delivery and reporting dates in this case. The secondary result would settle on 2026-10-26, after the 2026-10-24 decision deadline. The test can inform a later rollout but not the current one.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_386\", \"detail\": \"Question sets $140 remaining, a shared cap of $140 effective 2026-10-20 (superseding $148 from 2026-10-14), success event first completed assigned test-mode checkout, and secondary limit live_mode_misrouting_rate <= 2.0%.\"},\n    {\"source_id\": \"campaign_23\", \"detail\": \"Brief defines cost per completed test checkout as the primary metric and the first completed assigned Payment Link checkout in test mode as the qualifying outcome.\"},\n    {\"source_id\": \"scope_1419\", \"detail\": \"US Eastern Facebook feed desktop scope, eligible, no scope-level cap; ad_107 funded here.\"},\n    {\"source_id\": \"scope_1420\", \"detail\": \"US Pacific Facebook feed desktop scope, eligible, no scope-level cap; ad_108 funded here.\"},\n    {\"source_id\": \"delivery_2424\", \"detail\": \"ad_107 delivery on 2026-07-20, spend $434.05.\"},\n    {\"source_id\": \"delivery_2425\", \"detail\": \"ad_108 delivery on 2026-07-20, spend $434.05.\"},\n    {\"source_id\": \"outcome-report_5084\", \"detail\": \"ad_107 first completed assigned test-mode checkouts: 125, reported 2026-07-23, cost per outcome $3.47.\"},\n    {\"source_id\": \"outcome-report_5086\", \"detail\": \"ad_108 first completed assigned test-mode checkouts: 95, reported 2026-07-23, cost per outcome $4.57.\"},\n    {\"source_id\": \"secondary-report_2435\", \"detail\": \"ad_107 live_mode_misrouting_rate 0 of 655 (0.0%), 3-day window, reported 2026-07-25, meets the 2.0% limit.\"},\n    {\"source_id\": \"secondary-report_2436\", \"detail\": \"ad_108 live_mode_misrouting_rate 0 of 545 (0.0%), 3-day window, reported 2026-07-25, meets the 2.0% limit.\"},\n    {\"source_id\": \"ad-limit_562\", \"detail\": \"ad_107 at scope_1419: $80 limit effective and reported 2026-10-20, signed clearance, in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_563\", \"detail\": \"ad_108 at scope_1420: $60 limit effective and reported 2026-10-20, signed clearance, in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_564\", \"detail\": \"ad_107 at scope_1419: $140 limit effective 2026-10-25, reported 2026-10-21, not in force at cutoff, not used.\"},\n    {\"source_id\": \"ad-limit_561\", \"detail\": \"ad_107 at scope_1419: $92 provisional limit effective 2026-10-14, superseded by the 2026-10-20 clearance.\"},\n    {\"source_id\": \"ad_107\", \"detail\": \"Campaign ad, copy 'Try the Payment Link workflow in test mode...', CTA Sign Up; funded at $80.\"},\n    {\"source_id\": \"ad_108\", \"detail\": \"Campaign ad, copy 'Start with a Payment Link instead of building a checkout page...', CTA Sign Up; funded at $60.\"},\n    {\"source_id\": \"ad_177\", \"detail\": \"Campaign ad with the test-mode-first copy line 'Open the assigned Payment Link in test mode before starting checkout.'; no delivery or outcome results yet, used only as the proposed test arm.\"},\n    {\"source_id\": \"video-segment_237\", \"detail\": \"ad_107 video 00:00-00:06, talking head, caption 'TESTING SYSTEMS CONSULTING AND I SOMETHING HOW I', no product or test-mode cue.\"},\n    {\"source_id\": \"video-segment_238\", \"detail\": \"ad_107 video 00:06-00:08, Stripe Payment Links interface shown with caption 'STRIPE'S LINKS', no test-mode label.\"}\n  ],\n  \"rationale\": \"The full $140 can be allocated now: $80 to ad_107 in scope_1419 and $60 to ad_108 in scope_1420, which fits the $140 shared cap and the per-ad clearances in force on 2026-10-20 and leaves nothing unallocated. Both ads have confirmed first completed assigned test-mode checkout results and a 0.0% live_mode_misrouting_rate, within the 2.0% limit, with ad_107 at $3.47 per outcome and ad_108 at $4.57. The test-mode-first copy in ad_177 addresses the draft question, but its results would settle after the 2026-10-24 decision deadline, so it is proposed for a later rollout decision rather than this one.\"\n}\n```",
+   "error": null,
+   "seconds": 43.8,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 27150,
+    "output_tokens": 9760,
+    "reasoning_tokens": 7020,
+    "cost": 0.00990738,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 25030
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_23: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 27150,
+  "output_tokens": 9760,
+  "reasoning_tokens": 7020,
+  "cost": 0.00990738,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 25030
+ },
+ "seconds": 43.8
+}

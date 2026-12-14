@@ -1,0 +1,182 @@
+{
+ "case_id": "case_121",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result_chars": 1051
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result_chars": 673
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result_chars": 560
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result_chars": 3555
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result_chars": 549
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result_chars": 2034
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result_chars": 3135
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result_chars": 454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_173"
+   },
+   "result_chars": 1248
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_218"
+   },
+   "result_chars": 922
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_219"
+   },
+   "result_chars": 1248
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_92"
+   },
+   "result_chars": 1248
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_93"
+   },
+   "result_chars": 922
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_94"
+   },
+   "result_chars": 1248
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_95"
+   },
+   "result_chars": 2475
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_96"
+   },
+   "result_chars": 922
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_121 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_92\", \"scope_id\": \"scope_319\", \"allocation_usd\": 52},\n    {\"ad_variant_id\": \"ad_93\", \"scope_id\": \"scope_320\", \"allocation_usd\": 70}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The California allocation uses $52, the lower of the two in-force ad limits for ad_92 in scope_319 (ad-limit_58, $52, signed clearance effective 2026-09-22, versus ad-limit_57 at $83, provisional). The New York allocation is the $70 scope cap for scope_319's counterpart scope_320, which has no ad-specific limit.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"element\": \"ad copy opening\",\n      \"proposed_change\": \"Open the copy with the size cue, 'Check available Air Monarch IV sizes before ordering.', before the lifestyle line, and keep the image and Shop Now CTA unchanged.\",\n      \"reference\": \"copy line 'Check available Air Monarch IV sizes before ordering.' in ad_173\",\n      \"reason\": \"In ad_92 the size cue sits in the second sentence, after the lifestyle line, so buyers reach it later. ad_173 already uses the size-first opening on the same image and CTA, which makes it the closest variant for testing the earlier cue.\",\n      \"source_id\": \"ad_173\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Current opening: 'A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.' (ad_92 copy)\",\n        \"Size cue first: 'Check available Air Monarch IV sizes before ordering.' followed by the same two sentences (ad_173 copy)\"\n      ],\n      \"varied\": [\"Whether the size-availability line leads the ad copy\"],\n      \"held_fixed\": [\n        \"On-and-off-field image (media/nike/air-monarch-on-and-off-field-1362780035846833.jpg)\",\n        \"Shop Now CTA\",\n        \"scope_319: California, Facebook feed, mobile, iOS, en-US, 18+, eligible Air Monarch IV shoppers\"\n      ],\n      \"decision_rule\": \"Switch the California copy to the size-first opening only if, on settled returns from the test cohort, the size-first arm has a lower cost per retained eligible Air Monarch IV order (primary, cost_per_outcome) and an eligible_air_monarch_iv_return_rate at or below 10.0 percent (secondary). Otherwise keep the current opening.\",\n      \"estimated_cost_usd\": 60,\n      \"cost_basis\": \"2 arms x $27 + $6 one-time setup = $60, which fits within the $62 left after the $122 rollout allocations. The California scope cap leaves $39 after ad_92's $52, so the test would need the cap raised or a separate approved slot.\",\n      \"fits_deadline\": false,\n      \"timing_basis\": \"Start on 2026-09-23 as day zero. The 7-day return window closes on 2026-09-30 at the earliest, and the mature evidence reported returns 7 days after delivery (delivery 2026-09-11, report 2026-09-18), so settled results would arrive around 2026-09-30 to 2026-10-01, after the 2026-09-26 decision deadline.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_121\", \"detail\": \"Question sets a 2026-09-26 decision deadline, $184 budget, a 10.0% eligible return-rate limit, and a $27-per-arm plus $6 setup test requirement.\"},\n    {\"source_id\": \"scope_319\", \"detail\": \"California, eligible, scope cap $91; $52 allocated to ad_92 leaves $39 of cap.\"},\n    {\"source_id\": \"scope_320\", \"detail\": \"New York, eligible, scope cap $70; fully allocated to ad_93.\"},\n    {\"source_id\": \"ad_92\", \"detail\": \"Fundable in scope_319: cost per retained order $3.54 on 26 outcomes; eligible return rate 7.55% (4 of 53), meets the 10.0% limit.\"},\n    {\"source_id\": \"ad_93\", \"detail\": \"Fundable in scope_320: cost per retained order $4.84 on 19 outcomes; eligible return rate 8.16% (4 of 49), meets the limit.\"},\n    {\"source_id\": \"ad_93\", \"detail\": \"Not fundable in scope_319: eligible return rate 13.11% (8 of 61), above the 10.0% limit, despite a $2.79 cost per retained order.\"},\n    {\"source_id\": \"ad-limit_58\", \"detail\": \"Signed California placement clearance of $52 for ad_92, effective 2026-09-22 and in force at cutoff; sets the allocation.\"},\n    {\"source_id\": \"ad-limit_57\", \"detail\": \"Provisional California clearance of $83 for ad_92, effective 2026-09-18; higher than ad-limit_58, so it does not lower the allocation.\"},\n    {\"source_id\": \"delivery_798\", \"detail\": \"ad_92 in scope_319 delivered 2026-09-11 with $92 spend, 9,450 impressions and 250 clicks.\"},\n    {\"source_id\": \"delivery_799\", \"detail\": \"ad_93 in scope_320 delivered 2026-09-11 with $92 spend, 9,860 impressions and 289 clicks.\"},\n    {\"source_id\": \"outcome-report_1595\", \"detail\": \"Retained eligible Air Monarch IV orders for ad_92 in scope_319: 26, reported 2026-09-19.\"},\n    {\"source_id\": \"outcome-report_1597\", \"detail\": \"Retained eligible Air Monarch IV orders for ad_93 in scope_320: 19, reported 2026-09-19.\"},\n    {\"source_id\": \"secondary-report_867\", \"detail\": \"ad_92 eligible return rate: 4 of 53 over a 7-day window, reported 2026-09-18.\"},\n    {\"source_id\": \"secondary-report_868\", \"detail\": \"ad_93 in scope_320 eligible return rate: 4 of 49 over a 7-day window, reported 2026-09-18.\"},\n    {\"source_id\": \"secondary-report_869\", \"detail\": \"ad_93 in scope_319 eligible return rate: 8 of 61 over a 7-day window, reported 2026-09-18; fails the limit.\"},\n    {\"source_id\": \"ad_173\", \"detail\": \"Campaign ad on the same image and CTA as ad_92, with the size cue as its first copy line.\"}\n  ],\n  \"rationale\": \"The rollout funds California's ad_92 at $52, the lower in-force cap, and New York's ad_93 at its $70 scope cap, for $122 total; both ads meet the 10.0% return limit at 7.55% and 8.16%. A size-first test of $60 (2 × $27 + $6) fits the $62 left, but its returns would not settle until about 30 September, after the 26 September deadline, and California's remaining scope cap of $39 is below the $54 of media it needs. The current copy should stay in place for this decision, and the test should only proceed if the California cap is raised and the review date is moved to after settled returns are available.\"\n}\n```",
+   "error": null,
+   "seconds": 42.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12242,
+    "output_tokens": 9597,
+    "reasoning_tokens": 7127,
+    "cost": 0.0068442799999999995,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10122
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12242,
+  "output_tokens": 9597,
+  "reasoning_tokens": 7127,
+  "cost": 0.0068442799999999995,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 10122
+ },
+ "seconds": 42.9
+}

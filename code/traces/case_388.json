@@ -1,0 +1,224 @@
+{
+ "case_id": "case_388",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_388"
+   },
+   "result_chars": 1094
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result_chars": 673
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_388"
+   },
+   "result_chars": 628
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_388"
+   },
+   "result_chars": 3715
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_388"
+   },
+   "result_chars": 2048
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result_chars": 3840
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_388"
+   },
+   "result_chars": 2389
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_388"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result_chars": 4568
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_388"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_171"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_172"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_189"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_190"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_216"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_217"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_86"
+   },
+   "result_chars": 1043
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_87"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result_chars": 1209
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_89"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_90"
+   },
+   "result_chars": 1043
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result_chars": 1496
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_388 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_216\", \"scope_id\": \"scope_1273\", \"allocation_usd\": 120}\n  ],\n  \"allocation_changes_from_candidate\": \"none. ad_216 keeps the full USD 120 Hyderabad allocation because its English body copy is the language the placement partner signed off in ad-limit_915, and it is the arm that delivered more qualifying orders on the same spend in ab-test_388. ad_217 receives nothing because its Telugu body copy is not covered by that signed handoff.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_216\", \"element\": \"image brand mark\", \"proposed_change\": \"Confirm before scaling that the Nike swoosh and NIKE wordmark can run in a Flipkart ad. Keep the image unchanged during this rollout so results stay comparable.\", \"reference\": \"NIKE logo, white on black, at 48% vertical position on a plain white background\", \"reason\": \"The Nike logo is the only brand mark in the image and no Flipkart mark appears, so the usage rights should be cleared before the spend is extended.\", \"source_id\": \"ad_216\"},\n    {\"ad_variant_id\": \"ad_216\", \"element\": \"body copy opening line\", \"proposed_change\": \"Test the PIN-code delivery check as the opening line, placed ahead of the current new-user line, in the follow-up comparison.\", \"reference\": \"Check delivery for your PIN code before browsing the first-order offer.\", \"reason\": \"This line is already English body copy that the placement partner signed off, so the next test can isolate whether leading with delivery checks lowers cost per outcome.\", \"source_id\": \"ad_171\"},\n    {\"ad_variant_id\": \"ad_217\", \"element\": \"body copy language\", \"proposed_change\": \"Do not run the Telugu body copy in this Hyderabad booking unless the placement partner signs off a Telugu body in writing.\", \"reference\": \"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా?\", \"reason\": \"The signed handoff covers English body copy only, and the Telugu arm scored lower on the same spend, so it is not a rollout creative.\", \"source_id\": \"ad-limit_915\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"analyzed\", \"comparison_id\": \"ab-test_388\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Body copy language: Telugu body copy in arm_01 (ad_217, delivery_2227) versus English body copy in arm_02 (ad_216, delivery_2226)\"], \"held_fixed\": [\"Same image (apparel-first-order-2747340085716616.jpg), Shop Now CTA, first-order offer, app destination, Hyderabad Facebook feed mobile iOS audience aged 35-44 with en-IN language targeting, delivery dates, placement and qualifying cohort, and USD 509.04 spend per arm\"], \"finding\": \"The English body copy arm delivered more first paid, delivered, eligible app orders on the same spend (93 versus 69, deduplicated in outcome-report_5266 and outcome-report_5267) and a lower cost per outcome (USD 5.47 versus USD 7.38). Both arms met the 10% delivery failure limit (7.46% and 7.81%). The audience language was identical in both arms, so the result points to the body copy language in this placement. The test supports ad_216 as the rollout creative and keeps the Telugu body copy off this booking.\"}, \n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current opening: 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.' (ad_216)\", \"PIN-check opening: 'Check delivery for your PIN code before browsing the first-order offer.' placed above the current line (ad_171)\"], \"varied\": [\"First body line: a PIN-code delivery check placed ahead of the new-user offer line\"], \"held_fixed\": [\"English body copy language, image apparel-first-order-2747340085716616.jpg, Shop Now CTA, first-order offer, app destination, Hyderabad Facebook feed mobile iOS audience aged 35-44, scope_1273 placement, first-order qualifying outcome\"], \"decision_rule\": \"Move the scope_1273 budget to the PIN-check arm only if it has a lower confirmed cost per outcome than ad_216's USD 5.47 and its first_order_delivery_failure_rate is at or below 10.0%. Otherwise keep ad_216 live.\", \"fits_deadline\": false, \"timing_basis\": \"Start day zero is 2026-11-19, and the decision deadline of 2026-11-22 is day three. The recorded lag from delivery to outcome report was 12 days (delivery 2026-04-02, outcome-report_4679 reported 2026-04-14), so no result could be reported before day 12, after the deadline.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_388\", \"detail\": \"Decision on Hyderabad first-order creative; evidence cutoff 2026-11-19, decision deadline 2026-11-22; success event is the first paid, delivered, eligible app order; delivery failure limit at or below 10%\"},\n    {\"source_id\": \"campaign_19\", \"detail\": \"Brief lists USD 670 total with up to USD 330 for testing; the USD 120 request budget is used here, and the Hyderabad scope cap of USD 120 is the binding limit\"},\n    {\"source_id\": \"scope_1273\", \"detail\": \"Eligible Hyderabad Facebook feed scope, mobile iOS, USD 120 scope cap; funds ad_216\"},\n    {\"source_id\": \"scope_1274\", \"detail\": \"Pune scope is not eligible, so nothing is funded there\"},\n    {\"source_id\": \"ad_216\", \"detail\": \"English body copy 'New to Flipkart? Check the first-order offer in the app...' with Shop Now CTA; USD 120 funded\"},\n    {\"source_id\": \"ad_217\", \"detail\": \"Telugu body copy with Shop Now CTA; not released because the signed handoff covers English body copy only\"},\n    {\"source_id\": \"delivery_2226\", \"detail\": \"ad_216 delivery on 2026-04-02, 83,940 impressions, USD 509.04 spend\"},\n    {\"source_id\": \"delivery_2227\", \"detail\": \"ad_217 delivery on 2026-04-02, 65,278 impressions, USD 509.04 spend\"},\n    {\"source_id\": \"outcome-report_5266\", \"detail\": \"Final deduplicated pilot outcome for ad_216: 93 first paid, delivered, eligible app orders, reported 2026-11-19; earlier April counts (outcome-report_4679, outcome-report_4681) lack this pilot definition and were not used\"},\n    {\"source_id\": \"outcome-report_5267\", \"detail\": \"Final deduplicated pilot outcome for ad_217: 69 first paid, delivered, eligible app orders, reported 2026-11-19\"},\n    {\"source_id\": \"secondary-report_2254\", \"detail\": \"ad_216 first-order delivery failure 35 of 469 over 3 days, 7.46%, meets the 10% limit\"},\n    {\"source_id\": \"secondary-report_2255\", \"detail\": \"ad_217 first-order delivery failure 35 of 448 over 3 days, 7.81%, meets the 10% limit\"},\n    {\"source_id\": \"ab-test_388\", \"detail\": \"Completed by cutoff; English body copy arm (ad_216) versus Telugu body copy arm (ad_217), other elements held fixed\"},\n    {\"source_id\": \"ad-limit_911\", \"detail\": \"Early slot spec that required Telugu body copy; superseded by the signed handoff in ad-limit_915\"},\n    {\"source_id\": \"ad-limit_915\", \"detail\": \"Signed handoff effective 2026-11-18 for ad_216: placement partner signed off English body copy only, USD 120 max, offer and button as served\"},\n    {\"source_id\": \"ad-limit_916\", \"detail\": \"Same signed handoff for ad_217: English body copy only, offer and button as served, USD 120 max\"},\n    {\"source_id\": \"ad_171\", \"detail\": \"English opening line 'Check delivery for your PIN code before browsing the first-order offer.' used in the proposed follow-up test\"}\n  ],\n  \"rationale\": \"Fund ad_216 with the full USD 120 Hyderabad allocation because its English body copy is the language the placement partner signed off, it delivered 93 qualifying orders against 69 for the Telugu arm on the same spend, and it met the 10% delivery failure limit at 7.46%. Telugu body copy is not covered by the signed handoff, so ad_217 stays off, and Pune stays unfunded because its scope is not eligible. The proposed PIN-check test keeps the approved English copy and would decide the next change, but it cannot report before the 2026-11-22 deadline, so today's release rests on the completed comparison.\"\n}\n```",
+   "error": null,
+   "seconds": 74.7,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 17258,
+    "output_tokens": 17056,
+    "reasoning_tokens": 14022,
+    "cost": 0.011576980000000002,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 15138
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_19: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 17258,
+  "output_tokens": 17056,
+  "reasoning_tokens": 14022,
+  "cost": 0.011576980000000002,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 15138
+ },
+ "seconds": 74.7
+}

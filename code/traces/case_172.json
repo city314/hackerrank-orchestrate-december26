@@ -1,0 +1,182 @@
+{
+ "case_id": "case_172",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_172"
+   },
+   "result_chars": 792
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result_chars": 681
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_172"
+   },
+   "result_chars": 644
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_172"
+   },
+   "result_chars": 3538
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_172"
+   },
+   "result_chars": 272
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result_chars": 2338
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_172"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_172"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result_chars": 3772
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_172"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_168"
+   },
+   "result_chars": 1353
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_169"
+   },
+   "result_chars": 1353
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result_chars": 1353
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "result_chars": 1747
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result_chars": 1717
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result_chars": 1925
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_79"
+   },
+   "result_chars": 1353
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_80"
+   },
+   "result_chars": 1747
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_172 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_76\", \"scope_id\": \"scope_406\", \"allocation_usd\": 77}],\n  \"allocation_changes_from_candidate\": \"none. The ad limit ad-limit_88 caps ad_76 in scope_406 at $77 from 2026-04-21, which is in force at the cutoff. Ad_75 in scope_406 stays unfunded because its attended-test-drive count settled at zero, so it cannot be funded under the rules.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"hero image\",\n      \"proposed_change\": \"Replace the studio image of the Kangoo Van with the in-use photo of the Kangoo E-Tech Electric parked outdoors, as used in ad_76, and state 'E-Tech Electric' in the headline.\",\n      \"reference\": \"Headline at 18-19% and model badge at 44% in the current studio image; the E-Tech in-use image has its headline at 17%\",\n      \"reason\": \"The current image shows a plain Kangoo Van with no E-Tech or electric descriptor, while the offer is for the electric test drive. Ad_75 also has no small-fleet angle, which ad_76 uses.\",\n      \"source_id\": \"ad_75\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Current ad_75 studio image of the Kangoo Van (media/renault/discover-kangoo-28046608111677272.jpg)\",\n        \"Ad_75 copy and Learn More CTA with the in-use Kangoo E-Tech Electric image (media/renault/kangoo-electric-test-drive-958576530566999.jpg)\"\n      ],\n      \"varied\": [\"Image: studio Kangoo Van versus in-use Kangoo E-Tech Electric\"],\n      \"held_fixed\": [\n        \"Ad copy: 'Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.'\",\n        \"CTA: Learn More\",\n        \"Scope: scope_406 (Greater London, Instagram stories, mobile, iOS, en-GB, age 45-54)\",\n        \"Audience and objective: local tradespeople, cost per attended eligible test drive\"\n      ],\n      \"decision_rule\": \"Switch the next creative to the in-use E-Tech image if it produces at least one confirmed attended eligible Kangoo E-Tech test drive and a cost per outcome at or below the $12.11 that ad_76 achieved, with dealer_no_show_rate at or below 18%. If it produces zero settled attended test drives, or dealer_no_show_rate above 18%, keep ad_76 as the only funded creative and do not fund ad_75.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_172\", \"detail\": \"Decision budget $155, objective cost per attended eligible Kangoo E-Tech test drive, secondary limit dealer_no_show_rate at or below 18%, decision deadline 2026-04-26, evidence cut-off 2026-04-22.\"},\n    {\"source_id\": \"scope_406\", \"detail\": \"Eligible Greater London Instagram stories scope with $155 scope cap; the only scope that can be funded.\"},\n    {\"source_id\": \"scope_407\", \"detail\": \"West Midlands scope marked not eligible, so no spend is planned there.\"},\n    {\"source_id\": \"ad-limit_88\", \"detail\": \"Ad_76 in scope_406 capped at $77, effective 2026-04-21, in force at cut-off.\"},\n    {\"source_id\": \"outcome-report_1901\", \"detail\": \"Ad_76 in scope_406: 44 confirmed attended eligible test drives, reported 2026-04-17.\"},\n    {\"source_id\": \"outcome-report_1903\", \"detail\": \"Ad_75 in scope_406: final reconciled count of 0 attended eligible test drives, reported 2026-04-21.\"},\n    {\"source_id\": \"outcome-report_1902\", \"detail\": \"Ad_75 in scope_406: qualification review settled 2026-04-21, superseded by the final count of 0 in outcome-report_1903.\"},\n    {\"source_id\": \"outcome-report_1906\", \"detail\": \"Dashboard placeholder showing 0 for ad_75 in scope_406; not the controlling report.\"},\n    {\"source_id\": \"secondary-report_1002\", \"detail\": \"Ad_76 in scope_406: dealer no-show 72 of 452 bookings, 15.93%, within the 18% limit.\"},\n    {\"source_id\": \"secondary-report_1001\", \"detail\": \"Ad_75 in scope_406: dealer no-show 38 of 244 bookings, 15.57%, within the 18% limit; primary result unavailable so not fundable.\"},\n    {\"source_id\": \"delivery_933\", \"detail\": \"Ad_76 in scope_406 delivery on 2026-04-09: $533.04 spend, 41,966 impressions.\"},\n    {\"source_id\": \"delivery_932\", \"detail\": \"Ad_75 in scope_406 delivery on 2026-04-09: $448.88 spend, 37,873 impressions, no attended test drives.\"},\n    {\"source_id\": \"ad_75\", \"detail\": \"Current ad uses the studio Kangoo Van image with no E-Tech descriptor and a Learn More CTA.\"},\n    {\"source_id\": \"ad_76\", \"detail\": \"Funded ad uses the in-use Kangoo E-Tech Electric image, small-fleet copy and a Book Now CTA.\"}\n  ],\n  \"rationale\": \"Commit $77 to ad_76 in the Greater London scope, the only ad with a confirmed cost of $12.11 per attended eligible test drive, 44 attended test drives and dealer no-show of 15.93%, within the 18% limit. The remaining $78 stays unallocated because no other ad has a confirmed result. Ad_75 recorded zero settled attended test drives, so it stays unfunded, and a single-variable follow-up test of its image is recommended to decide whether to revise the next creative before the 2026-04-26 deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 28.6,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 13481,
+    "output_tokens": 6018,
+    "reasoning_tokens": 3946,
+    "cost": 0.0053025799999999994,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 11361
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13481,
+  "output_tokens": 6018,
+  "reasoning_tokens": 3946,
+  "cost": 0.0053025799999999994,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 11361
+ },
+ "seconds": 28.6
+}

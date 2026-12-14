@@ -1,0 +1,166 @@
+{
+ "case_id": "case_116",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_116"
+   },
+   "result_chars": 651
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result_chars": 658
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_116"
+   },
+   "result_chars": 923
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_116"
+   },
+   "result_chars": 2974
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_116"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result_chars": 1706
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_116"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_116"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_116"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_167"
+   },
+   "result_chars": 2454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_188"
+   },
+   "result_chars": 2454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "result_chars": 2454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_72"
+   },
+   "result_chars": 2343
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_73"
+   },
+   "result_chars": 2343
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_74"
+   },
+   "result_chars": 2454
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_116 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_72\", \"scope_id\": \"scope_373\", \"allocation_usd\": 150}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_116\", \"detail\": \"Client optimizes for receipt-verified eligible in-store purchases at a cost per outcome, with invalid campaign-code rate capped at 10%, and asks which creative earns the next $150.\"},\n    {\"source_id\": \"scope_373\", \"detail\": \"Parbhani Facebook feed scope, eligible, no scope-level cap; ad_72 delivered here with 90 verified purchases at $6.52 each.\"},\n    {\"source_id\": \"scope_374\", \"detail\": \"Nashik Facebook feed scope, eligible, capped at $150; ad_71 delivered here with 60 verified purchases at $9.78 each.\"},\n    {\"source_id\": \"scope_375\", \"detail\": \"Nashik Facebook feed scope marked not eligible for funding, so ad_72's result of 126 verified purchases at $5.82 cannot be funded here.\"},\n    {\"source_id\": \"ad_72\", \"detail\": \"Parbhani parlour kiosk ad with copy 'Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.'\"},\n    {\"source_id\": \"ad_71\", \"detail\": \"Nashik Panchvati ad with copy 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.'\"},\n    {\"source_id\": \"delivery_882\", \"detail\": \"ad_72 in scope_373: 101,469 impressions, 3,393 clicks and $586.98 spend, delivered 2026-04-02.\"},\n    {\"source_id\": \"outcome-report_1785\", \"detail\": \"verified_eligible_in_store_purchase count of 90 for ad_72 in scope_373, reported 2026-04-05, before the 2026-05-23 cutoff.\"},\n    {\"source_id\": \"secondary-report_951\", \"detail\": \"invalid_campaign_code_rate of 60 invalid codes out of 600 for ad_72 in scope_373 (10.0%), meeting the 10% limit with no headroom.\"},\n    {\"source_id\": \"outcome-report_1787\", \"detail\": \"verified_eligible_in_store_purchase count of 60 for ad_71 in scope_374, reported 2026-04-05.\"},\n    {\"source_id\": \"secondary-report_952\", \"detail\": \"invalid_campaign_code_rate of 48 invalid codes out of 600 for ad_71 in scope_374 (8.0%), meeting the limit.\"},\n    {\"source_id\": \"delivery_884\", \"detail\": \"ad_72 in scope_375: $733.68 spend and 126 verified purchases, delivered 2026-03-21, excluded because the scope is not eligible.\"}\n  ],\n  \"rationale\": \"The next $150 is best spent on the Parbhani ad (ad_72) in the Parbhani feed scope, which produced 90 verified eligible in-store purchases at $6.52 each, the lowest cost per outcome among the placements we can fund. Its invalid campaign-code rate of 10.0% (60 of 600) sits exactly at your 10% cap, so any further rise would breach the limit, and we should monitor code validity closely as spend goes in. The Nashik placement with ad_71 is the next option at $9.78 per purchase and meets the cap at 8.0%, but its scope cap of $150 means it would only be a second-choice use of budget, and the stronger Nashik result is not fundable because that scope is ineligible.\"\n}\n```",
+   "error": null,
+   "seconds": 14.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12684,
+    "output_tokens": 2634,
+    "reasoning_tokens": 1383,
+    "cost": 0.00345118,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10564
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12684,
+  "output_tokens": 2634,
+  "reasoning_tokens": 1383,
+  "cost": 0.00345118,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 10564
+ },
+ "seconds": 14.4
+}

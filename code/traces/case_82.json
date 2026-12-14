@@ -1,0 +1,184 @@
+{
+ "case_id": "case_82",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_82"
+   },
+   "result_chars": 1107
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 719
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_82"
+   },
+   "result_chars": 611
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_82"
+   },
+   "result_chars": 2374
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_82"
+   },
+   "result_chars": 1103
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 2487
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_82"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_82"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_82"
+   },
+   "result_chars": 457
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result_chars": 3329
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_137"
+   },
+   "result_chars": 3329
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_138"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_185"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_186"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_206"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_207"
+   },
+   "result_chars": 3329
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_82 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_135\", \"scope_id\": \"scope_1381\", \"allocation_usd\": 72},\n    {\"ad_variant_id\": \"ad_136\", \"scope_id\": \"scope_1382\", \"allocation_usd\": 53}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The $72 limit for ad_135 in the Northeast placement comes from the signed spend clearance effective 2026-10-05, which replaces the earlier provisional $84 limit effective 2026-09-29. The $125 limit for ad_135 effective 2026-10-10 is not in force at the 2026-10-06 cutoff, so it is not used. The $53 limit for ad_136 in the West Coast placement is the signed clearance effective 2026-10-05.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_136\", \"element\": \"video, passing test result before demo preview\", \"proposed_change\": \"Add a passing-test-result card over the 10260-15850 ms close-up, ending before the demo shot starts at 15850 ms. Leave the rest of the cut and audio unchanged.\", \"reference\": \"15850-22680\", \"reason\": \"The demo preview runs from 15850 ms to 22680 ms, and the product first appears at 22680 ms with no on-screen text or CTA in the video. A passing result shown before the demo would test whether developers need that proof before they see the workflow.\", \"source_id\": \"ad_136\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current opening: ad_136 video as delivered\", \"passing test result card before the demo preview\"], \"varied\": [\"one passing-test-result card placed before the demo preview at 15850 ms\"], \"held_fixed\": [\"ad copy\", \"CTA 'Sign Up'\", \"scope_1382 audience, platform and placement\", \"rest of the video cut and audio\", \"delivery spend and dates\"], \"decision_rule\": \"Switch the plan to the passing-test-result version if its confirmed cost per first submitted review of a passing agent change is lower than the current arm's and its first_exercise_test_failure_rate is at or below 12.0%.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_82\", \"detail\": \"Question: $125 left for next week, shared cap question, passing-test-result creative question, and the 2026-10-09 decision deadline.\"},\n    {\"source_id\": \"campaign_29\", \"detail\": \"Cursor campaign for first submitted review of a passing agent change; primary metric is cost per outcome; secondary limit is first_exercise_test_failure_rate <= 12.0%.\"},\n    {\"source_id\": \"scope_1381\", \"detail\": \"US Northeast LinkedIn feed, eligible, scope cap $125.\"},\n    {\"source_id\": \"scope_1382\", \"detail\": \"US West Coast LinkedIn feed, eligible, scope cap $125.\"},\n    {\"source_id\": \"ad-limit_490\", \"detail\": \"ad_135 in scope_1381 limited to $72, effective 2026-10-05, signed spend clearance in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_489\", \"detail\": \"ad_135 in scope_1381 earlier provisional $84 limit, effective 2026-09-29, superseded by ad-limit_490.\"},\n    {\"source_id\": \"ad-limit_492\", \"detail\": \"ad_135 in scope_1381 $125 limit, effective 2026-10-10, not in force at the 2026-10-06 cutoff.\"},\n    {\"source_id\": \"ad-limit_491\", \"detail\": \"ad_136 in scope_1382 limited to $53, effective 2026-10-05, signed spend clearance in force at cutoff.\"},\n    {\"source_id\": \"outcome-report_4988\", \"detail\": \"ad_135 Northeast: 80 first submitted reviews of passing agent changes, reported 2026-09-13.\"},\n    {\"source_id\": \"outcome-report_4990\", \"detail\": \"ad_136 West Coast: 50 first submitted reviews of passing agent changes, reported 2026-09-13.\"},\n    {\"source_id\": \"secondary-report_2387\", \"detail\": \"ad_135 Northeast: first_exercise_test_failure_rate 9.09% (60/660), 3-day window, reported 2026-09-13.\"},\n    {\"source_id\": \"secondary-report_2388\", \"detail\": \"ad_136 West Coast: first_exercise_test_failure_rate 10.47% (36/344), 3-day window, reported 2026-09-13.\"},\n    {\"source_id\": \"delivery_2376\", \"detail\": \"ad_135 Northeast delivery on 2026-09-09: $407.45 spend, 39,662 impressions.\"},\n    {\"source_id\": \"delivery_2377\", \"detail\": \"ad_136 West Coast delivery on 2026-09-09: $407.45 spend, 21,668 impressions.\"},\n    {\"source_id\": \"ad_136\", \"detail\": \"Demo video: demo preview 15850-22680 ms, product first shown at 22680 ms, no on-screen text or CTA in the video.\"}\n  ],\n  \"rationale\": \"The client can put the full $125 into next week's budget: $72 on ad_135 in the US Northeast and $53 on ad_136 in the US West Coast, each within the spend limit in force for its placement. Both placements show confirmed first-review results at a cost of $5.09 and $8.15 per review, with first-exercise test failure rates of 9.09% and 10.47%, both within the 12.0% limit. The passing-test-result question can be answered with the proposed test above, which changes only the placement of the result before the demo preview. The $110 shared cap mentioned in the request does not appear in the published limits, so if that cap is confirmed, total spend must come down from $125 to $110.\"\n}\n```",
+   "error": null,
+   "seconds": 29.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 10898,
+    "output_tokens": 6285,
+    "reasoning_tokens": 4336,
+    "cost": 0.00491948,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 8778
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_29: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 10898,
+  "output_tokens": 6285,
+  "reasoning_tokens": 4336,
+  "cost": 0.00491948,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 8778
+ },
+ "seconds": 29.2
+}

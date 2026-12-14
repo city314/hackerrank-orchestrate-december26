@@ -1,0 +1,182 @@
+{
+ "case_id": "case_63",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_63"
+   },
+   "result_chars": 1099
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result_chars": 1101
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_63"
+   },
+   "result_chars": 634
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_63"
+   },
+   "result_chars": 3360
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_63"
+   },
+   "result_chars": 1136
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result_chars": 2489
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_63"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_63"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_63"
+   },
+   "result_chars": 453
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_151"
+   },
+   "result_chars": 2168
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_152"
+   },
+   "result_chars": 2168
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_196"
+   },
+   "result_chars": 4753
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_197"
+   },
+   "result_chars": 4753
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result_chars": 2168
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "result_chars": 4753
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_30"
+   },
+   "result_chars": 4753
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_31"
+   },
+   "result_chars": 2168
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_63 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_28\", \"scope_id\": \"scope_345\", \"allocation_usd\": 131}],\n  \"allocation_changes_from_candidate\": \"Changed: instead of splitting the budget between two blocks, we book one complete block. ad_28 at $131 is a signed indivisible booking (ad-limit_707, effective 2026-03-12) that replaces the earlier provisional $137 quote (ad-limit_708), and the $83 remainder cannot be placed as a partial block. On the historical rate, the $131 ad_28 block projects about 15 four-line households (48 from $414.16 of spend) versus about 9 for the $62 ad_29 block (64 from $414.16), so ad_29 is not booked.\",\n  \"creative_recommendations\": [{\"ad_variant_id\": \"ad_28\", \"element\": \"legal disclaimer line\", \"proposed_change\": \"Have legal review the 'Terms & rest's apply' wording before the block goes live. Keep the rest of the creative unchanged so the historical results still apply to this booking.\", \"reference\": \"Legal text: 'Taxes & fees extra. Terms & rest's apply.' at 57% vertical position\", \"reason\": \"The 'rest's' wording looks like a typo for 'restrictions', and a terms error on a paid offer is a compliance risk. Any change to the image or copy would make the historical projection less reliable.\", \"source_id\": \"ad_28\"}],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_63\", \"detail\": \"Question asks which single block gives more four-line households before the 2026-03-13 cutoff, with a 10% transfer-failure ceiling and a $145 budget.\"},\n    {\"source_id\": \"scope_345\", \"detail\": \"Dallas–Fort Worth, eligible, no scope-level cap; scope_346 (Monterrey) is not eligible and is excluded.\"},\n    {\"source_id\": \"ad-limit_707\", \"detail\": \"Signed indivisible booking for ad_28: $131 total, full block price, in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_708\", \"detail\": \"Provisional $137 quote for ad_28, superseded by the signed quote in ad-limit_707.\"},\n    {\"source_id\": \"ad-limit_709\", \"detail\": \"Signed indivisible booking for ad_29: $62 total, in force at cutoff.\"},\n    {\"source_id\": \"delivery_837\", \"detail\": \"ad_28 in scope_345: $414.16 spend on 2026-02-13, 1,242 clicks.\"},\n    {\"source_id\": \"delivery_838\", \"detail\": \"ad_29 in scope_345: $414.16 spend on 2026-02-13, 958 clicks.\"},\n    {\"source_id\": \"outcome-report_1682\", \"detail\": \"ad_28 signed review: 48 four-distinct-line households with ports complete, reported 2026-02-23; replaces the earlier cumulative count.\"},\n    {\"source_id\": \"outcome-report_1679\", \"detail\": \"ad_28 earlier cumulative snapshot of 88, superseded by outcome-report_1682 and not used.\"},\n    {\"source_id\": \"outcome-report_1681\", \"detail\": \"ad_29: 64 four-distinct-line households with ports complete, reported 2026-02-21.\"},\n    {\"source_id\": \"secondary-report_906\", \"detail\": \"ad_28 settled transfer-failure rate 7.69% (36 of 468), reported 2026-02-19, within the 10% ceiling.\"},\n    {\"source_id\": \"secondary-report_907\", \"detail\": \"ad_29 settled transfer-failure rate 7.46% (20 of 268), reported 2026-02-18, within the 10% ceiling.\"},\n    {\"source_id\": \"ad_28\", \"detail\": \"Image creative; copy 'Bring four eligible phones and see whether your household qualifies...'; CTA 'Shop Now' with no visible button in the image.\"}\n  ],\n  \"rationale\": \"The $131 ad_28 block in Dallas–Fort Worth gives the most four-line households for the $145 budget: its historical rate projects about 15 completed households, against about 9 for the $62 ad_29 block, and both ads are under the 10% transfer-failure ceiling at 7.69% and 7.46%. Only one complete block can be booked under the signed terms, so the budget is used for that single block and no partial placement is made. The outcome counts use the signed review for ad_28, which replaces the earlier cumulative snapshot.\"\n}\n```",
+   "error": null,
+   "seconds": 22.5,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 18970,
+    "output_tokens": 4431,
+    "reasoning_tokens": 2922,
+    "cost": 0.00560688,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 16850
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 18970,
+  "output_tokens": 4431,
+  "reasoning_tokens": 2922,
+  "cost": 0.00560688,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 16850
+ },
+ "seconds": 22.5
+}

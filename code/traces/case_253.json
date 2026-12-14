@@ -1,0 +1,158 @@
+{
+ "case_id": "case_253",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_253"
+   },
+   "result_chars": 680
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result_chars": 658
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_253"
+   },
+   "result_chars": 311
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_253"
+   },
+   "result_chars": 2651
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_253"
+   },
+   "result_chars": 272
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result_chars": 1488
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_253"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_253"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_253"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_166"
+   },
+   "result_chars": 2153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_67"
+   },
+   "result_chars": 2153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_68"
+   },
+   "result_chars": 2670
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_69"
+   },
+   "result_chars": 2153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_70"
+   },
+   "result_chars": 2670
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_253 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_67\", \"scope_id\": \"scope_453\", \"allocation_usd\": 145}],\n  \"allocation_changes_from_candidate\": \"None. The full $145 goes to ad_67 in scope_453, which has 22 confirmed fulfilled featured multipack orders in the final reconciled report (outcome-report_2066, reported 2026-12-16), well above the 11-order threshold. Its stock-related cancellation rate of 6.25% meets the 8% limit, and no ad limit applies to ad_67.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_253\", \"detail\": \"Budget of $145 for the last allocation, fulfilled_featured_multipack_order as the success event, and a stock-related cancellation rate limit of 8% or lower; decision deadline 2026-12-19.\"},\n    {\"source_id\": \"scope_453\", \"detail\": \"Greater London, Facebook stories, mobile iOS, en-GB, ages 35-44, targeting holiday hosts checking multipack availability; eligible with a scope cap of $145.\"},\n    {\"source_id\": \"outcome-report_2066\", \"detail\": \"Final unique qualifying fulfilled featured multipack orders for ad_67: 22, reported 2026-12-16 after reconciliation.\"},\n    {\"source_id\": \"outcome-report_2065\", \"detail\": \"Earlier fulfilled-order report for ad_67, reported 2026-12-13 with qualification review still open and settling 2026-12-15; not used for the count.\"},\n    {\"source_id\": \"secondary-report_1072\", \"detail\": \"ad_67 stock-related cancellation rate of 6.25% (6 of 96), 3-day window, reported 2026-12-10, within the 8% limit.\"},\n    {\"source_id\": \"delivery_1003\", \"detail\": \"ad_67 delivery on 2026-12-05 with $104.45 spent, 12,991 impressions and 343 clicks.\"},\n    {\"source_id\": \"outcome-report_2064\", \"detail\": \"ad_68 fulfilled featured multipack orders: 13 at $8.03 each, reported 2026-12-10.\"},\n    {\"source_id\": \"secondary-report_1073\", \"detail\": \"ad_68 stock-related cancellation rate of 5.41% (4 of 74), 3-day window, reported 2026-12-10, within the 8% limit.\"},\n    {\"source_id\": \"ad-limit_96\", \"detail\": \"ad_68 capped at $72 per scope_453, in force from 2026-12-15; this cap does not apply to ad_67.\"},\n    {\"source_id\": \"video-segment_173\", \"detail\": \"ad_67 video (festive-plans-1) shows the Red Bull Zero and Pink Edition cans from 00:00 in the first segment, with no on-screen text until the end card.\"}\n  ],\n  \"rationale\": \"Committing the full $145 to ad_67 in Greater London Facebook stories gives the best cost per fulfilled featured multipack order at $4.75, based on 22 orders confirmed in the final reconciled report on 2026-12-16. Its 6.25% stock-related cancellation rate sits within the 8% limit, and the 11-order threshold for a proven option is met. Ad_68 also qualifies but costs $8.03 per order, so the remaining budget is best placed behind ad_67.\"\n}\n```",
+   "error": null,
+   "seconds": 18.7,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 11070,
+    "output_tokens": 3745,
+    "reasoning_tokens": 2602,
+    "cost": 0.0036838799999999996,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 8950
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11070,
+  "output_tokens": 3745,
+  "reasoning_tokens": 2602,
+  "cost": 0.0036838799999999996,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 8950
+ },
+ "seconds": 18.7
+}

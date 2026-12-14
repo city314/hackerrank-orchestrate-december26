@@ -1,0 +1,182 @@
+{
+ "case_id": "case_145",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_145"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result_chars": 673
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_145"
+   },
+   "result_chars": 612
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_145"
+   },
+   "result_chars": 3340
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_145"
+   },
+   "result_chars": 892
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result_chars": 2034
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_145"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_145"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result_chars": 3118
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_145"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_173"
+   },
+   "result_chars": 1248
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_218"
+   },
+   "result_chars": 922
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_219"
+   },
+   "result_chars": 1248
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_92"
+   },
+   "result_chars": 1248
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_93"
+   },
+   "result_chars": 922
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_94"
+   },
+   "result_chars": 1248
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_95"
+   },
+   "result_chars": 2475
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_96"
+   },
+   "result_chars": 922
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_145 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_92\", \"scope_id\": \"scope_389\", \"allocation_usd\": 125.0}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_145\", \"detail\": \"Two full-budget $125 reservations in scope_389 were compared. ad_92 has $28 contribution per order and ad_93 has $18, each with a $2 per-order incentive, and the question asks for one or neither.\"},\n    {\"source_id\": \"scope_389\", \"detail\": \"California, Google Display, mobile iOS, en-US, 25-34, eligible with a $125 scope cap that both reservations fill.\"},\n    {\"source_id\": \"ad-limit_749\", \"detail\": \"ad_92 in scope_389 capped at $125, effective 2026-09-24, in force at cutoff; $28 contribution per qualifying order before incentive.\"},\n    {\"source_id\": \"ad-limit_751\", \"detail\": \"ad_93 in scope_389 capped at $125, effective 2026-09-24, in force at cutoff; $18 contribution per qualifying order before incentive.\"},\n    {\"source_id\": \"outcome-report_1844\", \"detail\": \"ad_92 signed review of retained eligible Air Monarch IV orders in scope_389: 221, reported 2026-05-24, replacing the earlier cumulative count of 391 in outcome-report_1841.\"},\n    {\"source_id\": \"outcome-report_1843\", \"detail\": \"ad_93 retained eligible Air Monarch IV orders in scope_389: 289, reported 2026-05-22.\"},\n    {\"source_id\": \"secondary-report_975\", \"detail\": \"ad_92 eligible Air Monarch IV return rate 7.14% (102 of 1,428), 7-day window, reported 2026-05-23, within the 10% limit.\"},\n    {\"source_id\": \"secondary-report_976\", \"detail\": \"ad_93 eligible Air Monarch IV return rate 7.0% (119 of 1,700), 7-day window, reported 2026-05-21, within the 10% limit.\"},\n    {\"source_id\": \"delivery_906\", \"detail\": \"ad_92 delivery in scope_389 on 2026-05-14 with $1,480.87 spend and 6,753 clicks, the historical basis for its outcome rate.\"},\n    {\"source_id\": \"delivery_907\", \"detail\": \"ad_93 delivery in scope_389 on 2026-05-14 with $1,480.87 spend and 4,172 clicks, the historical basis for its outcome rate.\"},\n    {\"source_id\": \"ad_92\", \"detail\": \"Nike Air Monarch IV campaign ad, copy 'A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.', CTA Shop Now.\"}\n  ],\n  \"rationale\": \"We recommend filling the California block with ad_92 at the full $125. After the $2 incentive, its $28 signed contribution per order projects about 18 retained orders and roughly $343 net value after the reservation price, which beats ad_93's about 24 orders and roughly $259 net because the higher margin outweighs the lower volume. Its settled 7.14% eligible return rate is within the 10% secondary limit, so the full budget is used with nothing left unallocated.\"\n}\n```",
+   "error": null,
+   "seconds": 18.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12217,
+    "output_tokens": 3732,
+    "reasoning_tokens": 2604,
+    "cost": 0.00390678,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10097
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12217,
+  "output_tokens": 3732,
+  "reasoning_tokens": 2604,
+  "cost": 0.00390678,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 10097
+ },
+ "seconds": 18.2
+}

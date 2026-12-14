@@ -1,0 +1,192 @@
+{
+ "case_id": "case_487",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result_chars": 683
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result_chars": 664
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result_chars": 295
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result_chars": 2439
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result_chars": 273
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result_chars": 2567
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_02"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_03"
+   },
+   "result_chars": 1974
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_04"
+   },
+   "result_chars": 1675
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_05"
+   },
+   "result_chars": 1422
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_143"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_144"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_212"
+   },
+   "result_chars": 1422
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_213"
+   },
+   "result_chars": 1538
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_487 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_05\", \"scope_id\": \"scope_576\", \"allocation_usd\": 60}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The $60 for ad_05 in scope_576 stands because the ad-limit-114 ceiling of $60 is in force and ad_05 is the only eligible, confirmed option. The remaining $60 stays unallocated.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_05\", \"element\": \"copy and visual call to action\", \"proposed_change\": \"Name the free wall-anchoring kit and the dresser model check in the copy, and add a visible call to action or on-image text that points to the kit request. Use this as a variant to test once more confirmed outcomes are in, not as a change to the funded line this week.\", \"reference\": \"still image, no on-image text\", \"reason\": \"The ad_05 image carries no text, logo or call to action, and its copy does not mention the free kit or the model check that the eligibility requirement depends on. The current ad still produced 11 confirmed eligible requests, so this is a improvement to test rather than a reason to cut spend.\", \"source_id\": \"ad_05\"}\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_487\", \"detail\": \"Question requires at least 9 confirmed outcomes before funding an unproven option and sets a decision deadline of 2026-01-30 with a $120 remaining budget.\"},\n    {\"source_id\": \"campaign_01\", \"detail\": \"Campaign brief sets the primary metric as cost per unique, eligible, confirmed kit request, with a total budget of USD 600 and a decision deadline within 72 hours of the reporting cutoff.\"},\n    {\"source_id\": \"scope_576\", \"detail\": \"Eligible New York City scope (Facebook feed, mobile, iOS, en-US, age 45-54) with no scope-level spend cap.\"},\n    {\"source_id\": \"ad-limit_114\", \"detail\": \"Ad-specific ceiling of $60.00 for ad_05 in scope_576, effective 2026-01-26 and in force at the 2026-01-27 cutoff.\"},\n    {\"source_id\": \"delivery_1191\", \"detail\": \"ad_05 in scope_576 delivered on 2026-01-16 with $89.35 spend and 9,420 impressions.\"},\n    {\"source_id\": \"outcome-report_2490\", \"detail\": \"Confirmed eligible kit requests for ad_05 in scope_576: 11, reported 2026-01-19 with no open measurement definition.\"},\n    {\"source_id\": \"outcome-report_2489\", \"detail\": \"Funnel count of kit requests started for ad_05 in scope_576: 81, reported 2026-01-17.\"},\n    {\"source_id\": \"secondary-report_1260\", \"detail\": \"ad_05 kit eligibility rejection rate of 9.88% (8 of 81) over a 3-day window, reported 2026-01-21, within the 12% limit.\"},\n    {\"source_id\": \"delivery_1190\", \"detail\": \"ad_01 in scope_576 delivered on 2026-01-16 with $89.35 spend, but its primary result is pending.\"},\n    {\"source_id\": \"outcome-report_2491\", \"detail\": \"ad_01 confirmed eligible kit request report reported 2026-01-24 with settlement on 2026-01-31, after the decision deadline and the cutoff, so it cannot support funding.\"},\n    {\"source_id\": \"secondary-report_1259\", \"detail\": \"ad_01 kit eligibility rejection rate of 9.52% (10 of 105) over a 3-day window, reported 2026-01-21, within the 12% limit.\"}\n  ],\n  \"rationale\": \"We recommend committing $60 to ad_05 in New York City, the only eligible ad with confirmed eligible kit requests (11, above your 9-outcome threshold) at a cost per outcome of $8.12 and a rejection rate of 9.88%, within your 12% limit. The approved $60 ceiling for this ad line caps what can be funded, so the remaining $60 of the $120 should stay unallocated rather than be pushed into an unproven option. ad_01 cannot be funded before the 2026-01-30 deadline because its primary result does not settle until 2026-01-31.\"\n}\n```",
+   "error": null,
+   "seconds": 18.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 11356,
+    "output_tokens": 3597,
+    "reasoning_tokens": 2158,
+    "cost": 0.0036670799999999996,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 9236
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_01: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11356,
+  "output_tokens": 3597,
+  "reasoning_tokens": 2158,
+  "cost": 0.0036670799999999996,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 9236
+ },
+ "seconds": 18.9
+}

@@ -1,0 +1,202 @@
+{
+ "case_id": "case_477",
+ "source": "model_repaired",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_477"
+   },
+   "result_chars": 1024
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 1100
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_477"
+   },
+   "result_chars": 608
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_477"
+   },
+   "result_chars": 3028
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_477"
+   },
+   "result_chars": 1136
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 2441
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_477"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_477"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 3245
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_477"
+   },
+   "result_chars": 453
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_14"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_146"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_15"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_16"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result_chars": 1841
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_192"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_193"
+   },
+   "result_chars": 4
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_477 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_12\", \"scope_id\": \"scope_568\", \"allocation_usd\": 116}],\n  \"allocation_changes_from_candidate\": \"The earlier split of $73 on ad_12 and $57 on ad_13 is replaced by one complete $116 booking for ad_12 in scope_568. The signed booking in ad-limit_719 is $116 for one market and ad, is the full block price with capacity included, and allows no partial placement. The $122 quote in ad-limit_720 is marked as a provisional quote superseded by the signed quote, so it does not set the amount. The $57 block for ad_13 in ad-limit_721 is a separate block that cannot be reserved alongside this one. Using the question's projection method, the $116 block projects 18 fulfilled first app orders (116 × 187 ÷ 1183.49, rounded down), compared with 12 for the $57 block (57 × 253 ÷ 1183.49, rounded down). The remaining $14 is left unallocated because no other complete block fits.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_477\", \"detail\": \"Objective is max confirmed first fulfilled attributed app orders, with a $130 budget and a seven-day uninstall ceiling of 10% or lower, decided by 2026-06-06.\"},\n    {\"source_id\": \"scope_568\", \"detail\": \"Seattle, Facebook feed, eligible, with no scope-level cap; the only eligible scope in the bundle.\"},\n    {\"source_id\": \"scope_569\", \"detail\": \"Vancouver, not eligible, so it cannot be funded despite its 308 qualifying outcomes.\"},\n    {\"source_id\": \"ad_12\", \"detail\": \"Client campaign ad with no video, copy about ordering and choosing a pickup time at a participating store; fundable with 187 confirmed outcomes and a 7.14% seven-day uninstall rate.\"},\n    {\"source_id\": \"ad_13\", \"detail\": \"Client campaign ad with a scheduled-pickup video; fundable with 253 confirmed outcomes and a 7.89% seven-day uninstall rate, but its $57 block is not reserved.\"},\n    {\"source_id\": \"delivery_1179\", \"detail\": \"Delivery for ad_12 on 2026-05-22 with $1,183.49 spend, the spend and outcome base used for the block projection.\"},\n    {\"source_id\": \"delivery_1178\", \"detail\": \"Delivery for ad_13 on 2026-05-22 with $1,183.49 spend, the spend and outcome base used for its block projection.\"},\n    {\"source_id\": \"outcome-report_2464\", \"detail\": \"First fulfilled attributed app order report for ad_12 in scope_568, reported 2026-05-28 with a count of 187.\"},\n    {\"source_id\": \"outcome-report_2462\", \"detail\": \"First fulfilled attributed app order report for ad_13 in scope_568, reported 2026-05-28 with a count of 253.\"},\n    {\"source_id\": \"secondary-report_1248\", \"detail\": \"Seven-day uninstall report for ad_12 in scope_568, reported 2026-05-31 with 55 of 770 installs, a 7.14% rate within the limit.\"},\n    {\"source_id\": \"secondary-report_1247\", \"detail\": \"Seven-day uninstall report for ad_13 in scope_568, reported 2026-05-31 with 99 of 1,254 installs, a 7.89% rate within the limit.\"},\n    {\"source_id\": \"ad-limit_719\", \"detail\": \"Signed indivisible booking of $116 for ad_12 in scope_568, in force at the cutoff; sets the reserved block amount.\"},\n    {\"source_id\": \"ad-limit_720\", \"detail\": \"Provisional $122 booking quote for ad_12, superseded by the signed quote, so it is not used as the amount.\"},\n    {\"source_id\": \"ad-limit_721\", \"detail\": \"Signed indivisible booking of $57 for ad_13 in scope_568, in force at the cutoff; not reserved because only one block can be booked.\"},\n    {\"source_id\": \"outcome-report_2465\", \"detail\": \"Outcome report for ad_13 published after the cutoff, so it was excluded from the analysis.\"}\n  ],\n  \"rationale\": \"Reserving the $116 signed block for ad_12 in Seattle gives the largest projected count of first fulfilled app orders, about 18, compared with about 12 for the $57 block for ad_13, and both sit within the 10% seven-day uninstall ceiling at 7.14% and 7.89%. This uses $116 of the $130 budget and keeps the reservation to one complete block, as the bookings allow. The $14 remainder stays unallocated because no other complete block fits, and the $57 ad_13 block is not reserved.\"\n}\n```",
+   "error": null,
+   "seconds": 20.3,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 9491,
+    "output_tokens": 4135,
+    "reasoning_tokens": 2517,
+    "cost": 0.00356308,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 7371
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "message": "Your plan for case_477 failed these hard checks:\n- text mentions internal tooling ('in the bundle'); write as the analyst speaking to the client\nHere was your answer:\n```json\n{\"allocations\": [{\"ad_variant_id\": \"ad_12\", \"scope_id\": \"scope_568\", \"allocation_usd\": 116}], \"allocation_changes_from_candidate\": \"The earlier split of $73 on ad_12 and $57 on ad_13 is replaced by one complete $116 booking for ad_12 in scope_568. The signed booking in ad-limit_719 is $116 for one market and ad, is the full block price with capacity included, and allows no partial placement. The $122 quote in ad-limit_720 is marked as a provisional quote superseded by the signed quote, so it does not set the amount. The $57 block for ad_13 in ad-limit_721 is a separate block that cannot be reserved alongside this one. Using the question's projection method, the $116 block projects 18 fulfilled first app orders (116 × 187 ÷ 1183.49, rounded down), compared with 12 for the $57 block (57 × 253 ÷ 1183.49, rounded down). The remaining $14 is left unallocated because no other complete block fits.\", \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"case_477\", \"detail\": \"Objective is max confirmed first fulfilled attributed app orders, with a $130 budget and a seven-day uninstall ceiling of 10% or lower, decided by 2026-06-06.\"}, {\"source_id\": \"scope_568\", \"detail\": \"Seattle, Facebook feed, eligible, with no scope-level cap; the only eligible scope in the bundle.\"}, {\"source_id\": \"scope_569\", \"detail\": \"Vancouver, not eligible, so it cannot be funded despite its 308 qualifying outcomes.\"}, {\"source_id\": \"ad_12\", \"detail\": \"Client campaign ad with no video, copy about ordering and choosing a pickup time at a participating store; fundable with 187 confirmed outcomes and a 7.14% seven-day uninstall rate.\"}, {\"source_id\": \"ad_13\", \"detail\": \"Client campaign ad with a scheduled-pickup video; fundable with 253 confirmed outcomes and a 7.89% seven-day uninstall rate, but its $57 block is not reserved.\"}, {\"source_id\": \"delivery_1179\", \"detail\": \"Delivery for ad_12 on 2026-05-22 with $1,183.49 spend, the spend and outcome base used for the block projection.\"}, {\"source_id\": \"delivery_1178\", \"detail\": \"Delivery for ad_13 on 2026-05-22 with $1,183.49 spend, the spend and outcome base used for its block projection.\"}, {\"source_id\": \"outcome-report_2464\", \"detail\": \"First fulfilled attributed app order report for ad_12 in scope_568, reported 2026-05-28 with a count of 187.\"}, {\"source_id\": \"outcome-report_2462\", \"detail\": \"First fulfilled attributed app order report for ad_13 in scope_568, reported 2026-05-28 with a count of 253.\"}, {\"source_id\": \"secondary-report_1248\", \"detail\": \"Seven-day uninstall report for ad_12 in scope_568, reported 2026-05-31 with 55 of 770 installs, a 7.14% rate within the limit.\"}, {\"source_id\": \"secondary-report_1247\", \"detail\": \"Seven-day uninstall report for ad_13 in scope_568, reported 2026-05-31 with 99 of 1,254 installs, a 7.89% rate within the limit.\"}, {\"source_id\": \"ad-limit_719\", \"detail\": \"Signed indivisible booking of $116 for ad_12 in scope_568, in force at the cutoff; sets the reserved block amount.\"}, {\"source_id\": \"ad-limit_720\", \"detail\": \"Provisional $122 booking quote for ad_12, superseded by the signed quote, so it is not used as the amount.\"}, {\"source_id\": \"ad-limit_721\", \"detail\": \"Signed indivisible booking of $57 for ad_13 in scope_568, in force at the cutoff; not reserved because only one block can be booked.\"}, {\"source_id\": \"outcome-report_2465\", \"detail\": \"Outcome report for ad_13 published after the cutoff, so it was excluded from the analysis.\"}], \"rationale\": \"Reserving the $116 signed block for ad_12 in Seattle gives the largest projected count of first fulfilled app orders, about 18, compared with about 12 for the $57 block for ad_13, and both sit within the 10% seven-day uninstall ceiling at 7.14% and 7.89%. This uses $116 of the $130 budget and keeps the reservation to one compl",
+   "text": "```json\n{\"allocations\": [{\"ad_variant_id\": \"ad_12\", \"scope_id\": \"scope_568\", \"allocation_usd\": 116}], \"allocation_changes_from_candidate\": \"Changed from the $73 for ad_12 and $57 for ad_13 split to one complete $116 booking for ad_12 in scope_568. ad-limit_719 is a signed, indivisible $116 booking for ad_12 that was in force at the cutoff, and it is the full block price with capacity included, so it sets the amount with no partial placement. ad-limit_720 lists $122 as a provisional quote that the signed quote supersedes, so it does not set the amount. ad-limit_721 is a separate $57 block for ad_13 that cannot be reserved alongside this one, since $116 plus $57 exceeds the $130 budget.\", \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"case_477\", \"detail\": \"Objective is maximum confirmed first fulfilled attributed app orders, with a $130 budget and a seven-day uninstall ceiling of 10% or lower, decided by 2026-06-06.\"}, {\"source_id\": \"scope_568\", \"detail\": \"Seattle, Facebook feed, eligible, with no scope-level cap; the only eligible scope in this case.\"}, {\"source_id\": \"scope_569\", \"detail\": \"Vancouver, not eligible, so it cannot be funded despite its 308 qualifying outcomes.\"}, {\"source_id\": \"ad_12\", \"detail\": \"Client campaign ad with no video and copy about ordering and choosing a pickup time at a participating store; fundable with 187 confirmed outcomes and a 7.14% seven-day uninstall rate.\"}, {\"source_id\": \"ad_13\", \"detail\": \"Client campaign ad with a scheduled-pickup video; fundable with 253 confirmed outcomes and a 7.89% seven-day uninstall rate, but its $57 block is not reserved.\"}, {\"source_id\": \"delivery_1179\", \"detail\": \"Delivery for ad_12 on 2026-05-22 with $1,183.49 spend, the spend and outcome base for the block projection.\"}, {\"source_id\": \"delivery_1178\", \"detail\": \"Delivery for ad_13 on 2026-05-22 with $1,183.49 spend, the spend and outcome base for its block projection.\"}, {\"source_id\": \"outcome-report_2464\", \"detail\": \"First fulfilled attributed app order report for ad_12 in scope_568, reported 2026-05-28 with a count of 187.\"}, {\"source_id\": \"outcome-report_2462\", \"detail\": \"First fulfilled attributed app order report for ad_13 in scope_568, reported 2026-05-28 with a count of 253.\"}, {\"source_id\": \"secondary-report_1248\", \"detail\": \"Seven-day uninstall report for ad_12 in scope_568, reported 2026-05-31 with 55 of 770 installs, a 7.14% rate within the limit.\"}, {\"source_id\": \"secondary-report_1247\", \"detail\": \"Seven-day uninstall report for ad_13 in scope_568, reported 2026-05-31 with 99 of 1,254 installs, a 7.89% rate within the limit.\"}, {\"source_id\": \"ad-limit_719\", \"detail\": \"Signed indivisible booking of $116 for ad_12 in scope_568, in force at the cutoff; sets the reserved amount.\"}, {\"source_id\": \"ad-limit_720\", \"detail\": \"Provisional $122 booking quote for ad_12, superseded by the signed quote, so it does not set the amount.\"}, {\"source_id\": \"ad-limit_721\", \"detail\": \"Signed indivisible booking of $57 for ad_13 in scope_568, in force at the cutoff; not reserved because only one block can be booked.\"}, {\"source_id\": \"outcome-report_2465\", \"detail\": \"Outcome report for ad_13 published after the 2026-06-04 cutoff, so it was excluded from the analysis.\"}], \"rationale\": \"Reserving the $116 signed block for ad_12 in Seattle gives the largest projected count of first fulfilled app orders, about 18 against about 12 for the $57 block for ad_13, and both sit within the 10% seven-day uninstall ceiling at 7.14% and 7.89%. This uses $116 of the $130 budget and keeps the reservation to one complete block, as the bookings require. The remaining $14 stays unallocated because no other complete block fits within the budget.\"}\n```",
+   "error": null,
+   "seconds": 13.7,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 11119,
+    "output_tokens": 2798,
+    "reasoning_tokens": 1300,
+    "cost": 0.00322018,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 8999
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref outcome-report_2465: after cutoff",
+  "dropped evidence ref outcome-report_2465: after cutoff"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 2,
+  "input_tokens": 20610,
+  "output_tokens": 6933,
+  "reasoning_tokens": 3817,
+  "cost": 0.00678326,
+  "cache_read_input_tokens": 4236,
+  "cache_creation_input_tokens": 16370
+ },
+ "seconds": 34.1
+}

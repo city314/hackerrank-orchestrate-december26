@@ -1,0 +1,182 @@
+{
+ "case_id": "case_216",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_216"
+   },
+   "result_chars": 1100
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 769
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_216"
+   },
+   "result_chars": 620
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_216"
+   },
+   "result_chars": 3687
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_216"
+   },
+   "result_chars": 1990
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 2262
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_216"
+   },
+   "result_chars": 2300
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_216"
+   },
+   "result_chars": 1636
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 3064
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_216"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_156"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_194"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_195"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_43"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "result_chars": 1669
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_45"
+   },
+   "result_chars": 4444
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_216 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_195\", \"scope_id\": \"scope_1169\", \"allocation_usd\": 160}\n  ],\n  \"allocation_changes_from_candidate\": \"none. Ad_195 takes the full $160 because the signed trafficking handoff (ad-limit_783, effective 2026-03-25) caps it at $160, the California scope cap is $160, and the budget is $160. Ad-limit_779 is a preliminary slot spec that the signed handoff supersedes, so its Quick Share label condition does not govern the cast-led opening renewal. Ad_194 receives nothing: its served window (00:07.8-00:12.0) starts at the product reveal and never shows the 'SAMSUNG presents' introduction that ad-limit_784 requires.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_195\",\n      \"element\": \"video opening\",\n      \"proposed_change\": \"Keep the served window at 00:00-00:05.2, which opens on the 'SAMSUNG presents switchers' card and runs through the cast-led conversation. Do not extend the served window into the Quick Share product reveal that starts at 00:07.8.\",\n      \"reference\": \"00:00-00:05.2 (served window; 'SAMSUNG presents switchers' card at 00:00-00:01.7)\",\n      \"reason\": \"In the completed pilot this window produced 93 retained outcomes at 8.34 USD per outcome with a 6.56% return rate. The product-first window (00:07.8-00:12.0) in ad_194 produced 69 outcomes at 11.24 USD per outcome and never showed the introduction the renewal requires.\",\n      \"source_id\": \"video-segment_522\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_216\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\n        \"Served playback window of the same Quick Share video file: arm_02 (ad_195, delivery_2083) played 00:00-00:05.2, including the 'SAMSUNG presents switchers' card and the cast-led opening; arm_01 (ad_194, delivery_2084) played 00:07.8-00:12.0, starting at the Quick Share product reveal with no introduction card.\"\n      ],\n      \"held_fixed\": [\n        \"Same media file, ad copy ('Explore what you can do on the Galaxy Z Fold8.') and CTA ('Learn More')\",\n        \"Same eligible randomized audience, scope_1169, placement, delivery date (2026-03-06), spend ($775.44 per arm), offer and destination\"\n      ],\n      \"finding\": \"Arm_02 beat arm_01 on the primary metric, at 8.34 USD per retained order (93 outcomes, outcome-report_5222) against 11.24 USD (69 outcomes, outcome-report_5223). Both arms met the 10% return limit, with arm_02 at 6.56% (28 of 427) and arm_01 at 7.46% (40 of 536). Because only the served window differed, the gap can be credited to the opening window, but it rests on one delivery per arm in one California scope. The team can use it for the 00:00-00:05.2 window in scope_1169 under the $160 cap, not for Texas or other edits.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Current cast-led opening, served 00:00-00:05.2\",\n        \"Same opening extended to 00:07.8, adding the AirDrop line before the product reveal\"\n      ],\n      \"varied\": [\n        \"Served window length: arm B adds 00:05.2-00:07.8 (the 'I just want to be free to air drop my friends' line) before the product reveal.\"\n      ],\n      \"held_fixed\": [\n        \"Same file, 'SAMSUNG presents switchers' card, cast, copy, 'Learn More' CTA and destination\",\n        \"Same scope_1169 audience, Facebook feed placement, offer and budget\",\n        \"Any new served window needs its own signed handoff, in the same form as ad-limit_783\"\n      ],\n      \"decision_rule\": \"Move the renewal to the extended window only if its cost per retained order is below 8.34 USD and its eligible Fold8 return rate is at or below 10.0%. Otherwise keep the 00:00-00:05.2 window.\",\n      \"fits_deadline\": false,\n      \"timing_basis\": \"Day zero is 2026-03-27, the day after the cutoff. In the completed pilot, delivery on 2026-03-06 led to the final outcome report on 2026-03-26, 20 days later. A result from a new test would therefore arrive after the 2026-03-29 decision deadline, so this test informs a later renewal rather than today's decision.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_216\", \"detail\": \"Decision as of 2026-03-26, deadline 2026-03-29, $160 budget, cost per retained eligible Fold8 switcher order with a 10% return limit\"},\n    {\"source_id\": \"scope_1169\", \"detail\": \"California Facebook feed scope, eligible, $160 scope cap\"},\n    {\"source_id\": \"scope_1170\", \"detail\": \"Texas scope, not eligible, so ad_45 cannot be funded there\"},\n    {\"source_id\": \"ad_195\", \"detail\": \"Quick Share video, copy 'Explore what you can do on the Galaxy Z Fold8.', Learn More; fundable with 8.34 USD per outcome\"},\n    {\"source_id\": \"ad_194\", \"detail\": \"Same video file and copy, served window starting at the product reveal; 11.24 USD per outcome, fundable but not funded\"},\n    {\"source_id\": \"delivery_2083\", \"detail\": \"ad_195 delivery on 2026-03-06, $775.44 spend, 11,879 video starts\"},\n    {\"source_id\": \"delivery_2084\", \"detail\": \"ad_194 delivery on 2026-03-06, $775.44 spend, 14,918 video starts\"},\n    {\"source_id\": \"outcome-report_5222\", \"detail\": \"Final ad_195 retained eligible order count of 93, reported 2026-03-26\"},\n    {\"source_id\": \"outcome-report_5223\", \"detail\": \"Final ad_194 retained eligible order count of 69, reported 2026-03-26\"},\n    {\"source_id\": \"secondary-report_2134\", \"detail\": \"ad_195 eligible Fold8 return rate 28 of 427 (6.56%), 7-day window, reported 2026-03-15\"},\n    {\"source_id\": \"secondary-report_2135\", \"detail\": \"ad_194 eligible Fold8 return rate 40 of 536 (7.46%), 7-day window, reported 2026-03-13\"},\n    {\"source_id\": \"ad-limit_783\", \"detail\": \"Signed handoff, effective 2026-03-25: cast-led opening in the teaser slot, 'SAMSUNG presents' introduction must be visible in the served window, $160 limit for ad_195\"},\n    {\"source_id\": \"ad-limit_784\", \"detail\": \"Same signed handoff conditions and $160 limit for ad_194; ad_194's served window does not show the introduction\"},\n    {\"source_id\": \"ad-limit_779\", \"detail\": \"Preliminary Quick Share slot spec for ad_195, superseded by the signed handoff in ad-limit_783\"},\n    {\"source_id\": \"ab-test_216\", \"detail\": \"Completed two-arm test on the same file: 00:00-00:05.2 opening (arm_02) versus 00:07.8-00:12.0 product-first window (arm_01)\"},\n    {\"source_id\": \"video-segment_522\", \"detail\": \"ad_195 served 00:00-00:01.7 with 11,879 playbacks at start and 9,384 at end, 47 CTA clicks\"},\n    {\"source_id\": \"video-segment_519\", \"detail\": \"ad_194 served 00:07.8-00:09.1, first product and CTA frame with 14,918 playbacks at start\"}\n  ],\n  \"rationale\": \"Fund the 00:00-00:05.2 cast-led opening of the Quick Share video (ad_195) in California for the full $160, the most efficient eligible option and within the signed $160 limit that requires the 'SAMSUNG presents' introduction. The observed advantage over the product-first window holds only for this window in this scope and one randomized pilot, so renew it there and not in Texas or for other edits. Keep the follow-up test narrow, since it cannot return a result before the 2026-03-29 deadline and should decide only a later renewal.\"\n}\n```",
+   "error": null,
+   "seconds": 63.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 23254,
+    "output_tokens": 14330,
+    "reasoning_tokens": 11432,
+    "cost": 0.01141318,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 21134
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 23254,
+  "output_tokens": 14330,
+  "reasoning_tokens": 11432,
+  "cost": 0.01141318,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 21134
+ },
+ "seconds": 63.9
+}

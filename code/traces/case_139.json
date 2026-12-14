@@ -1,0 +1,203 @@
+{
+ "case_id": "case_139",
+ "source": "model_repaired",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result_chars": 724
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 769
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result_chars": 300
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result_chars": 2446
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result_chars": 272
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 2262
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 3064
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_156"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_194"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_195"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_43"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "result_chars": 1669
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_45"
+   },
+   "result_chars": 4444
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_139 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_42\", \"scope_id\": \"scope_386\", \"allocation_usd\": 80}],\n  \"allocation_changes_from_candidate\": \"none. ad_42 in scope_386 is the only option with a confirmed primary result and a secondary result within the 10% limit at the 2026-03-24 cutoff, and the approved ceiling of $80 (ad-limit_85, in force from 2026-03-23) caps it. The other $80 stays unallocated because ad_41's retained-order result settles on 2026-03-28, after the 2026-03-27 decision deadline.\",\n  \"creative_recommendations\": [{\"ad_variant_id\": \"ad_42\", \"element\": \"product reveal timing\", \"proposed_change\": \"Keep the current cut unchanged for the funded flight and do not edit the opening before the next results settle.\", \"reference\": \"00:07-00:09\", \"reason\": \"The Galaxy Z Fold8 first appears at 7800 ms after a comedic setup, and the qualifying result of 11 retained orders was recorded on this exact cut, so changing the opening would break the link to the measured result.\", \"source_id\": \"video-segment_519\"}],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_139\", \"detail\": \"Decision question asks whether the $160 can be committed by 2026-03-24 with a minimum of 9 confirmed retained switcher orders and a return rate at or below 10%; decision deadline 2026-03-27.\"},\n    {\"source_id\": \"campaign_09\", \"detail\": \"Campaign on Galaxy Z Fold8 switcher orders in eligible California and Texas ZIP codes, with cost per retained order as the primary metric.\"},\n    {\"source_id\": \"scope_386\", \"detail\": \"Eligible Instagram feed scope (California, iOS, 35-54) with a scope cap of $160.\"},\n    {\"source_id\": \"ad-limit_85\", \"detail\": \"Approved ceiling of $80 for ad_42 in scope_386, effective 2026-03-23 and in force at the cutoff.\"},\n    {\"source_id\": \"delivery_902\", \"detail\": \"ad_42 delivery on 2026-03-13 with $72.82 spend and 7,598 impressions.\"},\n    {\"source_id\": \"outcome-report_1831\", \"detail\": \"Confirmed count of 11 retained eligible Fold8 switcher orders for ad_42, reported 2026-03-21 with no settlement date after the cutoff.\"},\n    {\"source_id\": \"outcome-report_1830\", \"detail\": \"Confirmed count of 27 featured Fold8 orders placed for ad_42, reported 2026-03-15.\"},\n    {\"source_id\": \"secondary-report_971\", \"detail\": \"ad_42 eligible Fold8 return rate of 2 of 27 (7.41%) over a 7-day window, reported 2026-03-22, within the 10% limit.\"},\n    {\"source_id\": \"ad_42\", \"detail\": \"Quick Share video ad with copy 'Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.'\"},\n    {\"source_id\": \"video-segment_519\", \"detail\": \"Galaxy Fold8 product first shown at 7800-9147 ms in the ad_42 cut.\"},\n    {\"source_id\": \"ad_41\", \"detail\": \"Keep-group-chats video ad with a 2 of 28 return rate, but its retained-order primary result is pending and settles on 2026-03-28, after the decision deadline.\"},\n    {\"source_id\": \"outcome-report_1832\", \"detail\": \"ad_41 retained-order report reported 2026-03-21 with settlement on 2026-03-28, so it cannot justify funding by the 2026-03-27 deadline.\"}\n  ],\n  \"rationale\": \"We can commit $80 today to ad_42 in the California Instagram scope, not the full $160, because the approved ceiling for that ad is $80 and no other eligible ad has a confirmed result at the cutoff. ad_42 meets your conditions with 11 confirmed retained switcher orders (at least 9 required), a cost per outcome of $6.62, and a return rate of 7.41%, within the 10% limit. The remaining $80 should stay uncommitted until ad_41's retained-order result settles on 2026-03-28, which is after your 2026-03-27 deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 25.0,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 20028,
+    "output_tokens": 4915,
+    "reasoning_tokens": 3454,
+    "cost": 0.00606048,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 17908
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "message": "Your plan for case_139 failed these hard checks:\n- evidence video-segment_519: reported 2026-03-25 after as_of 2026-03-24\nHere was your answer:\n```json\n{\"allocations\": [{\"ad_variant_id\": \"ad_42\", \"scope_id\": \"scope_386\", \"allocation_usd\": 80}], \"allocation_changes_from_candidate\": \"none. ad_42 in scope_386 is the only option with a confirmed primary result and a secondary result within the 10% limit at the 2026-03-24 cutoff, and the approved ceiling of $80 (ad-limit_85, in force from 2026-03-23) caps it. The other $80 stays unallocated because ad_41's retained-order result settles on 2026-03-28, after the 2026-03-27 decision deadline.\", \"creative_recommendations\": [{\"ad_variant_id\": \"ad_42\", \"element\": \"product reveal timing\", \"proposed_change\": \"Keep the current cut unchanged for the funded flight and do not edit the opening before the next results settle.\", \"reference\": \"00:07-00:09\", \"reason\": \"The Galaxy Z Fold8 first appears at 7800 ms after a comedic setup, and the qualifying result of 11 retained orders was recorded on this exact cut, so changing the opening would break the link to the measured result.\", \"source_id\": \"video-segment_519\"}], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"case_139\", \"detail\": \"Decision question asks whether the $160 can be committed by 2026-03-24 with a minimum of 9 confirmed retained switcher orders and a return rate at or below 10%; decision deadline 2026-03-27.\"}, {\"source_id\": \"campaign_09\", \"detail\": \"Campaign on Galaxy Z Fold8 switcher orders in eligible California and Texas ZIP codes, with cost per retained order as the primary metric.\"}, {\"source_id\": \"scope_386\", \"detail\": \"Eligible Instagram feed scope (California, iOS, 35-54) with a scope cap of $160.\"}, {\"source_id\": \"ad-limit_85\", \"detail\": \"Approved ceiling of $80 for ad_42 in scope_386, effective 2026-03-23 and in force at the cutoff.\"}, {\"source_id\": \"delivery_902\", \"detail\": \"ad_42 delivery on 2026-03-13 with $72.82 spend and 7,598 impressions.\"}, {\"source_id\": \"outcome-report_1831\", \"detail\": \"Confirmed count of 11 retained eligible Fold8 switcher orders for ad_42, reported 2026-03-21 with no settlement date after the cutoff.\"}, {\"source_id\": \"outcome-report_1830\", \"detail\": \"Confirmed count of 27 featured Fold8 orders placed for ad_42, reported 2026-03-15.\"}, {\"source_id\": \"secondary-report_971\", \"detail\": \"ad_42 eligible Fold8 return rate of 2 of 27 (7.41%) over a 7-day window, reported 2026-03-22, within the 10% limit.\"}, {\"source_id\": \"ad_42\", \"detail\": \"Quick Share video ad with copy 'Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.'\"}, {\"source_id\": \"video-segment_519\", \"detail\": \"Galaxy Fold8 product first shown at 7800-9147 ms in the ad_42 cut.\"}, {\"source_id\": \"ad_41\", \"detail\": \"Keep-group-chats video ad with a 2 of 28 return rate, but its retained-order primary result is pending and settles on 2026-03-28, after the decision deadline.\"}, {\"source_id\": \"outcome-report_1832\", \"detail\": \"ad_41 retained-order report reported 2026-03-21 with settlement on 2026-03-28, so it cannot justify funding by the 2026-03-27 deadline.\"}], \"rationale\": \"We can commit $80 today to ad_42 in the California Instagram scope, not the full $160, because the approved ceiling for that ad is $80 and no other eligible ad has a confirmed result at the cutoff. ad_42 meets your conditions with 11 confirmed retained switcher orders (at least 9 required), a cost per outcome of $6.62, and a return rate of 7.41%, within the 10% limit. The remaining $80 should stay uncommitted until ad_41's retained-order result settles on 2026-03-28, which is after your 2026-03-27 deadline.\"}\n```\nReturn the corrected JSON object only. The attached evidence bundle is unchanged.",
+   "text": "```json\n{\"allocations\": [{\"ad_variant_id\": \"ad_42\", \"scope_id\": \"scope_386\", \"allocation_usd\": 80}], \"allocation_changes_from_candidate\": \"none. ad_42 in scope_386 is the only option with a confirmed primary result and a secondary result within the 10% limit at the 2026-03-24 cutoff. The approved ceiling of $80 (ad-limit_85, in force from 2026-03-23) caps it. The other $80 stays unallocated because ad_41's retained-order result settles on 2026-03-28, after the 2026-03-27 decision deadline.\", \"creative_recommendations\": [], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"case_139\", \"detail\": \"Decision question asks whether the $160 can be committed by 2026-03-24 with a minimum of 9 confirmed retained switcher orders and a return rate at or below 10%; decision deadline 2026-03-27.\"}, {\"source_id\": \"campaign_09\", \"detail\": \"Campaign on Galaxy Z Fold8 switcher orders in eligible California and Texas ZIP codes, with cost per retained order as the primary metric.\"}, {\"source_id\": \"scope_386\", \"detail\": \"Eligible Instagram feed scope (California, iOS, 35-54) with a scope cap of $160.\"}, {\"source_id\": \"ad-limit_85\", \"detail\": \"Approved ceiling of $80 for ad_42 in scope_386, effective 2026-03-23 and in force at the cutoff.\"}, {\"source_id\": \"delivery_902\", \"detail\": \"ad_42 delivery on 2026-03-13 with $72.82 spend and 7,598 impressions.\"}, {\"source_id\": \"outcome-report_1831\", \"detail\": \"Confirmed count of 11 retained eligible Fold8 switcher orders for ad_42, reported 2026-03-21 with no settlement date after the cutoff.\"}, {\"source_id\": \"outcome-report_1830\", \"detail\": \"Confirmed count of 27 featured Fold8 orders placed for ad_42, reported 2026-03-15.\"}, {\"source_id\": \"secondary-report_971\", \"detail\": \"ad_42 eligible Fold8 return rate of 2 of 27 (7.41%) over a 7-day window, reported 2026-03-22, within the 10% limit.\"}, {\"source_id\": \"ad_42\", \"detail\": \"Quick Share video ad with copy 'Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.'\"}, {\"source_id\": \"ad_41\", \"detail\": \"Keep-group-chats video ad with a 2 of 28 return rate, but its retained-order primary result is pending and settles on 2026-03-28, after the decision deadline.\"}, {\"source_id\": \"outcome-report_1832\", \"detail\": \"ad_41 retained-order report reported 2026-03-21 with settlement on 2026-03-28, so it cannot justify funding by the 2026-03-27 deadline.\"}], \"rationale\": \"We can commit $80 today to ad_42 in the California Instagram scope, not the full $160, because the approved ceiling for that ad is $80 and no other eligible ad has a confirmed result at the cutoff. ad_42 meets your conditions with 11 confirmed retained switcher orders (at least 9 required), a cost per outcome of $6.62, and a return rate of 7.41%, within the 10% limit. The remaining $80 should stay uncommitted until ad_41's retained-order result settles on 2026-03-28, which is after your 2026-03-27 deadline.\"}\n```",
+   "error": null,
+   "seconds": 10.7,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 21503,
+    "output_tokens": 2027,
+    "reasoning_tokens": 825,
+    "cost": 0.00491148,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 19383
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_09: unknown id",
+  "dropped evidence ref video-segment_519: after cutoff",
+  "dropped evidence ref campaign_09: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 2,
+  "input_tokens": 41531,
+  "output_tokens": 6942,
+  "reasoning_tokens": 4279,
+  "cost": 0.01097196,
+  "cache_read_input_tokens": 4236,
+  "cache_creation_input_tokens": 37291
+ },
+ "seconds": 35.8
+}

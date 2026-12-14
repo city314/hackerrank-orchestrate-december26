@@ -1,0 +1,182 @@
+{
+ "case_id": "case_307",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_307"
+   },
+   "result_chars": 1037
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 769
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_307"
+   },
+   "result_chars": 638
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_307"
+   },
+   "result_chars": 3047
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_307"
+   },
+   "result_chars": 1135
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 2262
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_307"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_307"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 3089
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_307"
+   },
+   "result_chars": 453
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_156"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_194"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_195"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_43"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "result_chars": 1669
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_45"
+   },
+   "result_chars": 4444
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_307 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_42\", \"scope_id\": \"scope_480\", \"allocation_usd\": 151}],\n  \"allocation_changes_from_candidate\": \"Yes. The candidate plan split the budget into $75 for ad_41 and a partial $85 for ad_42. Your question requires one complete block at its signed amount, and ad-limit_718 sets the $151 signed booking for ad_42 as indivisible with no partial placement, so the $85 partial allocation cannot stand. I chose the ad_42 block over the ad_41 block because it projects more retained orders under your method. The $75 ad_41 booking in ad-limit_716 is not funded. The $81 provisional quote in ad-limit_717 is superseded by the signed quotes and is not used.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_307\", \"detail\": \"Question asks for one complete signed block within the $160 budget, scored on retained eligible Fold8 switcher orders with a 10% return-rate limit.\"},\n    {\"source_id\": \"scope_480\", \"detail\": \"California YouTube in-feed mobile iOS scope, eligible, with a scope cap of $160 that covers the $151 block.\"},\n    {\"source_id\": \"ad-limit_718\", \"detail\": \"Signed indivisible booking for ad_42 at scope_480: $151 total, effective 2026-03-25, in force at the cutoff.\"},\n    {\"source_id\": \"ad-limit_716\", \"detail\": \"Signed indivisible booking for ad_41 at scope_480: $75 total, effective 2026-03-25, not selected.\"},\n    {\"source_id\": \"ad-limit_717\", \"detail\": \"Provisional $81 quote for ad_41, superseded by the signed quote and not used.\"},\n    {\"source_id\": \"delivery_1046\", \"detail\": \"Historical ad_42 delivery at scope_480 on 2026-03-12 with $1,041.50 spend, the basis for the projected count.\"},\n    {\"source_id\": \"outcome-report_2163\", \"detail\": \"Settled retained_eligible_fold8_switcher_order count of 130 for ad_42 at scope_480, reported 2026-03-23.\"},\n    {\"source_id\": \"outcome-report_2162\", \"detail\": \"Featured Fold8 order placed count of 810 for ad_42 at scope_480, reported 2026-03-16.\"},\n    {\"source_id\": \"secondary-report_1115\", \"detail\": \"Settled eligible_fold8_return_rate of 7.41% (60 of 810) for ad_42 at scope_480, 7-day window, reported 2026-03-22, under the 10% limit.\"},\n    {\"source_id\": \"outcome-report_2161\", \"detail\": \"Settled retained_eligible_fold8_switcher_order count of 190 for ad_41 at scope_480, reported 2026-03-23, used for the non-selected block comparison.\"},\n    {\"source_id\": \"secondary-report_1114\", \"detail\": \"Settled eligible_fold8_return_rate of 7.63% (81 of 1,062) for ad_41 at scope_480, reported 2026-03-22, under the 10% limit.\"},\n    {\"source_id\": \"ad_42\", \"detail\": \"Client ad with copy 'Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.' and a Learn More CTA.\"},\n    {\"source_id\": \"video-segment_519\", \"detail\": \"ad_42 video at 00:07.8-00:09.1 shows the folding phone with Quick Share on screen, the first product appearance.\"},\n    {\"source_id\": \"video-segment_520\", \"detail\": \"ad_42 video at 00:09.1-00:10.8 shows the Quick Share UI demo accepting a photo transfer, with on-screen text 'Quick Share'.\"}\n  ],\n  \"rationale\": \"Your question asks for one complete signed block, and the $151 ad_42 booking at scope_480 is the one that projects more retained Fold8 switcher orders under your method, while its settled 7.41% return rate meets the 10% limit. It fits within the $160 budget and the scope cap, and the $9 that remains stays unallocated because no partial block is allowed. The peer Google Pixel benchmarks use a different outcome definition and have no settled return-rate result, so they were not used to choose between the two bookings.\"\n}\n```",
+   "error": null,
+   "seconds": 24.5,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 20956,
+    "output_tokens": 4835,
+    "reasoning_tokens": 3368,
+    "cost": 0.00620608,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 18836
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 20956,
+  "output_tokens": 4835,
+  "reasoning_tokens": 3368,
+  "cost": 0.00620608,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 18836
+ },
+ "seconds": 24.5
+}

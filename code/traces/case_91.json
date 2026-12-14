@@ -1,0 +1,120 @@
+{
+ "case_id": "case_91",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_91"
+   },
+   "result_chars": 1014
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result_chars": 723
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_91"
+   },
+   "result_chars": 569
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_91"
+   },
+   "result_chars": 3559
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_91"
+   },
+   "result_chars": 549
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result_chars": 1435
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_91"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_91"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_91"
+   },
+   "result_chars": 454
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_91 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_58\", \"scope_id\": \"scope_313\", \"allocation_usd\": 83},\n    {\"ad_variant_id\": \"ad_61\", \"scope_id\": \"scope_314\", \"allocation_usd\": 64}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The US Eastern allocation is $83, the signed placement clearance (ad-limit_49, effective 2026-04-06, in force at the cutoff) which is lower than the provisional $93 clearance (ad-limit_48) and is the binding limit under the $101 scope cap. The US Pacific allocation is $64, the full scope cap, since ad_61 has no ad-specific limit. Together they leave $27 of the $174 budget unallocated.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_62\",\n      \"element\": \"copy line\",\n      \"proposed_change\": \"Use \\\"Schedule your launch announcement once. Then check that it has gone live on both of your assigned channels.\\\" as the challenger copy in the text-only test against ad_58.\",\n      \"reference\": \"Schedule your launch announcement once. Then check that it has gone live on both of your assigned channels.\",\n      \"reason\": \"This line states the two-channel check that the success event measures. ad_62 has no delivery or outcome results yet, so it should be tested before it is funded.\",\n      \"source_id\": \"ad_62\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"ad_58 copy (current, \\\"Schedule a test post / Open on the calendar\\\")\", \"ad_62 copy (two-channel check line)\"],\n      \"varied\": [\"body copy of the workspace prompt ad\"],\n      \"held_fixed\": [\"CTA \\\"Schedule a test post\\\"\", \"US Eastern, desktop, web, en-US, 18+\", \"workspace_prompt channel\", \"eligible small marketing workspace audience\", \"equal media per arm\"],\n      \"decision_rule\": \"Switch the US Eastern allocation to ad_62 only if its confirmed cost per first_confirmed_two_channel_cross_post is lower than ad_58's $4.19 and its two_channel_publication_failure_rate is 12.0% or lower (<= 12.0%). Otherwise keep ad_58.\",\n      \"estimated_cost_usd\": 48,\n      \"cost_basis\": \"2 arms x $24 minimum media per arm + $0 one-time fees (none stated) = $48\",\n      \"fits_deadline\": false,\n      \"timing_basis\": \"Start 2026-04-07 as day zero. The observed pattern was delivery on 2026-03-27 with the outcome report on 2026-03-30 and a 3-day secondary window. Delivery on day zero with 3 reporting days gives 2026-04-10, the decision deadline, with no margin for settlement. Any delivery day after day zero pushes the read to 2026-04-11 or later, after the deadline.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_91\", \"detail\": \"Question, $174 budget, cutoff 2026-04-07, decision deadline 2026-04-10, two-channel publication failure limit <= 12.0%.\"},\n    {\"source_id\": \"campaign_13\", \"detail\": \"Campaign brief: first confirmed cross-post, cost per outcome as primary metric.\"},\n    {\"source_id\": \"scope_313\", \"detail\": \"US Eastern workspace_prompt, eligible, scope cap $101.\"},\n    {\"source_id\": \"scope_314\", \"detail\": \"US Pacific workspace_prompt, eligible, scope cap $64.\"},\n    {\"source_id\": \"ad-limit_49\", \"detail\": \"Signed placement clearance for ad_58 in scope_313, $83, effective 2026-04-06, in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_48\", \"detail\": \"Provisional clearance for ad_58 in scope_313, $93, effective 2026-04-02; the signed $83 limit is lower and binding.\"},\n    {\"source_id\": \"ad_58\", \"detail\": \"Fundable in scope_313: $4.19 cost per outcome, 9.43% failure rate (5/53), 26 outcomes, delivery_789.\"},\n    {\"source_id\": \"ad_61\", \"detail\": \"Fundable in scope_314: $5.45 cost per outcome, 10.0% failure rate (5/50), 20 outcomes, delivery_790, outcome-report_1579, secondary-report_859.\"},\n    {\"source_id\": \"ad_61\", \"detail\": \"Not fundable in scope_313: 14.75% failure rate (9/61) above the 12.0% limit, secondary-report_860, delivery_791.\"},\n    {\"source_id\": \"outcome-report_1577\", \"detail\": \"ad_58 in scope_313: 26 first confirmed two-channel cross-posts, reported 2026-03-30.\"},\n    {\"source_id\": \"secondary-report_858\", \"detail\": \"ad_58 in scope_313: failure rate 5/53 over a 3-day window, reported 2026-03-30.\"},\n    {\"source_id\": \"delivery_789\", \"detail\": \"ad_58 in scope_313 delivered 2026-03-27, $109 spend.\"},\n    {\"source_id\": \"delivery_790\", \"detail\": \"ad_61 in scope_314 delivered 2026-03-27, $109 spend.\"},\n    {\"source_id\": \"ad_62\", \"detail\": \"Text-only challenger copy with the two-channel check line; no delivery or outcome results yet.\"}\n  ],\n  \"rationale\": \"The two rollout placements use $147 of the $174 budget: $83 for ad_58 in US Eastern, which is its signed clearance limit, and $64 for ad_61 in US Pacific, which is its full scope cap. The $27 left cannot fund a US Eastern test, since two arms need at least $48 and US Eastern has only $18 of scope cap left after the rollout. The proposed copy test should not run within this budget or the 2026-04-10 deadline, so it is a candidate for a later review rather than a decision for this cycle.\"\n}\n```",
+   "error": null,
+   "seconds": 32.1,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 6726,
+    "output_tokens": 7093,
+    "reasoning_tokens": 5033,
+    "cost": 0.00448908,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 4606
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_13: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6726,
+  "output_tokens": 7093,
+  "reasoning_tokens": 5033,
+  "cost": 0.00448908,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 4606
+ },
+ "seconds": 32.2
+}

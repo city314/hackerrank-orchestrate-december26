@@ -1,0 +1,184 @@
+{
+ "case_id": "case_366",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_366"
+   },
+   "result_chars": 867
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result_chars": 1101
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_366"
+   },
+   "result_chars": 622
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_366"
+   },
+   "result_chars": 3381
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_366"
+   },
+   "result_chars": 273
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result_chars": 2489
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_366"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_366"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_366"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_151"
+   },
+   "result_chars": 2168
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_152"
+   },
+   "result_chars": 2168
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_196"
+   },
+   "result_chars": 4753
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_197"
+   },
+   "result_chars": 4753
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result_chars": 2168
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "result_chars": 4753
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_30"
+   },
+   "result_chars": 4753
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_31"
+   },
+   "result_chars": 2168
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_366 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_29\", \"scope_id\": \"scope_517\", \"allocation_usd\": 72}],\n  \"allocation_changes_from_candidate\": \"None. The $72 allocation to ad_29 in scope_517 stands because ad-limit_106, in force from 2026-03-10, caps this ad at $72 and scope_517 has no scope-level cap.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"element\": \"video legal line\",\n      \"proposed_change\": \"Correct 'Terms & rest's apply' to 'Terms & restrictions apply' in the next cut of the video, and check the wording of the speed and fee disclaimers before launch.\",\n      \"reference\": \"00:10.323-00:11.600\",\n      \"reason\": \"The final scene shows 'Terms & rest's apply' as a typo that a client would not want in its legal text. The video also shows the 'AT&T may temporarily slow data speeds' qualifier, which should stay visible while the offer runs.\",\n      \"source_id\": \"video-segment_536\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_366\", \"detail\": \"Request as of 2026-03-11 with a decision deadline of 2026-03-15, a $145 budget, and a primary outcome of four distinct lines active with ports complete within seven days of an ad click.\"},\n    {\"source_id\": \"scope_517\", \"detail\": \"Dallas–Fort Worth, Instagram feed, iOS, eligible, with no scope-level spend cap.\"},\n    {\"source_id\": \"scope_518\", \"detail\": \"Houston, Android, not eligible; ad_28 results here cannot be funded.\"},\n    {\"source_id\": \"outcome-report_2290\", \"detail\": \"ad_29 in scope_517: 60 confirmed four-line household outcomes reported 2026-03-08, giving a cost per outcome of $10.26 on $615.80 spend.\"},\n    {\"source_id\": \"outcome-report_2291\", \"detail\": \"ad_28 in scope_517: the four-line outcome report is pending, settles 2026-03-16, after the decision deadline and cutoff, so it cannot justify funding.\"},\n    {\"source_id\": \"outcome-report_2295\", \"detail\": \"Dashboard display count of 0, which is a placeholder; the signed qualifying outcome report controls, so this zero is not a settled count.\"},\n    {\"source_id\": \"outcome-report_2288\", \"detail\": \"ad_28 in scope_517: 635 households started a switch, reported 2026-03-01.\"},\n    {\"source_id\": \"outcome-report_2289\", \"detail\": \"ad_29 in scope_517: 530 households started a switch, reported 2026-03-01.\"},\n    {\"source_id\": \"secondary-report_1171\", \"detail\": \"ad_29 in scope_517: transfer failure rate of 7.55% (40 of 530) over a 3-day window, within the 10% limit.\"},\n    {\"source_id\": \"secondary-report_1170\", \"detail\": \"ad_28 in scope_517: transfer failure rate of 7.87% (50 of 635) over a 3-day window, within the limit but not enough to fund without a confirmed primary result.\"},\n    {\"source_id\": \"delivery_1102\", \"detail\": \"ad_29 in scope_517 delivered on 2026-02-25 with $615.80 spend, 2,357 clicks and 13,815 video starts.\"},\n    {\"source_id\": \"delivery_1101\", \"detail\": \"ad_28 in scope_517 delivered on 2026-02-25 with $518.60 spend and 1,624 clicks; no outcome is confirmed yet.\"},\n    {\"source_id\": \"ad-limit_106\", \"detail\": \"Ad-specific ceiling of $72.00 on ad_29 in scope_517, effective and in force on 2026-03-10, with no replacement limit reported.\"},\n    {\"source_id\": \"ad_29\", \"detail\": \"Campaign video ad: 'Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.'\"},\n    {\"source_id\": \"video-segment_536\", \"detail\": \"Final scene of ad_29 (10.323-11.600 s) carries the on-screen legal line 'Terms & rest's apply', which needs correcting.\"}\n  ],\n  \"rationale\": \"We can commit $72 now to ad_29 in Dallas–Fort Worth, which has 60 confirmed households with all four lines active at $10.26 each and a 7.55% transfer failure rate, within your 10% limit. ad_28 in the same market cannot be funded yet because its signed outcome result settles on 2026-03-16, one day after the 2026-03-15 decision deadline, and the zero on the dashboard is a placeholder rather than a settled count. We therefore do not recommend a follow-up creative test for ad_28 at this time, and its result should be reviewed once the signed report settles.\"\n}\n```",
+   "error": null,
+   "seconds": 24.0,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 18484,
+    "output_tokens": 4792,
+    "reasoning_tokens": 3139,
+    "cost": 0.00569018,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 16364
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref video-segment_536: after cutoff"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 18484,
+  "output_tokens": 4792,
+  "reasoning_tokens": 3139,
+  "cost": 0.00569018,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 16364
+ },
+ "seconds": 24.0
+}

@@ -1,0 +1,166 @@
+{
+ "case_id": "case_153",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_153"
+   },
+   "result_chars": 1048
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result_chars": 753
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_153"
+   },
+   "result_chars": 571
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_153"
+   },
+   "result_chars": 3466
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_153"
+   },
+   "result_chars": 549
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result_chars": 1974
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_153"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_153"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_153"
+   },
+   "result_chars": 454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_160"
+   },
+   "result_chars": 2246
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_161"
+   },
+   "result_chars": 2246
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result_chars": 2246
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "result_chars": 2647
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_56"
+   },
+   "result_chars": 2246
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_57"
+   },
+   "result_chars": 2647
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_153 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_54\", \"scope_id\": \"scope_309\", \"allocation_usd\": 80},\n    {\"ad_variant_id\": \"ad_55\", \"scope_id\": \"scope_310\", \"allocation_usd\": 73}\n  ],\n  \"allocation_changes_from_candidate\": \"none. ad_54 in scope_309 is funded at $80 because ad-limit_43 (signed placement clearance for the current rollout, effective 2026-01-12) replaces the provisional $90 limit in ad-limit_42. ad_55 in scope_310 is funded at its $73 scope cap.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"dashboard figures and Opus 4.6 badge in the image\",\n      \"proposed_change\": \"Verify the $884K weekly spend, $598,400 Claude Opus 4.6 line and 984M token figures, or replace them with clearly labelled example data, before publishing. Clear the Opus 4.6 badge mark with partner or trademark review.\",\n      \"reference\": \"$598,400 Claude Opus 4.6 line at 65% from the top, and the Opus 4.6 badge at 55%\",\n      \"reason\": \"The figures are unverified and appear to be illustrative, and the image does not say whether they are real customer data. The subhead 'where available' is the only qualifier on the ownership claim.\",\n      \"source_id\": \"ad_54\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_54 copy and Learn More CTA with the cost-ownership dashboard image (team, project or key view)\",\n        \"ad_54 copy and Learn More CTA with the spend-visibility dashboard image (provider and model view, from ad_55)\"\n      ],\n      \"varied\": [\"image: cost-ownership example versus provider-and-model visibility view\"],\n      \"held_fixed\": [\n        \"ad_54 headline and body copy\",\n        \"Learn More CTA\",\n        \"scope_309 Northeast, Facebook feed, desktop, web, en-US, 18+\",\n        \"qualified finance and operations audience\",\n        \"attended qualified Token Spend Management demo as the success event\"\n      ],\n      \"decision_rule\": \"Switch to the arm with the lower cost per attended qualified demo if its qualified_demo_no_show_rate is at or below 20%. Keep the cost-ownership image if it has the lower cost per attended qualified demo and meets the limit. If the visibility arm is cheaper but fails the limit, keep the cost-ownership image.\",\n      \"estimated_cost_usd\": 60,\n      \"cost_basis\": \"2 arms x $24 minimum media = $48, plus $12 one-time setup = $60. The remaining unallocated balance is $43, so the test is $17 short and cannot be funded now.\",\n      \"fits_deadline\": false,\n      \"timing_basis\": \"Day zero is 2026-01-13. The most recent attendance report settled 5 days after delivery start (delivery_783 on 2026-01-02, outcome-report_1565 on 2026-01-07, 5-day window in secondary-report_852). Even with no test delivery days, reporting would land on 2026-01-18, one day after the 2026-01-17 decision deadline.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_153\", \"detail\": \"Question sets a $196 budget, a 2026-01-17 decision deadline, cost per attended qualified demo as the objective, and a no-show rate at or below 20%.\"},\n    {\"source_id\": \"scope_309\", \"detail\": \"Northeast, Facebook feed, eligible, scope cap $98.\"},\n    {\"source_id\": \"scope_310\", \"detail\": \"West Coast, Facebook feed, eligible, scope cap $73.\"},\n    {\"source_id\": \"ad-limit_43\", \"detail\": \"Signed placement clearance for ad_54 in scope_309 at $80, effective 2026-01-12 and in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_42\", \"detail\": \"Provisional $90 limit for ad_54 in scope_309, superseded by ad-limit_43.\"},\n    {\"source_id\": \"delivery_783\", \"detail\": \"ad_54 in scope_309, delivered 2026-01-02, $102 spend.\"},\n    {\"source_id\": \"delivery_784\", \"detail\": \"ad_55 in scope_310, delivered 2026-01-02, $102 spend.\"},\n    {\"source_id\": \"outcome-report_1565\", \"detail\": \"ad_54 in scope_309: 25 attended qualified demos, reported 2026-01-07, $4.08 per attended demo.\"},\n    {\"source_id\": \"outcome-report_1567\", \"detail\": \"ad_55 in scope_310: 20 attended qualified demos, reported 2026-01-07, $5.10 per attended demo.\"},\n    {\"source_id\": \"secondary-report_852\", \"detail\": \"ad_54 in scope_309: 9 of 52 demos no-showed (17.31%), within the 20% limit.\"},\n    {\"source_id\": \"secondary-report_853\", \"detail\": \"ad_55 in scope_310: 9 of 50 demos no-showed (18.0%), within the 20% limit.\"},\n    {\"source_id\": \"secondary-report_854\", \"detail\": \"ad_55 in scope_309: 14 of 60 demos no-showed (23.33%), above the limit, so not funded there.\"},\n    {\"source_id\": \"ad_54\", \"detail\": \"Copy 'Need to know which teams own your AI spend?' with Learn More CTA and the cost-ownership dashboard image. Base for the proposed test.\"},\n    {\"source_id\": \"ad_55\", \"detail\": \"Spend-visibility image and Request a demo CTA. Source of the visibility arm image.\"}\n  ],\n  \"rationale\": \"The rollout funds ad_54 in Northeast at $80 and ad_55 in West Coast at $73, both within their caps and the in-force ad limit, with no-show rates of 17.31% and 18.0% against the 20% limit. That leaves $43 of the $196 budget, which is $17 short of the $60 needed for a two-arm test with setup, and the test results would land after the 2026-01-17 decision deadline. We recommend running the cost-ownership comparison in the next cycle, with its budget and timing set in advance.\"\n}\n```",
+   "error": null,
+   "seconds": 36.3,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12663,
+    "output_tokens": 7923,
+    "reasoning_tokens": 5775,
+    "cost": 0.0064938999999999995,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 12661
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12663,
+  "output_tokens": 7923,
+  "reasoning_tokens": 5775,
+  "cost": 0.0064938999999999995,
+  "cache_read_input_tokens": 0,
+  "cache_creation_input_tokens": 12661
+ },
+ "seconds": 36.3
+}

@@ -1,0 +1,182 @@
+{
+ "case_id": "case_236",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_236"
+   },
+   "result_chars": 713
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 1100
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_236"
+   },
+   "result_chars": 598
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_236"
+   },
+   "result_chars": 2979
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_236"
+   },
+   "result_chars": 1533
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 2441
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_236"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_236"
+   },
+   "result_chars": 1085
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 3218
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_236"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_14"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_146"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_15"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_16"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result_chars": 1841
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_192"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_193"
+   },
+   "result_chars": 4
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_236 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_12\", \"scope_id\": \"scope_1179\", \"allocation_usd\": 130}],\n  \"allocation_changes_from_candidate\": \"none. ad-limit_628 and ad-limit_629 both keep ad_12 at $130 in Seattle under the 2026-06-03 mobile video clearance. ad_12 is a copy-only unit with no video, so the clearance's video condition does not cut it, and the single Seattle slot goes to ad_12 because ad_13 has the same confirmed cost per outcome and 104 outcomes (outcome-report_4406) but a higher seven-day uninstall rate (secondary-report_2146 versus secondary-report_2147). ad-limit_626 also caps ad_13 at $105 from 2026-06-03.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"video opening\",\n      \"proposed_change\": \"Open the clip on the content that plays at 00:04-00:07, moving the working pickup-time choice into the first 3 seconds, and keep the order-ahead message, caption and destination unchanged.\",\n      \"reference\": \"00:04-00:07 (4000-7800 ms)\",\n      \"reason\": \"Viewers drop most in the first 3 seconds, from 12,736 starts to 7,739 playbacks at the 3-second mark, yet the 4000-7800 ms window produced the most CTA clicks (244) of any window. Bringing that content forward tests whether the opening can keep viewers who would otherwise leave.\",\n      \"source_id\": \"video-segment_451\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"current opening (00:00-00:03 as in ad_13)\", \"pickup-time opening (00:04-00:07 content moved to 00:00)\"],\n      \"varied\": [\"first 3 seconds of the clip: the pickup-time content from 00:04-00:07 replaces the current opening\"],\n      \"held_fixed\": [\"caption\", \"CTA Install Now\", \"destination\", \"remaining clip after the opening\", \"copy\", \"scope_1179 audience and placement\", \"budget\"],\n      \"decision_rule\": \"Move the Seattle booking to the pickup-time opening if its confirmed cost_per_outcome on first fulfilled attributed app orders is lower than the current opening's and its seven-day uninstall rate is at or below 10%. Otherwise keep the current opening.\",\n      \"fits_deadline\": false,\n      \"timing_basis\": \"Start 2026-06-04 as day zero. The primary outcome report for the last Seattle delivery came 4 days after its 2026-04-21 delivery date (outcome-report_4408, 2026-04-25), which puts a primary result no earlier than 2026-06-08. The seven-day uninstall report came 7 days after delivery (secondary-report_2147, 2026-04-28), which puts the secondary result no earlier than 2026-06-11. Both fall after the 2026-06-06 decision deadline.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_236\", \"detail\": \"Seattle slot question; decision deadline 2026-06-06; success event is first fulfilled attributed app order; secondary limit is seven-day uninstall rate at or below 10%.\"},\n    {\"source_id\": \"scope_1179\", \"detail\": \"Seattle iPhone scope on Facebook feed, eligible, with a $130 scope cap.\"},\n    {\"source_id\": \"ad_12\", \"detail\": \"Client copy-only unit with no video: 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.'\"},\n    {\"source_id\": \"delivery_2098\", \"detail\": \"Seattle delivery of ad_12 on 2026-04-21 with $666.32 spend.\"},\n    {\"source_id\": \"outcome-report_4408\", \"detail\": \"ad_12 first fulfilled attributed app orders: 104, reported 2026-04-25.\"},\n    {\"source_id\": \"secondary-report_2147\", \"detail\": \"ad_12 seven-day uninstall rate 6.52% (24 of 368), reported 2026-04-28, meets the 10% limit.\"},\n    {\"source_id\": \"ad-limit_628\", \"detail\": \"ad_12 limit of $130 in force from 2026-05-31.\"},\n    {\"source_id\": \"ad-limit_629\", \"detail\": \"ad_12 limit of $130 in force from 2026-06-03, cross-checked against the Seattle mobile video clearance.\"},\n    {\"source_id\": \"ad-limit_626\", \"detail\": \"ad_13 limit of $105 in force from 2026-06-03 under the Seattle mobile video clearance, which requires the order-ahead message and a working pickup-time choice in the video.\"},\n    {\"source_id\": \"ad_13\", \"detail\": \"Client video ad (scheduled-pickup clip) with the same copy as ad_12, Install Now CTA.\"},\n    {\"source_id\": \"outcome-report_4406\", \"detail\": \"ad_13 first fulfilled attributed app orders: 104, reported 2026-04-25.\"},\n    {\"source_id\": \"secondary-report_2146\", \"detail\": \"ad_13 seven-day uninstall rate 7.84% (32 of 408), reported 2026-04-28, meets the 10% limit but is higher than ad_12.\"},\n    {\"source_id\": \"video-segment_449\", \"detail\": \"ad_13 0-3000 ms: 12,736 playbacks at start, 7,739 at end, 114 CTA clicks.\"},\n    {\"source_id\": \"video-segment_451\", \"detail\": \"ad_13 4000-7800 ms: 6,772 playbacks at start, 4,990 at end, 244 CTA clicks, the highest of any window.\"}\n  ],\n  \"rationale\": \"Booking ad_12 at $130 uses the full budget on Seattle's one remaining slot, stays within the $130 limit in force under the 2026-06-03 clearance, and meets the 10% seven-day uninstall limit at 6.52%. Its 104 first fulfilled attributed app orders at $6.41 each match the video option, but with lower uninstall, so it best fits the cost-per-outcome goal. For a later test, the video opening should bring the 00:04-00:07 content forward, because that window drove the most CTA clicks, and the result cannot be read before the 2026-06-06 deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 50.1,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 10024,
+    "output_tokens": 11303,
+    "reasoning_tokens": 9143,
+    "cost": 0.00725368,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 7904
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 10024,
+  "output_tokens": 11303,
+  "reasoning_tokens": 9143,
+  "cost": 0.00725368,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 7904
+ },
+ "seconds": 50.1
+}

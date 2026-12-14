@@ -1,0 +1,176 @@
+{
+ "case_id": "case_343",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_343"
+   },
+   "result_chars": 1186
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result_chars": 657
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_343"
+   },
+   "result_chars": 605
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_343"
+   },
+   "result_chars": 2961
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_343"
+   },
+   "result_chars": 890
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result_chars": 2077
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_343"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_343"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_343"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_170"
+   },
+   "result_chars": 3003
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_220"
+   },
+   "result_chars": 3700
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_221"
+   },
+   "result_chars": 3003
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_81"
+   },
+   "result_chars": 3003
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_82"
+   },
+   "result_chars": 3700
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_83"
+   },
+   "result_chars": 3003
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_84"
+   },
+   "result_chars": 3700
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_343 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_82\", \"scope_id\": \"scope_500\", \"allocation_usd\": 160.0}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_343\", \"detail\": \"Net-value objective on the fulfilled_eligible_first_grocery_order success event, with a $0.80 per-order incentive, a $160 budget and a substitution rate at or below 10%\"},\n    {\"source_id\": \"scope_500\", \"detail\": \"Atlanta Facebook feed scope, eligible, with a $160 scope cap; the only scope where both reservations apply\"},\n    {\"source_id\": \"ad-limit_757\", \"detail\": \"Full $160 booking for ad_82 in scope_500 at a signed $9.40 contribution per qualifying order before incentives, in force at the cutoff\"},\n    {\"source_id\": \"ad-limit_755\", \"detail\": \"Full $160 booking for ad_81 in scope_500 at a signed $6.10 contribution per qualifying order before incentives, in force at the cutoff\"},\n    {\"source_id\": \"outcome-report_2232\", \"detail\": \"ad_82 in scope_500 reported 128 fulfilled first grocery orders on 2026-06-26, before the cutoff\"},\n    {\"source_id\": \"outcome-report_2230\", \"detail\": \"ad_81 in scope_500 reported 176 fulfilled first grocery orders on 2026-06-26, before the cutoff\"},\n    {\"source_id\": \"delivery_1076\", \"detail\": \"ad_82 in scope_500 delivered on 2026-06-20 with $683.04 spend\"},\n    {\"source_id\": \"delivery_1075\", \"detail\": \"ad_81 in scope_500 delivered on 2026-06-20 with $683.04 spend\"},\n    {\"source_id\": \"secondary-report_1145\", \"detail\": \"ad_82 in scope_500 substitution rate of 7.23% (48 of 664 carts), reported 2026-06-25, within the 10% limit\"},\n    {\"source_id\": \"secondary-report_1144\", \"detail\": \"ad_81 in scope_500 substitution rate of 8.0% (52 of 650 carts), reported 2026-06-25, within the 10% limit\"},\n    {\"source_id\": \"outcome-report_2233\", \"detail\": \"Report for scope_500 that settles after the cutoff, so it was not used to justify funding\"}\n  ],\n  \"rationale\": \"For your net-value goal, the Atlanta ad_82 reservation at the full $160 is the stronger of the two full-budget options, because its $9.40 signed contribution per order leaves more value after the $0.80 incentive than ad_81's $6.10 offer. Its settled substitution rate of 7.23% is under your 10% limit, so it passes the secondary check. The plan therefore funds ad_82 in scope_500 with the full $160 and leaves no budget unallocated; the USD 640 total in the brief is not used here because your request sets the budget at $160.\"\n}\n```",
+   "error": null,
+   "seconds": 23.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 16603,
+    "output_tokens": 4692,
+    "reasoning_tokens": 3652,
+    "cost": 0.00526398,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 14483
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref outcome-report_2233: after cutoff"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 16603,
+  "output_tokens": 4692,
+  "reasoning_tokens": 3652,
+  "cost": 0.00526398,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 14483
+ },
+ "seconds": 23.2
+}

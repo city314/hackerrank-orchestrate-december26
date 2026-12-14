@@ -1,0 +1,203 @@
+{
+ "case_id": "case_143",
+ "source": "model_repaired",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_143"
+   },
+   "result_chars": 1071
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result_chars": 680
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_143"
+   },
+   "result_chars": 612
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_143"
+   },
+   "result_chars": 2390
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_143"
+   },
+   "result_chars": 1103
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result_chars": 2121
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_143"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_143"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_143"
+   },
+   "result_chars": 457
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_113"
+   },
+   "result_chars": 4808
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_114"
+   },
+   "result_chars": 4808
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_115"
+   },
+   "result_chars": 4067
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_116"
+   },
+   "result_chars": 4808
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_179"
+   },
+   "result_chars": 4808
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_180"
+   },
+   "result_chars": 4808
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_198"
+   },
+   "result_chars": 4808
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_199"
+   },
+   "result_chars": 4808
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_143 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_113\", \"scope_id\": \"scope_1385\", \"allocation_usd\": 82},\n    {\"ad_variant_id\": \"ad_114\", \"scope_id\": \"scope_1386\", \"allocation_usd\": 63}\n  ],\n  \"allocation_changes_from_candidate\": \"none. Both allocations sit at the in-force ad limits published 2026-02-03 (ad-limit_498 for ad_113 and ad-limit_499 for ad_114). The $145 limit for ad_113 (ad-limit_500) takes effect 2026-02-08, after the cutoff, so it does not raise this allocation.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_113\", \"element\": \"ad copy\", \"proposed_change\": \"Keep the video unchanged for now. The copy is the only place the workflow check appears, so any change to its placement should be made in copy first.\", \"reference\": \"00:05-00:09\", \"reason\": \"The on-screen app is generated and shown at 00:05-00:09, but no on-screen text or copy states the workflow check. Its timing should be tested in copy before anything is added to the video.\", \"source_id\": \"video-segment_543\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"ad_113 copy: workflow check in the closing line (\\\"Verify that the required workflow works, then publish it and check the URL.\\\")\", \"ad_179 copy: workflow check added as the opening line (\\\"Run the required workflow before publishing your first project.\\\")\"], \"varied\": [\"position of the workflow-check line in the ad copy\"], \"held_fixed\": [\"video file media/lovable/tools-that-fit-15s-2671352843267916.mp4\", \"no call to action on either arm\", \"same scope, audience and budget\", \"same closing copy sentence\"], \"decision_rule\": \"Move the plan to the arm with the lower cost per verified first published project if its post-publish verification failure rate is at or below 10%. Keep the current copy if the gap is unclear or the secondary result is above 10%.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_143\", \"detail\": \"Client question on the $145 remaining budget, shared cap, workflow-check copy test and decision deadline of 2026-02-07, with evidence cutoff 2026-02-04.\"},\n    {\"source_id\": \"campaign_24\", \"detail\": \"Lovable first-project campaign with cost per verified first published project as the primary metric and a post-publish verification failure rate at or below 10% as the secondary limit.\"},\n    {\"source_id\": \"scope_1385\", \"detail\": \"US Northeast, iOS mobile YouTube in-feed; eligible with a $110 scope cap.\"},\n    {\"source_id\": \"scope_1386\", \"detail\": \"US West Coast, Android mobile YouTube in-feed; eligible with a $90 scope cap.\"},\n    {\"source_id\": \"ad-limit_498\", \"detail\": \"ad_113 in scope_1385 capped at $82, effective 2026-02-03 and in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_499\", \"detail\": \"ad_114 in scope_1386 capped at $63, effective 2026-02-03 and in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_500\", \"detail\": \"ad_113 in scope_1385 with a $145 limit effective 2026-02-08; not in force at the 2026-02-04 cutoff, so not used.\"},\n    {\"source_id\": \"ad-limit_497\", \"detail\": \"Earlier $94 provisional limit for ad_113 in scope_1385, superseded by ad-limit_498 per its reason text.\"},\n    {\"source_id\": \"delivery_2381\", \"detail\": \"ad_113 delivery in scope_1385 on 2025-09-28 with $516.95 spend.\"},\n    {\"source_id\": \"delivery_2382\", \"detail\": \"ad_114 delivery in scope_1386 on 2025-09-28 with $516.95 spend.\"},\n    {\"source_id\": \"outcome-report_4998\", \"detail\": \"ad_113 verified first published working projects reported on 2025-10-02, count 85.\"},\n    {\"source_id\": \"outcome-report_5000\", \"detail\": \"ad_114 verified first published working projects reported on 2025-10-02, count 55.\"},\n    {\"source_id\": \"secondary-report_2392\", \"detail\": \"ad_113 post-publish verification failure rate of 34 of 442, reported 2025-10-01, within the 10% limit.\"},\n    {\"source_id\": \"secondary-report_2393\", \"detail\": \"ad_114 post-publish verification failure rate of 35 of 470, reported 2025-10-01, within the 10% limit.\"},\n    {\"source_id\": \"ad_113\", \"detail\": \"Client copy: \\\"Verify that the required workflow works, then publish it and check the URL.\\\" Uses the 15-second tools-that-fit video.\"},\n    {\"source_id\": \"ad_114\", \"detail\": \"Client copy: \\\"Check the starter workflow before you publish.\\\" Uses the same 15-second video as ad_113.\"},\n    {\"source_id\": \"ad_179\", \"detail\": \"Client copy with the workflow check as the opening line, same video and no call to action; used as the test arm.\"},\n    {\"source_id\": \"video-segment_543\", \"detail\": \"Generated app showing the weekly shift schedule at 00:06-00:08 of the 15-second video.\"}\n  ],\n  \"rationale\": \"Keeping $82 on ad_113 in scope_1385 and $63 on ad_114 in scope_1386 uses the full $145 within each placement's in-force limit and keeps both ads' post-publish verification failure rates under the 10% limit. The $145 limit for ad_113 starts 2026-02-08, after the cutoff, so it does not change next week's spend yet. The proposed copy test compares where the workflow check sits in the same video, so the team can decide on its placement before any budget moves.\"\n}\n```",
+   "error": null,
+   "seconds": 35.0,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 22207,
+    "output_tokens": 7336,
+    "reasoning_tokens": 5348,
+    "cost": 0.00770678,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 20087
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "message": "Your plan for case_143 failed these hard checks:\n- evidence video-segment_543: reported 2026-02-05 after as_of 2026-02-04\nHere was your answer:\n```json\n{\"allocations\": [{\"ad_variant_id\": \"ad_113\", \"scope_id\": \"scope_1385\", \"allocation_usd\": 82}, {\"ad_variant_id\": \"ad_114\", \"scope_id\": \"scope_1386\", \"allocation_usd\": 63}], \"allocation_changes_from_candidate\": \"none. Both allocations sit at the in-force ad limits published 2026-02-03 (ad-limit_498 for ad_113 and ad-limit_499 for ad_114). The $145 limit for ad_113 (ad-limit_500) takes effect 2026-02-08, after the cutoff, so it does not raise this allocation.\", \"creative_recommendations\": [{\"ad_variant_id\": \"ad_113\", \"element\": \"ad copy\", \"proposed_change\": \"Keep the video unchanged for now. The copy is the only place the workflow check appears, so any change to its placement should be made in copy first.\", \"reference\": \"00:05-00:09\", \"reason\": \"The on-screen app is generated and shown at 00:05-00:09, but no on-screen text or copy states the workflow check. Its timing should be tested in copy before anything is added to the video.\", \"source_id\": \"video-segment_543\"}], \"comparisons\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"ad_113 copy: workflow check in the closing line (\\\"Verify that the required workflow works, then publish it and check the URL.\\\")\", \"ad_179 copy: workflow check added as the opening line (\\\"Run the required workflow before publishing your first project.\\\")\"], \"varied\": [\"position of the workflow-check line in the ad copy\"], \"held_fixed\": [\"video file media/lovable/tools-that-fit-15s-2671352843267916.mp4\", \"no call to action on either arm\", \"same scope, audience and budget\", \"same closing copy sentence\"], \"decision_rule\": \"Move the plan to the arm with the lower cost per verified first published project if its post-publish verification failure rate is at or below 10%. Keep the current copy if the gap is unclear or the secondary result is above 10%.\"}], \"evidence_refs\": [{\"source_id\": \"case_143\", \"detail\": \"Client question on the $145 remaining budget, shared cap, workflow-check copy test and decision deadline of 2026-02-07, with evidence cutoff 2026-02-04.\"}, {\"source_id\": \"campaign_24\", \"detail\": \"Lovable first-project campaign with cost per verified first published project as the primary metric and a post-publish verification failure rate at or below 10% as the secondary limit.\"}, {\"source_id\": \"scope_1385\", \"detail\": \"US Northeast, iOS mobile YouTube in-feed; eligible with a $110 scope cap.\"}, {\"source_id\": \"scope_1386\", \"detail\": \"US West Coast, Android mobile YouTube in-feed; eligible with a $90 scope cap.\"}, {\"source_id\": \"ad-limit_498\", \"detail\": \"ad_113 in scope_1385 capped at $82, effective 2026-02-03 and in force at cutoff.\"}, {\"source_id\": \"ad-limit_499\", \"detail\": \"ad_114 in scope_1386 capped at $63, effective 2026-02-03 and in force at cutoff.\"}, {\"source_id\": \"ad-limit_500\", \"detail\": \"ad_113 in scope_1385 with a $145 limit effective 2026-02-08; not in force at the 2026-02-04 cutoff, so not used.\"}, {\"source_id\": \"ad-limit_497\", \"detail\": \"Earlier $94 provisional limit for ad_113 in scope_1385, superseded by ad-limit_498 per its reason text.\"}, {\"source_id\": \"delivery_2381\", \"detail\": \"ad_113 delivery in scope_1385 on 2025-09-28 with $516.95 spend.\"}, {\"source_id\": \"delivery_2382\", \"detail\": \"ad_114 delivery in scope_1386 on 2025-09-28 with $516.95 spend.\"}, {\"source_id\": \"outcome-report_4998\", \"detail\": \"ad_113 verified first published working projects reported on 2025-10-02, count 85.\"}, {\"source_id\": \"outcome-report_5000\", \"detail\": \"ad_114 verified first published working projects reported on 2025-10-02, count 55.\"}, {\"source_id\": \"secondary-report_2392\", \"detail\": \"ad_113 post-publish verification failure rate of 34 of 442, reported 2025-10-01, within the 10% limit.\"}, {\"source_id\": \"secondary-report_2393\", \"detail\": \"ad_114 post-publish verification failure rate of 35 of 470, reported 2025-10-01, within the 10% limit.\"}, {\"sour",
+   "text": "```json\n{\"allocations\": [{\"ad_variant_id\": \"ad_113\", \"scope_id\": \"scope_1385\", \"allocation_usd\": 82}, {\"ad_variant_id\": \"ad_114\", \"scope_id\": \"scope_1386\", \"allocation_usd\": 63}], \"allocation_changes_from_candidate\": \"none. Both allocations sit at the in-force ad limits published 2026-02-03 (ad-limit_498 for ad_113 and ad-limit_499 for ad_114). The $145 limit for ad_113 (ad-limit_500) takes effect 2026-02-08, after the cutoff, so it does not raise this allocation.\", \"creative_recommendations\": [], \"comparisons\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"ad_113 copy: workflow check in the closing line (\\\"Verify that the required workflow works, then publish it and check the URL.\\\")\", \"ad_179 copy: workflow check added as the opening line (\\\"Run the required workflow before publishing your first project.\\\")\"], \"varied\": [\"position of the workflow-check line in the ad copy\"], \"held_fixed\": [\"video file media/lovable/tools-that-fit-15s-2671352843267916.mp4\", \"no call to action on either arm\", \"same scope, audience and budget\", \"same closing copy sentence\"], \"decision_rule\": \"Move the plan to the arm with the lower cost per verified first published project if its post-publish verification failure rate is at or below 10%. Keep the current copy if the gap is unclear or the secondary result is above 10%.\"}], \"evidence_refs\": [{\"source_id\": \"case_143\", \"detail\": \"Client question on the $145 remaining budget, shared cap, workflow-check copy test and decision deadline of 2026-02-07, with evidence cutoff 2026-02-04.\"}, {\"source_id\": \"campaign_24\", \"detail\": \"Lovable first-project campaign with cost per verified first published project as the primary metric and a post-publish verification failure rate at or below 10% as the secondary limit.\"}, {\"source_id\": \"scope_1385\", \"detail\": \"US Northeast, iOS mobile YouTube in-feed; eligible with a $110 scope cap.\"}, {\"source_id\": \"scope_1386\", \"detail\": \"US West Coast, Android mobile YouTube in-feed; eligible with a $90 scope cap.\"}, {\"source_id\": \"ad-limit_498\", \"detail\": \"ad_113 in scope_1385 capped at $82, effective 2026-02-03 and in force at cutoff.\"}, {\"source_id\": \"ad-limit_499\", \"detail\": \"ad_114 in scope_1386 capped at $63, effective 2026-02-03 and in force at cutoff.\"}, {\"source_id\": \"ad-limit_500\", \"detail\": \"ad_113 in scope_1385 with a $145 limit effective 2026-02-08; not in force at the 2026-02-04 cutoff, so not used.\"}, {\"source_id\": \"ad-limit_497\", \"detail\": \"Earlier $94 provisional limit for ad_113 in scope_1385, superseded by ad-limit_498 per its reason text.\"}, {\"source_id\": \"delivery_2381\", \"detail\": \"ad_113 delivery in scope_1385 on 2025-09-28 with $516.95 spend.\"}, {\"source_id\": \"delivery_2382\", \"detail\": \"ad_114 delivery in scope_1386 on 2025-09-28 with $516.95 spend.\"}, {\"source_id\": \"outcome-report_4998\", \"detail\": \"ad_113 verified first published working projects reported on 2025-10-02, count 85.\"}, {\"source_id\": \"outcome-report_5000\", \"detail\": \"ad_114 verified first published working projects reported on 2025-10-02, count 55.\"}, {\"source_id\": \"secondary-report_2392\", \"detail\": \"ad_113 post-publish verification failure rate of 34 of 442, reported 2025-10-01, within the 10% limit.\"}, {\"source_id\": \"secondary-report_2393\", \"detail\": \"ad_114 post-publish verification failure rate of 35 of 470, reported 2025-10-01, within the 10% limit.\"}, {\"source_id\": \"ad_113\", \"detail\": \"Client copy: \\\"Verify that the required workflow works, then publish it and check the URL.\\\" Uses the 15-second tools-that-fit video.\"}, {\"source_id\": \"ad_114\", \"detail\": \"Client copy: \\\"Check the starter workflow before you publish.\\\" Uses the same 15-second video as ad_113.\"}, {\"source_id\": \"ad_179\", \"detail\": \"Client copy with the workflow check as the opening line, same video and no call to action; used as the test arm.\"}], \"rationale\": \"Keeping $82 on ad_113 in scope_1385 and $63 on ad_114 in scope_1386 uses the full $145 within each placement's in-force limit and keeps both ads' post-publish verification failure rates under the 10% limit. The $145 limit for ad_113 starts 2026-02-08, after the cutoff, so it does not change next week's spend yet. The proposed copy test compares where the workflow check sits in the same video, so the team can decide on its placement before any budget moves.\"}\n```",
+   "error": null,
+   "seconds": 14.1,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 24187,
+    "output_tokens": 2837,
+    "reasoning_tokens": 1122,
+    "cost": 0.005853280000000001,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 22067
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_24: unknown id",
+  "dropped evidence ref video-segment_543: after cutoff",
+  "dropped evidence ref campaign_24: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 2,
+  "input_tokens": 46394,
+  "output_tokens": 10173,
+  "reasoning_tokens": 6470,
+  "cost": 0.01356006,
+  "cache_read_input_tokens": 4236,
+  "cache_creation_input_tokens": 42154
+ },
+ "seconds": 49.1
+}

@@ -1,0 +1,182 @@
+{
+ "case_id": "case_102",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_102"
+   },
+   "result_chars": 712
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 1100
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_102"
+   },
+   "result_chars": 296
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_102"
+   },
+   "result_chars": 2625
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_102"
+   },
+   "result_chars": 272
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 2441
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_102"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_102"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 3162
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_102"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_14"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_146"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_15"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_16"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_192"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_193"
+   },
+   "result_chars": 4
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_102 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_13\", \"scope_id\": \"scope_361\", \"allocation_usd\": 130}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_102\", \"detail\": \"Question asks whether the last $130 can be committed today; the success event is first fulfilled attributed app order and the secondary limit is seven-day uninstall rate at or below 10%.\"},\n    {\"source_id\": \"scope_361\", \"detail\": \"Eligible Seattle iPhone scope on Facebook feed with a $130 scope cap, equal to the remaining budget.\"},\n    {\"source_id\": \"ad_13\", \"detail\": \"Client ad with a scheduled-pickup video and copy 'Order in the Starbucks app and choose a pickup time at a participating store.' No ad-specific limit is published for this ad.\"},\n    {\"source_id\": \"delivery_863\", \"detail\": \"Delivery on 2026-05-22 with $73.99 spend, 5,241 impressions and 1,018 video starts.\"},\n    {\"source_id\": \"outcome-report_1740\", \"detail\": \"Attributed new installs of 122 reported on 2026-05-24, the base for the outcome count.\"},\n    {\"source_id\": \"outcome-report_1743\", \"detail\": \"Earlier first-fulfilled-order report for this cohort, still under qualification review and settling 2026-06-01; not used for funding.\"},\n    {\"source_id\": \"outcome-report_1744\", \"detail\": \"Final reconciled count of 22 unique first fulfilled attributed app orders, reported 2026-06-01, which meets the 11-outcome requirement.\"},\n    {\"source_id\": \"secondary-report_932\", \"detail\": \"Seven-day uninstall rate of 7.38% (9 of 122), reported 2026-06-01, within the 10% limit.\"},\n    {\"source_id\": \"ad-limit_78\", \"detail\": \"Ceiling of $65 in force from 2026-06-01 for ad_12 only; it does not restrict ad_13.\"},\n    {\"source_id\": \"outcome-report_1742\", \"detail\": \"Comparison point: ad_12 reached 13 first fulfilled orders at $5.69 per outcome, which is less efficient than ad_13.\"}\n  ],\n  \"rationale\": \"Yes, the last $130 can be committed today to the Seattle Facebook feed scope for ad_13, which has 22 final reconciled first fulfilled app orders at $3.36 per outcome and a 7.38% seven-day uninstall rate, comfortably inside the 10% limit. The plan clears the 11-outcome requirement and uses the reconciled June 1 report rather than the earlier report still under review. Because ad_13 has no ad-specific ceiling and the scope cap equals the remaining budget, the full $130 can be funded before the June 4 deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 14.1,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 7890,
+    "output_tokens": 2372,
+    "reasoning_tokens": 1391,
+    "cost": 0.0023613799999999997,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 5770
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7890,
+  "output_tokens": 2372,
+  "reasoning_tokens": 1391,
+  "cost": 0.0023613799999999997,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 5770
+ },
+ "seconds": 14.1
+}

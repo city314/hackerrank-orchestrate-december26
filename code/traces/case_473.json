@@ -1,0 +1,184 @@
+{
+ "case_id": "case_473",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_473"
+   },
+   "result_chars": 606
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result_chars": 721
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_473"
+   },
+   "result_chars": 610
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_473"
+   },
+   "result_chars": 2350
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_473"
+   },
+   "result_chars": 1239
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result_chars": 2085
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_473"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_473"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_473"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_154"
+   },
+   "result_chars": 1308
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_155"
+   },
+   "result_chars": 1308
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_214"
+   },
+   "result_chars": 1308
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_215"
+   },
+   "result_chars": 1169
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_37"
+   },
+   "result_chars": 1308
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_38"
+   },
+   "result_chars": 1169
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_39"
+   },
+   "result_chars": 1308
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_40"
+   },
+   "result_chars": 1169
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_473 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_38\", \"scope_id\": \"scope_952\", \"allocation_usd\": 77}],\n  \"allocation_changes_from_candidate\": \"none. The candidate allocation of USD 77 to ad_38 in scope_952 stays unchanged. ad-limit_373 (effective 2026-11-04, in force at the cutoff, reason: approved local backup capacity) caps that pair at USD 77, and no other fundable pair exists. ad_37 in scope_951 is not fundable: ad-limit_371 (effective 2026-11-04, in force) sets its maximum spend at USD 0 with no remaining capacity, and its reason states that availability is local and cannot be transferred. ad-limit_372 (effective 2026-11-10, reported 2026-11-05) is not in force at the cutoff, so it cannot justify funding. The remaining USD 78 stays unallocated.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_473\", \"detail\": \"Question asks for additional spend usable for first completed eligible trade-in estimates before the 2026-11-09 decision deadline, with a secondary invalid_estimate_rate limit of 8.0% or less; budget USD 155; as_of 2026-11-05.\"},\n    {\"source_id\": \"campaign_08\", \"detail\": \"Campaign for Apple trade-in estimates in California and New York, primary metric cost per completed eligible trade-in estimate.\"},\n    {\"source_id\": \"scope_952\", \"detail\": \"New York, Instagram feed, Android, eligible, no scope-level cap; ad-limit_373 caps ad_38 here at USD 77.\"},\n    {\"source_id\": \"scope_951\", \"detail\": \"California, Instagram feed, iOS, eligible, scope cap USD 70; ad_37 is not fundable here.\"},\n    {\"source_id\": \"ad_38\", \"detail\": \"Client ad: 'Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.' CTA Shop Now.\"},\n    {\"source_id\": \"ad_37\", \"detail\": \"Client ad: 'Save on a new iPhone 18 Pro by trading in your Android phone.' Not fundable in scope_951 under ad-limit_371.\"},\n    {\"source_id\": \"ad-limit_373\", \"detail\": \"Ad_38 in scope_952 capped at USD 77, effective 2026-11-04, in force at cutoff, approved local backup capacity.\"},\n    {\"source_id\": \"ad-limit_371\", \"detail\": \"Ad_37 in scope_951 capped at USD 0, remaining capacity 0, effective 2026-11-04, in force; availability is local and cannot be transferred.\"},\n    {\"source_id\": \"ad-limit_372\", \"detail\": \"Ad_37 in scope_951 at USD 155, effective 2026-11-10, not in force at cutoff, so not usable for funding.\"},\n    {\"source_id\": \"ad-limit_370\", \"detail\": \"Ad_37 in scope_951 at USD 155, effective 2026-10-30, superseded by ad-limit_371 and not the binding cap at cutoff.\"},\n    {\"source_id\": \"outcome-report_3720\", \"detail\": \"ad_38 in scope_952: 56 first completed eligible trade-in estimates, reported 2026-10-18, from 646 estimate starts.\"},\n    {\"source_id\": \"secondary-report_1839\", \"detail\": \"ad_38 in scope_952: invalid_estimate_rate 5.26% (34 of 646), within the 8.0% limit, reported 2026-10-20.\"},\n    {\"source_id\": \"delivery_1770\", \"detail\": \"ad_38 in scope_952: spend USD 789.53 on 2026-10-15, 62,754 impressions, 2,320 clicks.\"},\n    {\"source_id\": \"outcome-report_3718\", \"detail\": \"ad_37 in scope_951: 98 first completed eligible trade-in estimates, reported 2026-10-18; not fundable at cutoff.\"},\n    {\"source_id\": \"delivery_1769\", \"detail\": \"ad_37 in scope_951: spend USD 789.53 on 2026-10-15, 69,680 impressions, 2,677 clicks.\"}\n  ],\n  \"rationale\": \"The only spend that can be used before the 2026-11-09 deadline is USD 77 for ad_38 in the New York scope, because the approved local backup cap of USD 77 is in force and its confirmed invalid-estimate rate of 5.26% is within the 8.0% limit. The California ad_37 cannot receive funds because its in-force ad limit is zero with no transferable capacity, so the remaining USD 78 of the USD 155 budget is left unallocated rather than shifted to unsupported spend. Cost per completed eligible trade-in estimate for the funded pair is USD 14.10, which is the only confirmed result that can be acted on at this cutoff.\"\n}\n```",
+   "error": null,
+   "seconds": 9.7,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 10074,
+    "output_tokens": 1669,
+    "reasoning_tokens": 0,
+    "cost": 0.0024466799999999997,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 7954
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_08: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 10074,
+  "output_tokens": 1669,
+  "reasoning_tokens": 0,
+  "cost": 0.0024466799999999997,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 7954
+ },
+ "seconds": 9.7
+}

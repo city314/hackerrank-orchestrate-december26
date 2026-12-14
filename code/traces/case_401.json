@@ -1,0 +1,168 @@
+{
+ "case_id": "case_401",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_401"
+   },
+   "result_chars": 1069
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result_chars": 708
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_401"
+   },
+   "result_chars": 616
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_401"
+   },
+   "result_chars": 2331
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_401"
+   },
+   "result_chars": 1099
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result_chars": 1869
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_401"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_401"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_401"
+   },
+   "result_chars": 455
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_157"
+   },
+   "result_chars": 1266
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_158"
+   },
+   "result_chars": 1266
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result_chars": 1266
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "result_chars": 1310
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_48"
+   },
+   "result_chars": 1310
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_49"
+   },
+   "result_chars": 1266
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_401 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_46\", \"scope_id\": \"scope_1423\", \"allocation_usd\": 70},\n    {\"ad_variant_id\": \"ad_47\", \"scope_id\": \"scope_1424\", \"allocation_usd\": 50}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The allocation matches the in-force ad limits, ad-limit_570 ($70 for ad_46 in scope_1423) and ad-limit_571 ($50 for ad_47 in scope_1424), and fits the $120 shared cap effective 2026-08-18. The earlier $82 limit (ad-limit_569) is superseded by ad-limit_570, and the $120 limit for ad_46 (ad-limit_572) is not in force until 2026-08-23, so it cannot raise next week's spend.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"element\": \"ad copy audience line\",\n      \"proposed_change\": \"Test an opening line that names the audience directly, for example: \\\"Data center planners comparing power and rack requirements: download the NVIDIA DGX guide to size your next AI deployment.\\\"\",\n      \"reference\": \"Image: narrow data center aisle with black server racks, no people and no visible text\",\n      \"reason\": \"The image has no people or overlay copy, so any audience cue has to come from the copy. The current line says only \\\"for your infrastructure team\\\", which is less specific than the scope audience.\",\n      \"source_id\": \"ad_47\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"current ad_47 copy: \\\"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\\\"\",\n        \"explicit-audience copy: \\\"Data center planners comparing power and rack requirements: download the NVIDIA DGX guide to size your next AI deployment.\\\"\"\n      ],\n      \"varied\": [\"opening audience line in the ad copy\"],\n      \"held_fixed\": [\n        \"image ai-factory-roi-1124811817134233.jpg\",\n        \"CTA \\\"Download\\\"\",\n        \"guide and offer\",\n        \"scope_1424 placement and targeting\",\n        \"shared $120 cap\"\n      ],\n      \"decision_rule\": \"Replace the sizing copy only if the explicit-audience arm has a lower cost per unique confirmed AI factory guide download than the current arm and its failed_guide_delivery_rate is at or below 8.0%. If it is not lower, or it breaks the 8.0% limit, keep the current copy.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_401\", \"detail\": \"Question sets the $120 budget left, the shared cap for ad_46 and ad_47 ($128 effective 2026-08-12, $120 effective 2026-08-18), the cutoff of 2026-08-19 and the decision deadline of 2026-08-22.\"},\n    {\"source_id\": \"campaign_10\", \"detail\": \"Primary metric is cost per unique confirmed AI factory guide download, with the secondary limit of failed_guide_delivery_rate at or below 8.0%.\"},\n    {\"source_id\": \"scope_1423\", \"detail\": \"Northeast, Facebook mobile iOS feed, eligible, scope cap $120.\"},\n    {\"source_id\": \"scope_1424\", \"detail\": \"West Coast, Facebook mobile Android feed, eligible, scope cap $85.\"},\n    {\"source_id\": \"ad_46\", \"ad_source\": \"campaign\", \"detail\": \"Ad copy \\\"Planning an AI factory? Read the NVIDIA DGX guide...\\\" with the \\\"Learn more\\\" CTA. Confirmed primary cost per unique confirmed download of 4.52 USD and failed-delivery rate of 3.03%.\"},\n    {\"source_id\": \"ad_47\", \"ad_source\": \"campaign\", \"detail\": \"Ad copy \\\"Sizing your next AI deployment? Download the NVIDIA DGX guide...\\\" with the \\\"Download\\\" CTA. Confirmed primary cost per unique confirmed download of 6.03 USD and failed-delivery rate of 5.26%.\"},\n    {\"source_id\": \"outcome-report_5092\", \"detail\": \"ad_46 unique confirmed AI factory guide downloads: 96, reported 2026-05-19.\"},\n    {\"source_id\": \"outcome-report_5094\", \"detail\": \"ad_47 unique confirmed AI factory guide downloads: 72, reported 2026-05-19.\"},\n    {\"source_id\": \"secondary-report_2439\", \"detail\": \"ad_46 failed_guide_delivery_rate: 4 of 132, 3.03%, reported 2026-05-21, meets the 8.0% limit.\"},\n    {\"source_id\": \"secondary-report_2440\", \"detail\": \"ad_47 failed_guide_delivery_rate: 20 of 380, 5.26%, reported 2026-05-21, meets the 8.0% limit.\"},\n    {\"source_id\": \"ad-limit_570\", \"detail\": \"ad_46 in scope_1423: $70 limit effective 2026-08-18, in force at cutoff. Used for the $70 allocation.\"},\n    {\"source_id\": \"ad-limit_571\", \"detail\": \"ad_47 in scope_1424: $50 limit effective 2026-08-18, in force at cutoff. Used for the $50 allocation.\"},\n    {\"source_id\": \"ad-limit_569\", \"detail\": \"ad_46 $82 provisional limit effective 2026-08-12, superseded by ad-limit_570. Not used.\"},\n    {\"source_id\": \"ad-limit_572\", \"detail\": \"ad_46 $120 limit effective 2026-08-23, not in force at the 2026-08-19 cutoff. Not used.\"},\n    {\"source_id\": \"delivery_2428\", \"detail\": \"ad_46 delivery on 2026-05-16 in scope_1423 with 23,644 impressions and 454 clicks.\"},\n    {\"source_id\": \"delivery_2429\", \"detail\": \"ad_47 delivery on 2026-05-16 in scope_1424 with 28,399 impressions and 835 clicks.\"}\n  ],\n  \"rationale\": \"The full $120 can go into next week's budget as $70 for ad_46 in the Northeast and $50 for ad_47 on the West Coast. This stays within the $120 shared cap effective 2026-08-18 and the ad limits in force at the cutoff, and both ads meet the 8.0% failed-delivery limit, with ad_46 having the lower cost per unique confirmed download. The proposed sizing-guide audience test needs approval before it runs and cannot report by 2026-08-22, so it would inform later rollouts rather than next week's decision.\"\n}\n```",
+   "error": null,
+   "seconds": 27.3,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 9366,
+    "output_tokens": 6018,
+    "reasoning_tokens": 3732,
+    "cost": 0.00447958,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 7246
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_10: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9366,
+  "output_tokens": 6018,
+  "reasoning_tokens": 3732,
+  "cost": 0.00447958,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 7246
+ },
+ "seconds": 27.3
+}

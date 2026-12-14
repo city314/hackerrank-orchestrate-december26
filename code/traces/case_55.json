@@ -1,0 +1,166 @@
+{
+ "case_id": "case_55",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_55"
+   },
+   "result_chars": 806
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result_chars": 708
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_55"
+   },
+   "result_chars": 612
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_55"
+   },
+   "result_chars": 3574
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_55"
+   },
+   "result_chars": 272
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result_chars": 1869
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_55"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_55"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_55"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_157"
+   },
+   "result_chars": 1266
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_158"
+   },
+   "result_chars": 1266
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result_chars": 1266
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "result_chars": 1310
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_48"
+   },
+   "result_chars": 1310
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_49"
+   },
+   "result_chars": 1266
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_55 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_47\", \"scope_id\": \"scope_338\", \"allocation_usd\": 60}],\n  \"allocation_changes_from_candidate\": \"None. ad_47 in scope_338 stays at 60 USD, the ceiling in force under ad-limit_72 (effective 2026-08-18). ad_46 in scope_338 stays unfunded because its final unique confirmed download count is zero, and scope_339 is not eligible for funding.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_46\", \"element\": \"image\", \"proposed_change\": \"Test the narrow data-center aisle image that ad_47 uses in place of the woman-at-rack image, keeping ad_46's copy and 'Learn more' CTA.\", \"reference\": \"Aisle image: black server racks on both sides, no people, no on-image text\", \"reason\": \"ad_46 with the rack-worker image has zero final unique confirmed downloads, while ad_47 with the aisle image has 60 at 5.28 USD. Copy and CTA also differ between the two ads, so the image effect is not isolated yet. The rack-worker image shows a person handling equipment, which may imply a workforce or testimonial claim, so confirm any such claim before that image is used.\", \"source_id\": \"ad_46\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"ad_46 as currently running (rack-worker image, 'Learn more' CTA)\", \"ad_46 with the aisle image (same copy and 'Learn more' CTA)\"], \"varied\": [\"image: rack-worker image versus aisle image\"], \"held_fixed\": [\"ad_46 copy and 'Learn more' CTA\", \"scope_338 audience, platform, placement, device and age band\", \"ad-limit_72 ceiling\"], \"decision_rule\": \"Move scope_338 funding to the aisle-image arm only if, once settled, it has a lower cost per unique confirmed download than the current arm and its failed_guide_delivery_rate is at or below 8.0 percent. If the current arm again settles at zero confirmed downloads, do not fund it. If neither arm beats ad_47's result, keep ad_47 as the only funded line.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_55\", \"detail\": \"Cost per unique confirmed AI factory guide download is the objective; failed guide delivery rate must be at or below 8.0 percent; evidence cutoff 2026-08-19.\"},\n    {\"source_id\": \"scope_338\", \"detail\": \"US Northeast, eligible, scope cap 120 USD; the only eligible scope with a fundable ad.\"},\n    {\"source_id\": \"scope_339\", \"detail\": \"US West Coast Android scope, not eligible; ad_46 there reported 10 outcomes at 13.34 USD but cannot be funded.\"},\n    {\"source_id\": \"outcome-report_1661\", \"detail\": \"ad_46 in scope_338: final unique confirmed AI factory guide downloads = 0, reported 2026-08-19 after reconciliation.\"},\n    {\"source_id\": \"outcome-report_1660\", \"detail\": \"ad_46 in scope_338: reported 2026-08-16 with qualification review still open and no count; superseded by outcome-report_1661.\"},\n    {\"source_id\": \"outcome-report_1664\", \"detail\": \"Dashboard display count of 0 is a placeholder; not used for the decision.\"},\n    {\"source_id\": \"outcome-report_1659\", \"detail\": \"ad_47 in scope_338: 60 unique confirmed AI factory guide downloads, reported 2026-08-11.\"},\n    {\"source_id\": \"secondary-report_898\", \"detail\": \"ad_47 in scope_338: failed guide delivery rate 5.31 percent (30 of 565), within the 8.0 percent limit.\"},\n    {\"source_id\": \"secondary-report_897\", \"detail\": \"ad_46 in scope_338: failed guide delivery rate 5.52 percent (40 of 725), within the limit but not sufficient without a primary result.\"},\n    {\"source_id\": \"ad-limit_72\", \"detail\": \"ad_47 in scope_338: 60 USD ceiling effective 2026-08-18 and in force at the cutoff.\"},\n    {\"source_id\": \"delivery_828\", \"detail\": \"ad_46 in scope_338 delivered on 2026-08-06 with 266.9 USD spend.\"},\n    {\"source_id\": \"delivery_829\", \"detail\": \"ad_47 in scope_338 delivered on 2026-08-06 with 316.95 USD spend.\"},\n    {\"source_id\": \"delivery_830\", \"detail\": \"ad_46 in scope_339 delivered on 2026-07-28 with 133.45 USD spend; scope not eligible.\"},\n    {\"source_id\": \"ad_46\", \"detail\": \"Copy 'Planning an AI factory? Read the NVIDIA DGX guide...', CTA 'Learn more', rack-worker image.\"},\n    {\"source_id\": \"ad_47\", \"detail\": \"Copy 'Sizing your next AI deployment? Download the NVIDIA DGX guide...', CTA 'Download', server-aisle image.\"}\n  ],\n  \"rationale\": \"We can commit 60 USD to ad_47 in the Northeast scope, which is the most the current ceiling allows, because it has 60 confirmed guide downloads at 5.28 USD each and failed delivery of 5.31 percent, under the 8 percent limit. The remaining 60 USD should stay unallocated, since ad_46 in the same scope has zero final confirmed downloads and cannot be funded until a follow-up test shows a confirmed result. Under your account note, the follow-up test is warranted, and we recommend testing the aisle image alone against the current rack-worker image before moving any budget to it.\"\n}\n```",
+   "error": null,
+   "seconds": 41.1,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 9375,
+    "output_tokens": 9251,
+    "reasoning_tokens": 7298,
+    "cost": 0.00609788,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 7255
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9375,
+  "output_tokens": 9251,
+  "reasoning_tokens": 7298,
+  "cost": 0.00609788,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 7255
+ },
+ "seconds": 41.2
+}

@@ -1,0 +1,193 @@
+{
+ "case_id": "case_390",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_390"
+   },
+   "result_chars": 707
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result_chars": 642
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_390"
+   },
+   "result_chars": 295
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_390"
+   },
+   "result_chars": 2483
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_390"
+   },
+   "result_chars": 274
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result_chars": 2592
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_390"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_390"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result_chars": 4693
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_390"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_117"
+   },
+   "result_chars": 1494
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_118"
+   },
+   "result_chars": 5449
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result_chars": 1440
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_120"
+   },
+   "result_chars": 5449
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_121"
+   },
+   "result_chars": 1494
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result_chars": 1721
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_181"
+   },
+   "result_chars": 1494
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_200"
+   },
+   "result_chars": 5449
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_201"
+   },
+   "result_chars": 5449
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_390 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_118\", \"scope_id\": \"scope_529\", \"allocation_usd\": 75}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The $75 allocation stands. The approved ceiling for ad_118 in scope_529 is $75 (ad-limit_107, in force from 2026-07-13). ad_117 cannot be funded because its cost-per-retained-order result settles on 2026-07-18 (outcome-report_2333), after the 2026-07-17 decision deadline.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_118\", \"element\": \"fit shot timing\", \"proposed_change\": \"Bring the clip-on ear fit shot forward so it appears in the first 10 seconds, for example by cutting the opening running tips shorter, so the copy's promise to show how the clips sit on the ear is met early.\", \"reference\": \"33011-34610\", \"reason\": \"The only segment that shows the clip on the ear with the product present runs from 33011 to 34610. The copy promises an everyday fit view, but the video opens with running tips and a 5K storyline.\", \"source_id\": \"ad_118\"},\n    {\"ad_variant_id\": \"ad_118\", \"element\": \"product name in voiceover\", \"proposed_change\": \"Change the voiceover from 'JBL Soundgear Sense clips' to 'JBL Soundgear Clips' so it matches the ad copy and the product name in the brief.\", \"reference\": \"19800-24200\", \"reason\": \"The spoken product name differs from the sold product, which can confuse shoppers and create a review risk for a product-name claim.\", \"source_id\": \"ad_118\"},\n    {\"ad_variant_id\": \"ad_118\", \"element\": \"call to action\", \"proposed_change\": \"Add an on-screen 'Shop now' end card over the final shot.\", \"reference\": \"48000-53360\", \"reason\": \"The video has no on-screen call to action at any point, although the ad carries a 'Shop now' button. An end card would connect the closing shot to the purchase step.\", \"source_id\": \"ad_118\"}\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_390\", \"detail\": \"Question as of 2026-07-14, decision deadline 2026-07-17, $150 on hand, primary metric cost per retained Soundgear Clips order, secondary limit return rate at or below 10%, 9-outcome minimum for unproven options.\"},\n    {\"source_id\": \"campaign_25\", \"detail\": \"Brief: sell Soundgear Clips to US adults in eligible delivery areas; qualifying outcome is one paid, fulfilled order kept after the return window.\"},\n    {\"source_id\": \"scope_529\", \"detail\": \"Eligible US California Instagram feed scope for the 18-24 JBL fit-guide audience, scope cap $150.\"},\n    {\"source_id\": \"ad-limit_107\", \"detail\": \"ad_118 in scope_529 capped at $75, effective 2026-07-13, in force at cutoff.\"},\n    {\"source_id\": \"ad_118\", \"detail\": \"Fundable: 11 confirmed retained orders (above the 9 minimum), $82.11 spend, $7.46 cost per retained order, 8.0% return rate (4 of 50) under the 10% limit.\"},\n    {\"source_id\": \"delivery_1120\", \"detail\": \"ad_118 delivery on 2026-07-03, $82.11 spend, 5,299 impressions, 171 clicks.\"},\n    {\"source_id\": \"outcome-report_2331\", \"detail\": \"ad_118 placed 50 Soundgear Clips orders, reported 2026-07-04.\"},\n    {\"source_id\": \"outcome-report_2332\", \"detail\": \"ad_118 had 11 retained eligible Soundgear Clips orders, confirmed and reported 2026-07-10.\"},\n    {\"source_id\": \"secondary-report_1189\", \"detail\": \"ad_118 eligible return rate 4 of 50 (8.0%), 7-day window, reported 2026-07-10.\"},\n    {\"source_id\": \"ad_117\", \"detail\": \"Not funded: return rate 3 of 42 (7.14%) meets the limit, but the retained-order result is pending until outcome-report_2333 settles on 2026-07-18.\"},\n    {\"source_id\": \"outcome-report_2333\", \"detail\": \"Retained-order report for ad_117 settles 2026-07-18, after the 2026-07-17 decision deadline and the 2026-07-14 cutoff.\"},\n    {\"source_id\": \"secondary-report_1188\", \"detail\": \"ad_117 return rate 3 of 42 (7.14%), reported 2026-07-12; meets the 10% limit but cannot justify funding while the primary result is pending.\"},\n    {\"source_id\": \"ad_118 creative\", \"detail\": \"Video of 53,360 ms; product first shown at 16000 ms per description, clip-on fit shot at 33011-34610, spoken product name 'Soundgear Sense clips' at 19800-24200, no on-screen CTA.\"}\n  ],\n  \"rationale\": \"We recommend funding ad_118 in scope_529 at $75, the full amount its approved ceiling allows. It has 11 confirmed retained orders, above the 9-order threshold, at $7.46 per retained order, with an 8.0% return rate under the 10% limit. The remaining $75 should stay unallocated because the only other eligible option, ad_117, cannot be verified until 2026-07-18, after the 2026-07-17 deadline, so committing the full $150 today is not supported by the evidence.\"\n}\n```",
+   "error": null,
+   "seconds": 29.6,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 20168,
+    "output_tokens": 6048,
+    "reasoning_tokens": 4186,
+    "cost": 0.006654980000000001,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 18048
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_25: unknown id",
+  "dropped evidence ref ad_118 creative: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 20168,
+  "output_tokens": 6048,
+  "reasoning_tokens": 4186,
+  "cost": 0.006654980000000001,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 18048
+ },
+ "seconds": 29.6
+}

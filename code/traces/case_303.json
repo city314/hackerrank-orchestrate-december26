@@ -1,0 +1,168 @@
+{
+ "case_id": "case_303",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_303"
+   },
+   "result_chars": 724
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 701
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_303"
+   },
+   "result_chars": 600
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_303"
+   },
+   "result_chars": 2969
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_303"
+   },
+   "result_chars": 1463
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 3315
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_303"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_303"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_303"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_153"
+   },
+   "result_chars": 7915
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_32"
+   },
+   "result_chars": 4873
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_33"
+   },
+   "result_chars": 7915
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_34"
+   },
+   "result_chars": 1400
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_35"
+   },
+   "result_chars": 4873
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_36"
+   },
+   "result_chars": 7915
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_303 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_33\", \"scope_id\": \"scope_1225\", \"allocation_usd\": 150}],\n  \"allocation_changes_from_candidate\": \"none. The 14 May placement sign-off (ad-limit_668) covers the full Stack Leatherette gallery and replaces the single in-hand tile assumption in ad-limit_667. ad-limit_671 states that a stand-alone tile cannot use this booking, so the single in-hand image (ad_34) is not funded.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_33\", \"element\": \"carousel opening card\", \"proposed_change\": \"Keep card 01 as the first card: six cases in navy, black, red, tan and dark blue, with the headline 'Stack Leatherette' and subheadline 'A Finer Way To Stack'. This card must survive the refresh.\", \"reference\": \"card 01\", \"reason\": \"The signed booking requires the carousel to open on the card that shows several case colours, so colour choice is seen before the fit detail.\", \"source_id\": \"ad-limit_668\"},\n    {\"ad_variant_id\": \"ad_33\", \"element\": \"in-hand frame\", \"proposed_change\": \"Keep card 03, the woman holding the burgundy case, as the later in-hand frame. This card must survive the refresh. The other cards in the gallery can be replaced.\", \"reference\": \"card 03\", \"reason\": \"The booking requires a later dark-red in-hand frame. Card 03 is the only dark-red in-hand image; card 06 is black.\", \"source_id\": \"ad-limit_668\"},\n    {\"ad_variant_id\": \"ad_33\", \"element\": \"copy, compatibility and CTA\", \"proposed_change\": \"Confirm the phone-model compatibility before the refresh, since no frame states it. Set a purchase CTA and landing page, since no frame shows an offer or CTA. Substantiate the 'Elevated Protection' and 'Always In Control' claims on cards 04 and 05 before they are reused.\", \"reference\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\", \"reason\": \"The copy promises a model match that the frames do not show, and the ad has no CTA.\", \"source_id\": \"ad_33\"}\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_303\", \"detail\": \"Question asks whether the existing gallery or only the in-hand shot can open with colour, with a $150 amount and a kept eligible paid and fulfilled Stack Leatherette order as the success event, evidence cutoff 2026-05-15.\"},\n    {\"source_id\": \"campaign_07\", \"detail\": \"Sell Stack Leatherette cases in serviceable Mumbai and Delhi NCR pin codes; primary metric is cost per retained eligible case order; secondary limit is eligible case return rate at or below 10%.\"},\n    {\"source_id\": \"scope_1225\", \"detail\": \"Mumbai, Instagram feed, iOS, eligible, scope cap $150.\"},\n    {\"source_id\": \"scope_1226\", \"detail\": \"Delhi NCR, eligible 0, not fundable.\"},\n    {\"source_id\": \"ad-limit_668\", \"detail\": \"Effective 2026-05-14, $150 cap on ad_33 in scope_1225; the gallery is signed; start on the multi-colour card and keep the later dark-red in-hand frame; a stand-alone tile cannot use the booking.\"},\n    {\"source_id\": \"ad-limit_667\", \"detail\": \"Effective 2026-05-11, $150 cap on ad_33 in scope_1225 based on the preliminary single in-hand tile assumption; superseded by ad-limit_668.\"},\n    {\"source_id\": \"ad-limit_671\", \"detail\": \"Effective 2026-05-14, $150 cap on ad_34 in scope_1225, but the placement sign-off states a stand-alone tile cannot use the booking.\"},\n    {\"source_id\": \"ad-limit_670\", \"detail\": \"Effective 2026-05-11, $150 cap on ad_34 in scope_1225 based on the preliminary single in-hand tile assumption.\"},\n    {\"source_id\": \"ad_33\", \"detail\": \"Campaign gallery in scope_1225: $495.46 spend, 112 retained orders, cost per outcome $4.42, eligible case return rate 8.0% (28 of 350), meets the 10% limit.\"},\n    {\"source_id\": \"ad_34\", \"detail\": \"Campaign single in-hand image in scope_1225: $4.42 cost per outcome and 7.55% return rate, but not bookable under ad-limit_671.\"},\n    {\"source_id\": \"ad_153\", \"detail\": \"Campaign ad in Delhi NCR (scope_1226): fundable false because the scope is not eligible.\"},\n    {\"source_id\": \"delivery_2160\", \"detail\": \"Gallery delivery dated 2025-12-20: 72,999 impressions, 1,676 clicks, $495.46 spend.\"},\n    {\"source_id\": \"outcome-report_4537\", \"detail\": \"case_order_placed count of 350 for the gallery, reported 2025-12-21; the denominator for the return rate.\"},\n    {\"source_id\": \"outcome-report_4538\", \"detail\": \"retained_eligible_stack_case_order count of 112 for the gallery, reported 2025-12-27.\"},\n    {\"source_id\": \"secondary-report_2200\", \"detail\": \"Eligible case return rate for the gallery: 28 of 350 over a 7-day window, reported 2025-12-27.\"}\n  ],\n  \"rationale\": \"I recommend funding the existing eight-card Stack Leatherette gallery in Mumbai with the full $150, because it is the unit covered by the 14 May placement sign-off, it shows a confirmed $4.42 cost per retained eligible case order, and its 8.0% return rate is within the 10% limit. The gallery must open on the multi-colour card 01 and keep the dark-red in-hand card 03, so colour choices come before the fit detail. Delhi NCR is not eligible, the single in-hand image cannot run under this booking, and the performance evidence comes from December 2025 deliveries, so the refreshed cards should be checked before the next stock refresh.\"\n}\n```",
+   "error": null,
+   "seconds": 38.7,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 22139,
+    "output_tokens": 8410,
+    "reasoning_tokens": 6325,
+    "cost": 0.00823018,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 20019
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_07: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 22139,
+  "output_tokens": 8410,
+  "reasoning_tokens": 6325,
+  "cost": 0.00823018,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 20019
+ },
+ "seconds": 38.7
+}

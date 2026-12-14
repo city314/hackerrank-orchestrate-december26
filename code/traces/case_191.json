@@ -1,0 +1,192 @@
+{
+ "case_id": "case_191",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_191"
+   },
+   "result_chars": 617
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result_chars": 642
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_191"
+   },
+   "result_chars": 605
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_191"
+   },
+   "result_chars": 2403
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_191"
+   },
+   "result_chars": 1228
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result_chars": 2592
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_191"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_191"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result_chars": 4693
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_191"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_117"
+   },
+   "result_chars": 1494
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_118"
+   },
+   "result_chars": 5689
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result_chars": 1440
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_120"
+   },
+   "result_chars": 5689
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_121"
+   },
+   "result_chars": 1494
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result_chars": 1721
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_181"
+   },
+   "result_chars": 1494
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_200"
+   },
+   "result_chars": 5689
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_201"
+   },
+   "result_chars": 5689
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_191 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_118\", \"scope_id\": \"scope_757\", \"allocation_usd\": 75}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The $75 for ad_118 in scope_757 matches ad-limit_203, which is in force at the cutoff and caps that ad at $75. ad_117 in scope_756 cannot take the remaining $75 because ad-limit_201 sets its spend limit to $0 from 2026-07-14, and ad-limit_202 ($150) does not take effect until 2026-07-19. No other client ad has performance records, so $75 stays unallocated.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_191\", \"detail\": \"Question asks for paid, fulfilled Soundgear Clips orders kept through the return window, a $150 budget, an evidence cutoff of 2026-07-15 and a decision deadline of 2026-07-18.\"},\n    {\"source_id\": \"campaign_25\", \"detail\": \"JBL Soundgear Clips campaign; primary metric is cost per retained Soundgear Clips order.\"},\n    {\"source_id\": \"scope_757\", \"detail\": \"Florida, Instagram Reels, eligible, no scope-level cap; the only eligible scope with a fundable pair.\"},\n    {\"source_id\": \"scope_756\", \"detail\": \"California, Instagram Reels, eligible, scope cap $35; its only pair (ad_117) is not fundable.\"},\n    {\"source_id\": \"ad_118\", \"detail\": \"JBL campaign ad 'Heading out for a walk or a workout?' with Shop now CTA; fundable in scope_757.\"},\n    {\"source_id\": \"ad_117\", \"detail\": \"JBL campaign ad 'Curious what open-ear clips look like on?' in scope_756; not fundable because of ad-limit_201.\"},\n    {\"source_id\": \"ad-limit_203\", \"detail\": \"Approved local backup capacity of $75 for ad_118 in scope_757, effective and in force 2026-07-14.\"},\n    {\"source_id\": \"ad-limit_201\", \"detail\": \"Operations approval setting ad_117 in scope_756 to $0 with zero remaining capacity, effective and in force 2026-07-14.\"},\n    {\"source_id\": \"ad-limit_200\", \"detail\": \"Provisional $150 allocation for ad_117 reported 2026-07-09, superseded by ad-limit_201 before the cutoff.\"},\n    {\"source_id\": \"ad-limit_202\", \"detail\": \"$150 release for ad_117 effective 2026-07-19, after the cutoff, so it is not in force and cannot justify funding.\"},\n    {\"source_id\": \"delivery_1473\", \"detail\": \"ad_118 in scope_757 delivered 2026-07-02 with $971.30 spend and 65,363 impressions.\"},\n    {\"source_id\": \"outcome-report_3099\", \"detail\": \"165 retained eligible Soundgear Clips orders for ad_118 in scope_757, reported 2026-07-09.\"},\n    {\"source_id\": \"outcome-report_3098\", \"detail\": \"441 Soundgear order placements for ad_118 in scope_757, reported 2026-07-04.\"},\n    {\"source_id\": \"secondary-report_1542\", \"detail\": \"ad_118 eligible Soundgear Clips return rate 4.76% (21 of 441) over a 7-day window, reported 2026-07-09; within the 10% limit.\"},\n    {\"source_id\": \"delivery_1472\", \"detail\": \"ad_117 in scope_756 delivered 2026-07-02 with $971.30 spend; its funding is blocked by ad-limit_201.\"},\n    {\"source_id\": \"outcome-report_3097\", \"detail\": \"231 retained eligible Soundgear Clips orders for ad_117 in scope_756, reported 2026-07-09; not fundable under the current limit.\"},\n    {\"source_id\": \"secondary-report_1541\", \"detail\": \"ad_117 return rate 7.41% (64 of 864), reported 2026-07-10; within limit but not fundable.\"}\n  ],\n  \"rationale\": \"Only $75 of the $150 can be used for retained Soundgear Clips orders before the 2026-07-18 deadline. The Florida ad_118 has 165 retained orders at $5.89 each, and its 4.76% eligible return rate is well under the 10% limit, but its ad capacity is capped at $75. The California ad_117 cannot take the remaining $75 because its limit is set to $0 from 2026-07-14, so the other $75 stays unallocated.\"\n}\n```",
+   "error": null,
+   "seconds": 21.8,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 21068,
+    "output_tokens": 4367,
+    "reasoning_tokens": 2824,
+    "cost": 0.00599448,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 18948
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_25: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 21068,
+  "output_tokens": 4367,
+  "reasoning_tokens": 2824,
+  "cost": 0.00599448,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 18948
+ },
+ "seconds": 21.8
+}

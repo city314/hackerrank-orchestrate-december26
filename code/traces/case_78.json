@@ -1,0 +1,182 @@
+{
+ "case_id": "case_78",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_78"
+   },
+   "result_chars": 1139
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result_chars": 673
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_78"
+   },
+   "result_chars": 629
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_78"
+   },
+   "result_chars": 3721
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_78"
+   },
+   "result_chars": 2034
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result_chars": 2034
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_78"
+   },
+   "result_chars": 2286
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_78"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result_chars": 3135
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_78"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_173"
+   },
+   "result_chars": 1248
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_218"
+   },
+   "result_chars": 922
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_219"
+   },
+   "result_chars": 1248
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_92"
+   },
+   "result_chars": 1248
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_93"
+   },
+   "result_chars": 922
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_94"
+   },
+   "result_chars": 1248
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_95"
+   },
+   "result_chars": 2475
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_96"
+   },
+   "result_chars": 922
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_78 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_219\", \"scope_id\": \"scope_1104\", \"allocation_usd\": 125.0}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [{\"ad_variant_id\": \"ad_219\", \"element\": \"product angle in the still\", \"proposed_change\": \"Test a three-quarter view of the same white SKU in place of the left-facing side profile. Keep the light white upper and the navy-outlined silver Swoosh fully visible, and keep the all-black colourway out of this placement.\", \"reference\": \"image: left-facing side profile, white SKU with navy trim and silver Swoosh\", \"reason\": \"The 2026-09-24 handoff allows only the white SKU presentation in this placement, so any new still must keep that colourway. The current still is a side profile, and the media description notes that the angle can matter when variants are tested against other angles.\", \"source_id\": \"ad_219\"}],\n  \"comparisons\": [\n    {\"status\": \"analyzed\", \"comparison_id\": \"ab-test_78\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"product still: all-black SKU (ad_218, delivery_1993) versus white SKU with navy trim and silver Swoosh (ad_219, delivery_1992)\"], \"held_fixed\": [\"audience, placement and device in scope_1104\", \"delivery dates (2026-07-26)\", \"copy 'See available sizes for the Nike Air Monarch IV before ordering.'\", \"CTA 'Shop Now'\", \"offer and destination\", \"spend of $518.14 per arm\"], \"finding\": \"The white-SKU arm (arm_02) produced 93 retained eligible orders against 69 for the black-SKU arm, a cost per retained eligible order of $5.57 against $7.51 on the same spend. Both met the 10% eligible return-rate limit (7.02% and 7.14%). Copy, CTA, audience and placement were identical, so the difference is credited to the product still. Because the 2026-09-24 handoff allows only the white presentation in this placement, the black-SKU arm cannot run, and the plan funds the white-SKU ad.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_78\", \"detail\": \"Objective is cost per retained eligible Air Monarch IV order, with a secondary eligible return rate at or below 10%, as of 2026-09-25 with a 2026-09-28 decision deadline.\"},\n    {\"source_id\": \"scope_1104\", \"detail\": \"California Google Display scope, eligible, with a $125 scope cap.\"},\n    {\"source_id\": \"scope_1105\", \"detail\": \"New York scope, not eligible, so no spend is allocated there.\"},\n    {\"source_id\": \"ad-limit_927\", \"detail\": \"Signed 2026-09-24 trafficking handoff: the white SKU display is the only approved presentation for this placement, with a visible light upper and contrasting Swoosh; $125 limit in force.\"},\n    {\"source_id\": \"ad-limit_928\", \"detail\": \"Same 2026-09-24 signed handoff applied to ad_218; the all-black still does not match the approved presentation; $125 limit in force.\"},\n    {\"source_id\": \"ad-limit_923\", \"detail\": \"Earlier 2026-09-22 slot spec stating the white SKU could not be used; superseded by the signed handoff of 2026-09-24.\"},\n    {\"source_id\": \"ad-limit_925\", \"detail\": \"Earlier 2026-09-22 slot spec for ad_218; superseded by the 2026-09-24 signed handoff.\"},\n    {\"source_id\": \"ad_219\", \"detail\": \"Approved white-SKU ad; copy 'See available sizes for the Nike Air Monarch IV before ordering.'; CTA 'Shop Now'; on-and-off-field still showing a white SKU with navy trim and silver Swoosh.\"},\n    {\"source_id\": \"ad_218\", \"detail\": \"All-black SKU ad; same copy and CTA as ad_219; not approved for this placement under the 2026-09-24 handoff.\"},\n    {\"source_id\": \"delivery_1992\", \"detail\": \"Delivery for ad_219 on 2026-07-26 with $518.14 spend.\"},\n    {\"source_id\": \"delivery_1993\", \"detail\": \"Delivery for ad_218 on 2026-07-26 with $518.14 spend.\"},\n    {\"source_id\": \"outcome-report_5270\", \"detail\": \"Final attributed retained eligible Air Monarch IV orders for ad_219: 93, reported 2026-09-25 (on the cutoff), deduplicated under the qualifying rule.\"},\n    {\"source_id\": \"outcome-report_5271\", \"detail\": \"Final attributed retained eligible Air Monarch IV orders for ad_218: 69, reported 2026-09-25 (on the cutoff).\"},\n    {\"source_id\": \"secondary-report_2056\", \"detail\": \"ad_219 eligible return rate 28 of 399 (7.02%) over 7 days, reported 2026-08-04.\"},\n    {\"source_id\": \"secondary-report_2057\", \"detail\": \"ad_218 eligible return rate 23 of 322 (7.14%) over 7 days, reported 2026-08-03.\"},\n    {\"source_id\": \"ab-test_78\", \"detail\": \"Completed white-versus-black still comparison in scope_1104; the white SKU arm had the lower cost per retained order and both arms met the return limit.\"}\n  ],\n  \"rationale\": \"Fund the white-SKU ad ad_219 with the full $125 in the California scope. It is the only ad here that matches the 2026-09-24 signed presentation rule, it delivered the lower cost per retained eligible order ($5.57 against $7.51), and its 7.02% return rate is within the 10% limit. The black-SKU ad cannot run in this placement and New York is ineligible, so the whole budget goes to one ad; the three-quarter still can only be tested after rollout, because a new test cannot settle before the 2026-09-28 deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 41.1,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 13742,
+    "output_tokens": 8945,
+    "reasoning_tokens": 6932,
+    "cost": 0.0068182799999999995,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 11622
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13742,
+  "output_tokens": 8945,
+  "reasoning_tokens": 6932,
+  "cost": 0.0068182799999999995,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 11622
+ },
+ "seconds": 41.1
+}

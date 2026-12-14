@@ -1,0 +1,158 @@
+{
+ "case_id": "case_38",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_38"
+   },
+   "result_chars": 628
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result_chars": 658
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_38"
+   },
+   "result_chars": 609
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_38"
+   },
+   "result_chars": 3005
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_38"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result_chars": 1488
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_38"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_38"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_38"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_166"
+   },
+   "result_chars": 2153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_67"
+   },
+   "result_chars": 2153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_68"
+   },
+   "result_chars": 2670
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_69"
+   },
+   "result_chars": 2153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_70"
+   },
+   "result_chars": 2670
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_38 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_67\", \"scope_id\": \"scope_329\", \"allocation_usd\": 145.0}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [{\"ad_variant_id\": \"ad_67\", \"element\": \"video product shot\", \"proposed_change\": \"Show the featured multipack pack, not single cans, in the product shot and name it in the copy when the funded video runs again.\", \"reference\": \"00:00-00:02\", \"reason\": \"The copy asks viewers to look for the featured multipack, but the video shows only single Red Bull Zero and Pink Edition cans, so viewers may not recognise the offer they are being sent to find.\", \"source_id\": \"video-segment_173\"}],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_38\", \"detail\": \"Question asks for the next $145 to go to the creative with the best cost per fulfilled featured multipack order, with stock-related cancellations at or below 8%; reports cut off 2026-12-20.\"},\n    {\"source_id\": \"scope_329\", \"detail\": \"Eligible Greater London YouTube in-feed mobile iOS scope, 18-24, no scope-level cap.\"},\n    {\"source_id\": \"scope_330\", \"detail\": \"West Midlands scope is not eligible, so ad_67 there is not funded.\"},\n    {\"source_id\": \"ad_67\", \"detail\": \"Client ad: 'Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.' Cost per outcome $2.62 on 384 confirmed fulfilled featured multipack orders in scope_329.\"},\n    {\"source_id\": \"delivery_814\", \"detail\": \"ad_67 in scope_329, delivered 2026-12-04, $1,007.36 spend.\"},\n    {\"source_id\": \"outcome-report_1628\", \"detail\": \"fulfilled_featured_multipack_order count 384 for ad_67 in scope_329, reported 2026-12-09.\"},\n    {\"source_id\": \"secondary-report_883\", \"detail\": \"Stock-related cancellation rate 8.0% (82 of 1,025) for ad_67 in scope_329, 3-day window, reported 2026-12-08; meets the 8% limit.\"},\n    {\"source_id\": \"ad_68\", \"detail\": \"Client ad in scope_329 with cost per outcome $3.31 on 304 fulfilled orders and cancellation rate 6.0%; meets the limit but costs more per order than ad_67.\"},\n    {\"source_id\": \"outcome-report_1630\", \"detail\": \"fulfilled_featured_multipack_order count 304 for ad_68 in scope_329, reported 2026-12-09.\"},\n    {\"source_id\": \"secondary-report_884\", \"detail\": \"Stock-related cancellation rate 6.0% (48 of 800) for ad_68 in scope_329, reported 2026-12-08.\"},\n    {\"source_id\": \"video-segment_173\", \"detail\": \"0-2680 ms of the ad_67 video: product appears, shown as animated reindeer and partygoers; no multipack identified.\"}\n  ],\n  \"rationale\": \"The full $145 goes to ad_67 in the Greater London scope, the lowest-cost fundable result at $2.62 per fulfilled featured multipack order, with a stock-related cancellation rate of 8.0% that sits exactly at your limit. The Greater London scope has no scope-level cap, so the whole amount can be used there, and no part of the budget is left unallocated. The West Midlands result for the same ad is not fundable because that scope is not eligible, and the other eligible ad in Greater London costs more per order at $3.31.\"\n}\n```",
+   "error": null,
+   "seconds": 21.0,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 11251,
+    "output_tokens": 3939,
+    "reasoning_tokens": 2710,
+    "cost": 0.00381708,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 9131
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11251,
+  "output_tokens": 3939,
+  "reasoning_tokens": 2710,
+  "cost": 0.00381708,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 9131
+ },
+ "seconds": 21.0
+}

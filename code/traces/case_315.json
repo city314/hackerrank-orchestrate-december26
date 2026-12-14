@@ -1,0 +1,190 @@
+{
+ "case_id": "case_315",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_315"
+   },
+   "result_chars": 707
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result_chars": 642
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_315"
+   },
+   "result_chars": 295
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_315"
+   },
+   "result_chars": 2684
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_315"
+   },
+   "result_chars": 274
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result_chars": 2592
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_315"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_315"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result_chars": 4693
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_315"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_117"
+   },
+   "result_chars": 1494
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_118"
+   },
+   "result_chars": 5449
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result_chars": 1440
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_120"
+   },
+   "result_chars": 5449
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_121"
+   },
+   "result_chars": 1494
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result_chars": 1721
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_181"
+   },
+   "result_chars": 1494
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_200"
+   },
+   "result_chars": 5449
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_201"
+   },
+   "result_chars": 5449
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_315 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_117\", \"scope_id\": \"scope_487\", \"allocation_usd\": 150}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [{\"ad_variant_id\": \"ad_117\", \"element\": \"video opening\", \"proposed_change\": \"Open on the Soundgear Clips sitting on the ear, matching the copy's fit promise, and end on a visible Shop now frame.\", \"reference\": \"00:00-00:04\", \"reason\": \"The copy promises a closer look at the fit, but the video's first 4.4 seconds show an airport greeting and a night dashcam shot with no product, and no call to action appears on screen.\", \"source_id\": \"ad_117\"}],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_315\", \"detail\": \"Decision on the last $150 for retained Soundgear Clips orders, with the 9-confirmed-outcome gate and the 10% return-rate limit, evaluated at the 2026-07-14 cutoff.\"},\n    {\"source_id\": \"scope_487\", \"detail\": \"Eligible California Instagram feed scope, 18-24 iOS mobile, with a $150 scope cap.\"},\n    {\"source_id\": \"ad_117\", \"detail\": \"Client video ad (sisters getaway, 43 seconds). 20 confirmed retained orders at $4.26 each, return rate 2 of 28 (7.14%), within the 10% limit.\"},\n    {\"source_id\": \"ad_118\", \"detail\": \"Client video ad (sisters training, 53.36 seconds). 11 confirmed retained orders at $7.74 each, return rate 4 of 50 (8.0%), within the 10% limit.\"},\n    {\"source_id\": \"outcome-report_2189\", \"detail\": \"Final reconciled count of 20 retained eligible Soundgear Clips orders for ad_117, reported 2026-07-13.\"},\n    {\"source_id\": \"outcome-report_2188\", \"detail\": \"Earlier ad_117 outcome report, still under qualification review and superseded by outcome-report_2189 on 2026-07-13.\"},\n    {\"source_id\": \"outcome-report_2187\", \"detail\": \"Ad_118 retained order count of 11, reported 2026-07-10.\"},\n    {\"source_id\": \"secondary-report_1125\", \"detail\": \"Ad_117 eligible Soundgear Clips return rate of 2 of 28 over a 7-day window, reported 2026-07-10.\"},\n    {\"source_id\": \"secondary-report_1126\", \"detail\": \"Ad_118 eligible Soundgear Clips return rate of 4 of 50 over a 7-day window, reported 2026-07-10.\"},\n    {\"source_id\": \"ad-limit_103\", \"detail\": \"Approved ceiling of $75 on ad_118 in scope_487, effective 2026-07-13 and in force at the cutoff.\"},\n    {\"source_id\": \"delivery_1056\", \"detail\": \"Ad_117 delivery on 2026-07-03, $85.12 spend, 5,042 impressions.\"},\n    {\"source_id\": \"delivery_1057\", \"detail\": \"Ad_118 delivery on 2026-07-03, $85.12 spend, 6,455 impressions.\"}\n  ],\n  \"rationale\": \"The full $150 goes to the sisters getaway video (ad_117) in the California Instagram scope, which has the lowest confirmed cost per retained order at $4.26 across 20 reconciled outcomes and a return rate of 7.14%, within the 10% limit. The sisters training video (ad_118) is capped at $75 and costs $7.74 per retained order, so it would not add budget efficiency under this limit. The copy promises a close look at the clip's fit, but the video's opening shows no product for the first few seconds, so we recommend reworking that opening.\"\n}\n```",
+   "error": null,
+   "seconds": 23.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 20257,
+    "output_tokens": 4720,
+    "reasoning_tokens": 3440,
+    "cost": 0.00600878,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 18137
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 20257,
+  "output_tokens": 4720,
+  "reasoning_tokens": 3440,
+  "cost": 0.00600878,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 18137
+ },
+ "seconds": 23.9
+}

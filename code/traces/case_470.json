@@ -1,0 +1,182 @@
+{
+ "case_id": "case_470",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_470"
+   },
+   "result_chars": 1199
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result_chars": 697
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_470"
+   },
+   "result_chars": 638
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_470"
+   },
+   "result_chars": 3337
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_470"
+   },
+   "result_chars": 892
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result_chars": 2701
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_470"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_470"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result_chars": 1522
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_470"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result_chars": 2065
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result_chars": 2072
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_103"
+   },
+   "result_chars": 6440
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_104"
+   },
+   "result_chars": 6440
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result_chars": 1453
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_106"
+   },
+   "result_chars": 5459
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_175"
+   },
+   "result_chars": 2072
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_176"
+   },
+   "result_chars": 2072
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_470 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [],\n  \"allocation_changes_from_candidate\": \"The $135 reservation of ad_102 in scope_564 is removed, and no budget is reserved. The signed finance terms in ad-limit_742 give a contribution of $7.10 per qualifying order before the $0.60 incentive. After the $135 reservation price, the projected net value is negative. The settled count of 108 qualifying orders in outcome-report_2452 is used, since that signed review replaces the earlier cumulative snapshot in outcome-report_2449. The same test applies to ad_101 under ad-limit_740, which also projects a negative result, so neither booking is reserved.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_470\", \"detail\": \"Question asks whether either $135 approved booking has positive net value after signed contribution, the $0.60 per-order incentive and the reservation price, with one fulfilled paid featured tiramisu drink order counted per order ID; the secondary limit is paid pickup cancellation rate at or below 8.0%.\"},\n    {\"source_id\": \"scope_564\", \"detail\": \"Los Angeles, eligible, scope cap $135.00, Instagram feed, mobile iOS, en-US, ages 25-44.\"},\n    {\"source_id\": \"ad-limit_740\", \"detail\": \"Signed account finance terms for ad_101 at the full $135 booking, with a contribution of $5.85 per qualifying order before the per-order incentive; in force at cutoff, effective 2026-07-23.\"},\n    {\"source_id\": \"ad-limit_742\", \"detail\": \"Signed account finance terms for ad_102 at the full $135 booking, with a contribution of $7.10 per qualifying order before the per-order incentive; in force at cutoff, effective 2026-07-23.\"},\n    {\"source_id\": \"outcome-report_2451\", \"detail\": \"ad_101 in scope_564: 144 fulfilled paid featured tiramisu drink orders, reported 2026-07-11, outcome stage, no measurement definition change.\"},\n    {\"source_id\": \"outcome-report_2452\", \"detail\": \"ad_102 in scope_564: 108 fulfilled paid featured tiramisu drink orders in a signed review reported 2026-07-18, replacing the cumulative snapshot and excluding duplicate orders, canceled pickups and swapped-out drinks.\"},\n    {\"source_id\": \"outcome-report_2449\", \"detail\": \"ad_102 in scope_564: 198 fulfilled paid featured tiramisu drink orders in the earlier cumulative snapshot, superseded by outcome-report_2452 and not used for the count.\"},\n    {\"source_id\": \"secondary-report_1242\", \"detail\": \"ad_101 in scope_564: paid pickup cancellation rate 54 of 873 (6.19%) over a 3-day window, reported 2026-07-12, within the 8.0% limit.\"},\n    {\"source_id\": \"secondary-report_1241\", \"detail\": \"ad_102 in scope_564: paid pickup cancellation rate 35 of 595 (5.88%) over a 3-day window, reported 2026-07-12, within the 8.0% limit.\"},\n    {\"source_id\": \"delivery_1173\", \"detail\": \"ad_101 delivery on 2026-07-08 in scope_564: 84,538 impressions and $988.47 spend.\"},\n    {\"source_id\": \"delivery_1172\", \"detail\": \"ad_102 delivery on 2026-07-08 in scope_564: 78,006 impressions and $988.47 spend.\"},\n    {\"source_id\": \"ad_101\", \"detail\": \"CHAGEE campaign ad inviting customers to choose Da Hong Pao oolong or matcha tiramisu tea at a participating shop; no call to action.\"},\n    {\"source_id\": \"ad_102\", \"detail\": \"CHAGEE campaign ad with the same copy as ad_101 and the Da Hong Pao milk tea with cap image; no call to action.\"}\n  ],\n  \"rationale\": \"Neither approved $135 booking produces positive net value once its signed contribution, the $0.60 per-order incentive and the reservation price are counted. Both pass the 8.0% paid pickup cancellation limit, but the signed contribution does not cover the cost of the reservation. We recommend leaving the full $135 budget unallocated and revisiting only if new signed terms or more qualifying orders are reported.\"\n}\n```",
+   "error": null,
+   "seconds": 25.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 20210,
+    "output_tokens": 5187,
+    "reasoning_tokens": 3703,
+    "cost": 0.00623288,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 18090
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 20210,
+  "output_tokens": 5187,
+  "reasoning_tokens": 3703,
+  "cost": 0.00623288,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 18090
+ },
+ "seconds": 25.2
+}

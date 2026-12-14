@@ -1,0 +1,184 @@
+{
+ "case_id": "case_375",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_375"
+   },
+   "result_chars": 1071
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result_chars": 680
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_375"
+   },
+   "result_chars": 612
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_375"
+   },
+   "result_chars": 2391
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_375"
+   },
+   "result_chars": 1103
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result_chars": 2121
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_375"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_375"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_375"
+   },
+   "result_chars": 457
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_113"
+   },
+   "result_chars": 4068
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_114"
+   },
+   "result_chars": 4068
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_115"
+   },
+   "result_chars": 3903
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_116"
+   },
+   "result_chars": 4068
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_179"
+   },
+   "result_chars": 4068
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_180"
+   },
+   "result_chars": 4068
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_198"
+   },
+   "result_chars": 4068
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_199"
+   },
+   "result_chars": 4068
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_375 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_113\", \"scope_id\": \"scope_1415\", \"allocation_usd\": 82},\n    {\"ad_variant_id\": \"ad_114\", \"scope_id\": \"scope_1416\", \"allocation_usd\": 48}\n  ],\n  \"allocation_changes_from_candidate\": \"Reduced ad_114 from $63 to $48. The shared cap for ad_113 and ad_114 together is $130 from 2026-02-03, which supersedes the $153 cap from 2026-01-28, and $82 plus $63 would exceed it. ad_113 keeps its full $82 because its cost per verified first published project ($6.51) is lower than ad_114's ($10.06). Both allocations stay under their placement limits: ad-limit_554 ($82, scope_1415) and ad-limit_555 ($63, scope_1416).\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"element\": \"on-screen workflow check\",\n      \"proposed_change\": \"Add a caption reading \\\"Check the starter workflow before you publish\\\" over the generated schedule app, held on screen until the end screen appears.\",\n      \"reference\": \"00:09.991-00:12.000\",\n      \"reason\": \"The app is generated and approved between 00:05.733 and 00:09.991, and the schedule headline runs from 00:09.991 to 00:11.500. The copy tells viewers to check the workflow before publishing, but no on-screen text shows that check, so the caption placed right after the app appears would match the copy's order.\",\n      \"source_id\": \"ad_114\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"current cut (check mentioned in copy only)\", \"check caption added at 00:09.991-00:12.000\"],\n      \"varied\": [\"presence and timing of the on-screen workflow check caption\"],\n      \"held_fixed\": [\"ad_114 copy\", \"video footage and edit up to 00:09.991\", \"CTA and end screen\", \"scope_1416 audience, placement and device\", \"budget for each arm\"],\n      \"decision_rule\": \"Switch ad_114 to the caption cut if its cost per verified first published project is lower than the current cut's and its post-publish verification failure rate stays at or below 10%. Otherwise keep the current cut.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_375\", \"detail\": \"Shared cap for ad_113 and ad_114 together is $130 effective 2026-02-03, superseding $153 effective 2026-01-28; the budget left is $145.\"},\n    {\"source_id\": \"campaign_24\", \"detail\": \"Objective is cost per verified first published working project, with post-publish verification failure rate at or below 10%.\"},\n    {\"source_id\": \"scope_1415\", \"detail\": \"US Northeast, eligible, scope cap $110.\"},\n    {\"source_id\": \"scope_1416\", \"detail\": \"US West Coast, eligible, scope cap $90.\"},\n    {\"source_id\": \"ad-limit_554\", \"detail\": \"ad_113 in scope_1415 limited to $82, effective 2026-02-03 and in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_553\", \"detail\": \"Earlier $94 provisional limit for ad_113, superseded by ad-limit_554.\"},\n    {\"source_id\": \"ad-limit_555\", \"detail\": \"ad_114 in scope_1416 limited to $63, effective 2026-02-03 and in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_556\", \"detail\": \"$145 limit for ad_113 effective 2026-02-08, not in force at the cutoff, so not used.\"},\n    {\"source_id\": \"outcome-report_5076\", \"detail\": \"ad_113 in scope_1415: 102 verified first published working projects, reported 2025-10-04.\"},\n    {\"source_id\": \"outcome-report_5078\", \"detail\": \"ad_114 in scope_1416: 66 verified first published working projects, reported 2025-10-04.\"},\n    {\"source_id\": \"secondary-report_2431\", \"detail\": \"ad_113 post-publish verification failure rate 7.69% (42 of 546), 3-day window, reported 2025-10-03.\"},\n    {\"source_id\": \"secondary-report_2432\", \"detail\": \"ad_114 post-publish verification failure rate 7.45% (42 of 564), 3-day window, reported 2025-10-03.\"},\n    {\"source_id\": \"delivery_2420\", \"detail\": \"ad_113 delivery on 2025-09-30 in scope_1415, $664.20 spend.\"},\n    {\"source_id\": \"delivery_2421\", \"detail\": \"ad_114 delivery on 2025-09-30 in scope_1416, $664.20 spend.\"},\n    {\"source_id\": \"ad_113\", \"detail\": \"Copy: \\\"Verify that the required workflow works, then publish it and check the URL.\\\"\"},\n    {\"source_id\": \"ad_114\", \"detail\": \"Copy: \\\"Check the starter workflow before you publish.\\\" The video shows no on-screen check.\"}\n  ],\n  \"rationale\": \"Next week's budget can support $130 across both ads under the shared cap effective 2026-02-03, with $82 for ad_113 in the US Northeast and $48 for ad_114 on the West Coast, leaving $15 of the $145 unallocated. Both ads have confirmed verified first published project counts and post-publish verification failure rates below the 10% limit. The proposed caption test, once approved, would show whether placing the workflow check on screen after the app appears lowers cost per verified project for ad_114.\"\n}\n```",
+   "error": null,
+   "seconds": 36.8,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 20128,
+    "output_tokens": 7868,
+    "reasoning_tokens": 5986,
+    "cost": 0.00755698,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 18008
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_24: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 20128,
+  "output_tokens": 7868,
+  "reasoning_tokens": 5986,
+  "cost": 0.00755698,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 18008
+ },
+ "seconds": 36.8
+}

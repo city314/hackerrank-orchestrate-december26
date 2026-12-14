@@ -1,0 +1,158 @@
+{
+ "case_id": "case_458",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_458"
+   },
+   "result_chars": 640
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 830
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_458"
+   },
+   "result_chars": 605
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_458"
+   },
+   "result_chars": 2934
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_458"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 1652
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_458"
+   },
+   "result_chars": 2547
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_458"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_458"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_159"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result_chars": 4993
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_52"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_53"
+   },
+   "result_chars": 4993
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_458 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_159\", \"scope_id\": \"scope_169\", \"allocation_usd\": 125}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\"status\": \"analyzed\", \"comparison_id\": \"ab-test_458\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Added opening line to the ad copy: arm_01 opens with 'Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery…'; arm_02 opens with 'Check when the Cozy Cottage playset can arrive before ordering.'\"], \"held_fixed\": [\"Audience, platform and placement (Instagram feed, Northeast), delivery dates (2026-12-02), media asset, offer, original body copy, CTA ('Shop now'), and total spend of $728.28 per arm\"], \"finding\": \"The delivery-timing opening line (arm_02, ad_159) produced 161 retained eligible playset orders against 98 for the control (arm_01, ad_50), and net value of $3,457.72 against $1,819.72. Both arms met the late-gift delivery limit (7.08% and 7.14%, both at or under 8.0%). Each arm ran as a single delivery, so the result rests on one flight per arm, but it supports funding arm_02 and the current plan is unchanged.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_458\", \"detail\": \"Net value question with $125 budget, retained_eligible_playset_order success event at $26 per outcome, and late_gift_delivery_rate limit of 8.0% or less; as of 2026-12-19, decision by 2026-12-22\"},\n    {\"source_id\": \"scope_169\", \"detail\": \"Northeast Instagram feed, eligible, scope cap $125\"},\n    {\"source_id\": \"scope_170\", \"detail\": \"Midwest Android, not eligible, so ad_51 cannot be funded there\"},\n    {\"source_id\": \"ad_159\", \"detail\": \"Treatment ad with delivery-timing opening line; funded in scope_169\"},\n    {\"source_id\": \"delivery_588\", \"detail\": \"ad_159 delivery on 2026-12-02, $728.28 spend, 2,321 interactions\"},\n    {\"source_id\": \"outcome-report_1232\", \"detail\": \"ad_159 retained eligible playset orders: 161, reported 2026-12-09\"},\n    {\"source_id\": \"secondary-report_679\", \"detail\": \"ad_159 late gift delivery rate: 48 of 678 (7.08%), reported 2026-12-12\"},\n    {\"source_id\": \"ad_50\", \"detail\": \"Control ad with original copy plus 'Shopping for a Calico Critters fan?' opening\"},\n    {\"source_id\": \"delivery_587\", \"detail\": \"ad_50 delivery on 2026-12-02, $728.28 spend, 2,278 interactions\"},\n    {\"source_id\": \"outcome-report_1230\", \"detail\": \"ad_50 retained eligible playset orders: 98, reported 2026-12-09\"},\n    {\"source_id\": \"secondary-report_678\", \"detail\": \"ad_50 late gift delivery rate: 43 of 602 (7.14%), reported 2026-12-12\"},\n    {\"source_id\": \"ab-test_458\", \"detail\": \"Single-element comparison of delivery-timing opening line in Northeast, completed and reported 2026-12-11\"}\n  ],\n  \"rationale\": \"We recommend keeping the full $125 on ad_159 in Northeast, the variant with the delivery-timing opening line. It delivered 161 retained eligible playset orders and $3,457.72 net value against 98 orders and $1,819.72 for the control, and it stayed within the 8% late-delivery limit at 7.08%. The edit is already in the funded ad, so no further change is needed before the next flight; we did not receive a flight start date, so please confirm it falls after the 2026-12-22 decision deadline, and note the campaign brief lists a larger total budget while this decision uses the $125 set in the request.\"\n}\n```",
+   "error": null,
+   "seconds": 18.3,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 15393,
+    "output_tokens": 3782,
+    "reasoning_tokens": 2391,
+    "cost": 0.00456698,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 13273
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 15393,
+  "output_tokens": 3782,
+  "reasoning_tokens": 2391,
+  "cost": 0.00456698,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 13273
+ },
+ "seconds": 18.3
+}

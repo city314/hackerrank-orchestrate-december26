@@ -1,0 +1,42 @@
+[
+ {
+  "cases": [
+   "case_37",
+   "case_41",
+   "case_47",
+   "case_48",
+   "case_52"
+  ],
+  "model": "claude-sonnet-5-5",
+  "usage": {
+   "calls": 1,
+   "input_tokens": 12427,
+   "output_tokens": 2238,
+   "reasoning_tokens": 1591,
+   "cost": 0.07208400000000001,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 12425
+  },
+  "error": null
+ },
+ {
+  "cases": [
+   "case_54",
+   "case_61",
+   "case_62",
+   "case_63",
+   "case_64"
+  ],
+  "model": "claude-sonnet-5-5",
+  "usage": {
+   "calls": 1,
+   "input_tokens": 13913,
+   "output_tokens": 2492,
+   "reasoning_tokens": 1734,
+   "cost": 0.080568,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 13911
+  },
+  "error": null
+ }
+]

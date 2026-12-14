@@ -1,0 +1,168 @@
+{
+ "case_id": "case_75",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_75"
+   },
+   "result_chars": 708
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result_chars": 753
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_75"
+   },
+   "result_chars": 638
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_75"
+   },
+   "result_chars": 2962
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_75"
+   },
+   "result_chars": 1449
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result_chars": 1974
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_75"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_75"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_75"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_160"
+   },
+   "result_chars": 2246
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_161"
+   },
+   "result_chars": 2246
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result_chars": 2246
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "result_chars": 2647
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_56"
+   },
+   "result_chars": 2246
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_57"
+   },
+   "result_chars": 2647
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_75 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_54\", \"scope_id\": \"scope_1102\", \"allocation_usd\": 130}],\n  \"allocation_changes_from_candidate\": \"none. The allocation matches the placement note: ad-limit_638 requires the cost-ownership artwork and the low-commitment Learn More action, which ad_54 uses. ad_55 is excluded because ad-limit_641 requires the same sign-off, and its Request a demo action and art do not meet it.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"dashboard card ownership breakdown\",\n      \"proposed_change\": \"Refresh the artwork so the dashboard card shows AI spend split by team, project or key, with those labels visible. The current card splits spend by model (Claude Opus 4.6), which does not show the ownership breakdown the placement note requires. Keep the headline 'AI costs. Clearer ownership.', the subhead 'See spend by team, project or key where available.' and the Learn More action unchanged.\",\n      \"reference\": \"Subhead at 33% vertical position; dashboard card at 58-65%\",\n      \"reason\": \"ad-limit_638 requires artwork that shows a team, project or key-level ownership breakdown, and the subhead's 'where available' qualifier must stay with it.\",\n      \"source_id\": \"ad-limit_638\"\n    },\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"dashboard figures and Opus 4.6 badge\",\n      \"proposed_change\": \"Before publishing, verify the $884K weekly spend, $598,400 Opus 4.6 line and 984M token figures, or replace them with clearly labelled sample data. Also clear the Claude-style mark in the Opus 4.6 badge through partner or trademark review.\",\n      \"reference\": \"'$884K spent this week' at 58%; 'Opus 4.6' badge at 55%\",\n      \"reason\": \"These figures are not verified and the image does not say whether they are real customer data. The mark may need partner or trademark approval.\",\n      \"source_id\": \"ad_54\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_75\", \"detail\": \"Question asks for one paid unit in the reserved placement, reconciled with the placement note and the artwork, and the visual cue that must survive a refresh. Budget is USD 130 and the secondary limit is no-show rate at or below 20%.\"},\n    {\"source_id\": \"campaign_12\", \"detail\": \"Campaign for Ramp Token Spend Management attended demos; success event attended_qualified_token_spend_demo.\"},\n    {\"source_id\": \"scope_1102\", \"detail\": \"US Northeast, LinkedIn feed, eligible, scope cap USD 130.\"},\n    {\"source_id\": \"scope_1103\", \"detail\": \"US West Coast, not eligible; ad_161 there is not fundable.\"},\n    {\"source_id\": \"ad_54\", \"detail\": \"Client ad with Learn More CTA and cost-ownership art; 40 qualifying outcomes, cost per outcome 12.58 USD (confirmed), no-show rate 17.74% (22 of 124, meets the 20% limit).\"},\n    {\"source_id\": \"delivery_1989\", \"detail\": \"ad_54 delivery in scope_1102 dated 2025-07-17, spend USD 503.20.\"},\n    {\"source_id\": \"outcome-report_4180\", \"detail\": \"Attended qualified Token Spend Management demos for ad_54: 40, reported 2025-07-22.\"},\n    {\"source_id\": \"outcome-report_4179\", \"detail\": \"Demos booked for ad_54: 124, reported 2025-07-19.\"},\n    {\"source_id\": \"secondary-report_2053\", \"detail\": \"Qualified demo no-show rate for ad_54: 22 of 124, 3-day window, reported 2025-07-23.\"},\n    {\"source_id\": \"ad-limit_637\", \"detail\": \"Earlier ad_54 limit for the connected-provider demo slot, USD 130, effective 2026-01-11; superseded for placement by ad-limit_638.\"},\n    {\"source_id\": \"ad-limit_638\", \"detail\": \"Current ad_54 limit, USD 130, effective 2026-01-14: cost-ownership placement, artwork must show a team, project or key ownership breakdown, keep the Learn More action.\"},\n    {\"source_id\": \"ad-limit_641\", \"detail\": \"ad_55 limit, USD 130, effective 2026-01-14: must be cross-checked against the same placement sign-off, so it is not selected.\"},\n    {\"source_id\": \"ad_55\", \"detail\": \"Not selected: Request a demo CTA and AI spend visibility art, which does not show a team, project or key breakdown. Its no-show rate of 16.98% (27 of 159) and 40 outcomes at 12.58 USD were not enough to override the placement note.\"}\n  ],\n  \"rationale\": \"Fund ad_54 in the US Northeast scope with the full USD 130, which is the scope cap, the ad limit in force and the total budget. It is the only eligible client unit with a confirmed attended-demo result, a no-show rate under 20%, and a Learn More action that fits the cost-ownership placement. The refresh must keep a visible team, project or key ownership breakdown, because the current card shows spend by model.\"\n}\n```",
+   "error": null,
+   "seconds": 22.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12683,
+    "output_tokens": 4715,
+    "reasoning_tokens": 2916,
+    "cost": 0.00449148,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10563
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_12: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12683,
+  "output_tokens": 4715,
+  "reasoning_tokens": 2916,
+  "cost": 0.00449148,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 10563
+ },
+ "seconds": 22.4
+}

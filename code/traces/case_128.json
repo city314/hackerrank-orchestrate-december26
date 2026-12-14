@@ -1,0 +1,174 @@
+{
+ "case_id": "case_128",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_128"
+   },
+   "result_chars": 662
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 924
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_128"
+   },
+   "result_chars": 595
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_128"
+   },
+   "result_chars": 3016
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_128"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 2156
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_128"
+   },
+   "result_chars": 2486
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_128"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 3082
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_128"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_06"
+   },
+   "result_chars": 1358
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_07"
+   },
+   "result_chars": 1398
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_08"
+   },
+   "result_chars": 1358
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result_chars": 2063
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_10"
+   },
+   "result_chars": 1535
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "result_chars": 1325
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_145"
+   },
+   "result_chars": 2063
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_128 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_09\", \"scope_id\": \"scope_133\", \"allocation_usd\": 125.0}],\n  \"allocation_changes_from_candidate\": \"none. The Twin Cities allocation stays on ad_09 at the full $125 budget. The proposed opening-line edit (ad_145) cannot be funded: its late-gift fulfillment result is still pending at the cutoff (secondary-report_622, settles 2026-12-23), so it does not meet the funding condition, even though its net fulfilled unit count is higher.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_145\", \"element\": \"headline claim on the Apple Watch image\", \"proposed_change\": \"Confirm that the claim \\\"The most accurate heart rate sensing in a wearable.\\\" is substantiated by the cited Apple study (apple.com/HRAccuracy) before any version of this image runs, and keep the ad copy within what that study supports.\", \"reference\": \"headline at 19% from the top of the image\", \"reason\": \"The claim depends on an Apple-conducted study from July to August 2026 that compares wearables available as of June 2026, so the claim needs review before it runs with the proposed opening line.\", \"source_id\": \"ad_145\"},\n    {\"ad_variant_id\": \"ad_145\", \"element\": \"legal copy and URL\", \"proposed_change\": \"Keep the eligibility and study text (iPhone 11 or later, iOS 27 or later) and the apple.com/HRAccuracy address in the placement, and check that they remain legible at mobile size.\", \"reference\": \"legal line at 71% and address at 73.5% from the top of the image\", \"reason\": \"The legal text is small and sits near the bottom edge, so shoppers may not see the eligibility conditions that apply to the claim.\", \"source_id\": \"ad_145\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"analyzed\", \"comparison_id\": \"ab-test_128\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Opening line added to the ad copy: arm_01 opens with the Apple Watch Series 12 save-5% line; arm_02 opens with \\\"Check holiday pickup availability for this Apple Watch before you order.\\\"\"], \"held_fixed\": [\"Audience, Facebook feed placement, Twin Cities, delivery date 2026-12-05, media asset, offer, original body copy, CTA \\\"Shop Now\\\", and spend of $814.87 per arm\"], \"finding\": \"Arm_02 recorded 154 net fulfilled featured units against 91 for arm_01 on the same spend, and the primary result is confirmed for both arms (outcome-report_1122 and outcome-report_1120). Arm_01 met the 6% late-gift limit at 5.49% (secondary-report_621), but arm_02's late-gift result is pending and settles on 2026-12-23, one day after the 2026-12-22 decision deadline. Because the secondary result is not confirmed, arm_02 cannot be funded or applied in Twin Cities before the next flight, and ad_09 remains the funded version.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_128\", \"detail\": \"Question asks whether the proposed creative edit can be applied in Twin Cities before the next flight; decision deadline 2026-12-22; success event net_fulfilled_featured_apple_unit; late-gift limit at or below 6.0%; budget $125.\"},\n    {\"source_id\": \"scope_133\", \"detail\": \"Twin Cities, Facebook feed, mobile iOS, eligible, scope cap $125.\"},\n    {\"source_id\": \"scope_134\", \"detail\": \"Chicago, Android, not eligible; ad_11 there is not fundable.\"},\n    {\"source_id\": \"ab-test_128\", \"detail\": \"Completed 2026-12-17; both arms ran in scope_133 on 2026-12-05 with equal spend of $814.87.\"},\n    {\"source_id\": \"delivery_532\", \"detail\": \"Arm_01 delivery for ad_09 on 2026-12-05 with 91 net fulfilled featured units.\"},\n    {\"source_id\": \"delivery_533\", \"detail\": \"Arm_02 delivery for ad_145 on 2026-12-05 with 154 net fulfilled featured units.\"},\n    {\"source_id\": \"outcome-report_1120\", \"detail\": \"Net fulfilled featured Apple unit count of 91 for ad_09, reported 2026-12-13.\"},\n    {\"source_id\": \"outcome-report_1122\", \"detail\": \"Net fulfilled featured Apple unit count of 154 for ad_145, reported 2026-12-13.\"},\n    {\"source_id\": \"secondary-report_621\", \"detail\": \"Late-gift fulfillment for ad_09 at 35 of 637, 5.49%, reported 2026-12-18 and within the 6% limit.\"},\n    {\"source_id\": \"secondary-report_622\", \"detail\": \"Late-gift fulfillment for ad_145 is pending, with a 784 denominator, reported 2026-12-18 and settling on 2026-12-23.\"},\n    {\"source_id\": \"ad_09\", \"detail\": \"Apple Watch Series 12 copy with a 5% Target Circle Card offer; the funded version in Twin Cities.\"},\n    {\"source_id\": \"ad_145\", \"detail\": \"Same Apple Watch Series 12 asset with the added opening line \\\"Check holiday pickup availability for this Apple Watch before you order.\\\"\"}\n  ],\n  \"rationale\": \"The A/B test favors the pickup-availability opening line on net fulfilled featured units, but its late-gift result does not settle until 2026-12-23, after the 2026-12-22 deadline, so the edit cannot be applied in Twin Cities before the next flight. Keeping ad_09 funded at the full $125 in scope_133 is the only allocation that meets the 6% late-gift limit on confirmed results. The team can re-review ad_145 once secondary-report_622 settles and confirms it meets the limit.\"\n}\n```",
+   "error": null,
+   "seconds": 22.5,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 13102,
+    "output_tokens": 4658,
+    "reasoning_tokens": 2650,
+    "cost": 0.00454678,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10982
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13102,
+  "output_tokens": 4658,
+  "reasoning_tokens": 2650,
+  "cost": 0.00454678,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 10982
+ },
+ "seconds": 22.5
+}

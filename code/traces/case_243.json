@@ -1,0 +1,158 @@
+{
+ "case_id": "case_243",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_243"
+   },
+   "result_chars": 677
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 727
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_243"
+   },
+   "result_chars": 608
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_243"
+   },
+   "result_chars": 2997
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_243"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 1475
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_243"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_243"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_243"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result_chars": 1429
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_125"
+   },
+   "result_chars": 1429
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_126"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_182"
+   },
+   "result_chars": 1429
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_243 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_123\", \"scope_id\": \"scope_447\", \"allocation_usd\": 155}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_243\", \"detail\": \"Net value objective with a 155 USD budget, a 42 USD value per retained eligible Coastal Collection order, and a return rate of 8% or less, as of 2026-06-21.\"},\n    {\"source_id\": \"scope_447\", \"detail\": \"New York Instagram feed scope, eligible, with no scope-level cap beyond the 155 USD budget.\"},\n    {\"source_id\": \"scope_448\", \"detail\": \"Massachusetts Instagram feed scope, not eligible, so its ad_123 results cannot be funded.\"},\n    {\"source_id\": \"ad_123\", \"detail\": \"Open-ear Bose Sport Open Earbuds ad with the copy 'Check availability for Bose Sport Open Earbuds in the Coastal Collection' and a Shop Now CTA.\"},\n    {\"source_id\": \"ad_124\", \"detail\": \"QuietComfort Headphones video ad in scope_447, funded but with lower net value at similar spend.\"},\n    {\"source_id\": \"delivery_994\", \"detail\": \"ad_123 in scope_447 delivered from 2026-06-01 with 969.72 USD spend.\"},\n    {\"source_id\": \"delivery_995\", \"detail\": \"ad_124 in scope_447 delivered from 2026-06-01 with 969.72 USD spend.\"},\n    {\"source_id\": \"outcome-report_2043\", \"detail\": \"ad_123 in scope_447 has 192 retained eligible Coastal Collection orders, reported 2026-06-09.\"},\n    {\"source_id\": \"outcome-report_2045\", \"detail\": \"ad_124 in scope_447 has 132 retained eligible Coastal Collection orders, reported 2026-06-09.\"},\n    {\"source_id\": \"secondary-report_1063\", \"detail\": \"ad_123 in scope_447 has a Coastal Collection return rate of 46 of 575 orders (8.0%) over a 7-day window, reported 2026-06-12.\"},\n    {\"source_id\": \"secondary-report_1064\", \"detail\": \"ad_124 in scope_447 has a Coastal Collection return rate of 27 of 450 orders (6.0%) over a 7-day window, reported 2026-06-08.\"}\n  ],\n  \"rationale\": \"We recommend putting the full 155 USD into the Bose Sport Open Earbuds ad (ad_123) in the New York Instagram feed scope. It produced 192 retained eligible Coastal Collection orders and 7,094.28 USD net value on 969.72 USD spend, and its 8.0% return rate meets your 8% cap, though with no headroom. The Massachusetts placement of the same ad shows higher net value but is not eligible for funding, so it is not part of this plan.\"\n}\n```",
+   "error": null,
+   "seconds": 15.8,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 7816,
+    "output_tokens": 3013,
+    "reasoning_tokens": 2006,
+    "cost": 0.0026670799999999996,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 5696
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7816,
+  "output_tokens": 3013,
+  "reasoning_tokens": 2006,
+  "cost": 0.0026670799999999996,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 5696
+ },
+ "seconds": 15.8
+}

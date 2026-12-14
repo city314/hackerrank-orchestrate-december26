@@ -1,0 +1,182 @@
+{
+ "case_id": "case_87",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_87"
+   },
+   "result_chars": 711
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 1100
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_87"
+   },
+   "result_chars": 296
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_87"
+   },
+   "result_chars": 2430
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_87"
+   },
+   "result_chars": 272
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 2441
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_87"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_87"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 3162
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_87"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_14"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_146"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_15"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_16"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_192"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_193"
+   },
+   "result_chars": 4
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_87 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_12\", \"scope_id\": \"scope_360\", \"allocation_usd\": 65}],\n  \"allocation_changes_from_candidate\": \"none; ad-limit_77 caps ad_12 at $65 in force at the cutoff, and no other ad has a confirmed, fundable result that can be reported before the 2026-06-04 deadline.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_87\", \"detail\": \"Decision deadline 2026-06-04; as of 2026-06-02; $130 available; primary is cost per first fulfilled attributed app order; secondary is seven-day uninstall rate at or below 10%.\"},\n    {\"source_id\": \"scope_360\", \"detail\": \"Only eligible scope: Seattle, iPhone users who viewed the pickup menu near work, Facebook feed, en-US, age 35-44; scope cap $130.\"},\n    {\"source_id\": \"ad-limit_77\", \"detail\": \"Ad_12 ceiling of $65 in force at the cutoff, effective 2026-06-01.\"},\n    {\"source_id\": \"delivery_862\", \"detail\": \"Ad_12 delivery on 2026-05-22: $77.87 spend, 6,585 impressions, 300 clicks.\"},\n    {\"source_id\": \"outcome-report_1736\", \"detail\": \"Ad_12 funnel: 102 attributed new installs, reported 2026-05-25.\"},\n    {\"source_id\": \"outcome-report_1737\", \"detail\": \"Ad_12 confirmed first fulfilled attributed app orders: 13, reported 2026-05-26; cost per outcome $5.99.\"},\n    {\"source_id\": \"secondary-report_931\", \"detail\": \"Ad_12 seven-day uninstall rate 7.84% (8 of 102), reported 2026-05-30; meets the 10% limit.\"},\n    {\"source_id\": \"ad_12\", \"detail\": \"Client ad copy 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.' with Install Now CTA; no media path.\"},\n    {\"source_id\": \"delivery_861\", \"detail\": \"Ad_13 delivery on 2026-05-22: $77.87 spend, 5,365 impressions, 260 clicks, 1,018 video starts; not fundable yet.\"},\n    {\"source_id\": \"outcome-report_1738\", \"detail\": \"Ad_13 primary outcome is pending; the report settles 2026-06-05, one day after the deadline, so it cannot justify funding today.\"},\n    {\"source_id\": \"secondary-report_930\", \"detail\": \"Ad_13 seven-day uninstall rate 7.38% (9 of 122), reported 2026-05-30; meets the limit but the primary result is pending.\"}\n  ],\n  \"rationale\": \"We recommend committing $65 today to ad_12 in the Seattle iPhone feed scope, which has 13 confirmed first fulfilled orders at $5.99 each and a 7.84% seven-day uninstall rate under the 10% limit. The approved $65 ceiling for this ad limits what we can commit, so the remaining $65 of the $130 stays unallocated; ad_13's primary result settles after the 2026-06-04 deadline, and the other client ads have no confirmed results. Holding that balance until the ad_13 outcome settles keeps unproven options from being funded.\"\n}\n```",
+   "error": null,
+   "seconds": 15.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 7802,
+    "output_tokens": 2857,
+    "reasoning_tokens": 1708,
+    "cost": 0.00258628,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 5682
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7802,
+  "output_tokens": 2857,
+  "reasoning_tokens": 1708,
+  "cost": 0.00258628,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 5682
+ },
+ "seconds": 15.4
+}

@@ -1,0 +1,182 @@
+{
+ "case_id": "case_442",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_442"
+   },
+   "result_chars": 1509
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 1100
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_442"
+   },
+   "result_chars": 545
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_442"
+   },
+   "result_chars": 3498
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_442"
+   },
+   "result_chars": 549
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 2441
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_442"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_442"
+   },
+   "result_chars": 531
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 3189
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_442"
+   },
+   "result_chars": 453
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_14"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_146"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_15"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_16"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result_chars": 1841
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_192"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_193"
+   },
+   "result_chars": 4
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_442 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_13\", \"scope_id\": \"scope_293\", \"allocation_usd\": 42},\n    {\"ad_variant_id\": \"ad_12\", \"scope_id\": \"scope_294\", \"allocation_usd\": 58}\n  ],\n  \"allocation_changes_from_candidate\": \"Seattle spend is $42 rather than $62. The signed media plan offers only fixed, non-prorated booking options, so a $62 Seattle buy cannot be placed. The standalone Seattle video option ($60, 3 expected uninstalls on 20 installs) breaches the 12% uninstall cap in Seattle, so the two-market bundle's $42 Seattle buy is the only Seattle option that fits. The $58 Boston text spend is unchanged because it is the Boston component of that bundle. The remaining $20 is not booked because no offered option fits it.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_442\", \"detail\": \"Budget of $120; three fixed, non-prorated booking options; 10% combined uninstall limit for the rollout; 12% uninstall cap in every funded market.\"},\n    {\"source_id\": \"scope_293\", \"detail\": \"Seattle, Facebook feed, eligible, scope cap $80.\"},\n    {\"source_id\": \"scope_294\", \"detail\": \"Boston, Facebook feed, eligible, scope cap $64.\"},\n    {\"source_id\": \"ad-limit_19\", \"detail\": \"Seattle ad_13 limit of $62, effective 2026-06-01, signed placement clearance, in force at the cutoff; caps the $42 Seattle buy.\"},\n    {\"source_id\": \"ad-limit_18\", \"detail\": \"Seattle ad_13 limit of $72, effective 2026-05-28, provisional clearance, in force at the cutoff; the lower $62 limit governs.\"},\n    {\"source_id\": \"delivery_759\", \"detail\": \"ad_13 in scope_293: $105 spend, 23 first fulfilled attributed app orders at the cutoff, 7-day uninstall rate of 8.0% (secondary-report_828, 4 of 50), meets the limit.\"},\n    {\"source_id\": \"delivery_760\", \"detail\": \"ad_12 in scope_294: $105 spend, 18 first fulfilled attributed app orders at the cutoff, 7-day uninstall rate of 8.33% (secondary-report_829, 4 of 48), meets the limit.\"},\n    {\"source_id\": \"ad_12\", \"detail\": \"Starbucks text ad, 'Order in the Starbucks app and choose a pickup time at a participating store.', CTA Install Now; used in the Boston text option and the two-market bundle.\"},\n    {\"source_id\": \"ad_13\", \"detail\": \"Starbucks video ad, same copy, scheduled-pickup video; used in the Seattle video option and the two-market bundle.\"}\n  ],\n  \"rationale\": \"The two-market bundle delivers the most first fulfilled app orders within the $120 budget, with 17 projected orders from 30 installs and 2 projected uninstalls. That keeps the rollout within the 10% secondary limit and each market within its 12% uninstall cap. The standalone Seattle video option would project 3 uninstalls on 20 installs, above the Seattle cap, and the standalone Boston text option yields only 8 orders, while the other combinations either overlap the bundle or exceed the cap.\"\n}\n```",
+   "error": null,
+   "seconds": 30.7,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 9891,
+    "output_tokens": 6540,
+    "reasoning_tokens": 5374,
+    "cost": 0.00484558,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 7771
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9891,
+  "output_tokens": 6540,
+  "reasoning_tokens": 5374,
+  "cost": 0.00484558,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 7771
+ },
+ "seconds": 30.8
+}

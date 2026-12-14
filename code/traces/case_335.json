@@ -1,0 +1,166 @@
+{
+ "case_id": "case_335",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_335"
+   },
+   "result_chars": 612
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 701
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_335"
+   },
+   "result_chars": 603
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_335"
+   },
+   "result_chars": 2341
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_335"
+   },
+   "result_chars": 1212
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 3315
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_335"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_335"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_335"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_153"
+   },
+   "result_chars": 7915
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_32"
+   },
+   "result_chars": 4873
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_33"
+   },
+   "result_chars": 7915
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_34"
+   },
+   "result_chars": 1400
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_35"
+   },
+   "result_chars": 4873
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_36"
+   },
+   "result_chars": 7915
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_335 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_34\", \"scope_id\": \"scope_853\", \"allocation_usd\": 75}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_335\", \"detail\": \"Decision question on retained eligible Stack Leatherette orders, cutoff 2026-05-14, deadline 2026-05-16, budget 150 USD, secondary limit return rate at or below 10%\"},\n    {\"source_id\": \"scope_853\", \"detail\": \"Delhi NCR, eligible, scope cap 150 USD; only scope with a fundable ad\"},\n    {\"source_id\": \"scope_852\", \"detail\": \"Mumbai, eligible, scope cap 150 USD; ad_33 is not fundable because of its capacity limit\"},\n    {\"source_id\": \"ad_34\", \"detail\": \"Client campaign ad in Delhi NCR: 6.89 USD cost per retained eligible order (77 outcomes), 7.14% return rate (35 of 490), fundable\"},\n    {\"source_id\": \"ad_33\", \"detail\": \"Client campaign ad in Mumbai: 4.46 USD cost per retained eligible order and 5.71% return rate meet the targets, but it is not fundable\"},\n    {\"source_id\": \"ad-limit_285\", \"detail\": \"Ad ad_34 in scope_853 capped at 75 USD (approved local backup capacity), in force at cutoff, effective 2026-05-13\"},\n    {\"source_id\": \"ad-limit_283\", \"detail\": \"Ad ad_33 in scope_852 capped at 0 USD, remaining capacity 0, in force at cutoff, availability local and not transferable\"},\n    {\"source_id\": \"ad-limit_284\", \"detail\": \"Next release for ad_33 in scope_852 at 150 USD, effective 2026-05-17, not in force at cutoff, so not used\"},\n    {\"source_id\": \"ad-limit_282\", \"detail\": \"Earlier provisional 150 USD limit for ad_33 in scope_852, superseded by ad-limit_283 at cutoff\"},\n    {\"source_id\": \"delivery_1620\", \"detail\": \"ad_34 delivery in scope_853 on 2026-02-21, 530.74 USD spend\"},\n    {\"source_id\": \"delivery_1619\", \"detail\": \"ad_33 delivery in scope_852 on 2026-02-21, 530.74 USD spend\"},\n    {\"source_id\": \"outcome-report_3408\", \"detail\": \"ad_34 retained eligible case orders: 77, reported 2026-02-28, before cutoff\"},\n    {\"source_id\": \"outcome-report_3407\", \"detail\": \"ad_34 case orders placed: 490, reported 2026-02-22\"},\n    {\"source_id\": \"secondary-report_1689\", \"detail\": \"ad_34 eligible case return rate: 35 of 490 (7.14%), 7-day window, reported 2026-03-03\"},\n    {\"source_id\": \"outcome-report_3406\", \"detail\": \"ad_33 retained eligible case orders: 119, reported 2026-02-28\"},\n    {\"source_id\": \"secondary-report_1688\", \"detail\": \"ad_33 eligible case return rate: 14 of 245 (5.71%), 7-day window, reported 2026-03-02\"}\n  ],\n  \"rationale\": \"Only one pair can be funded by the cutoff: Delhi NCR with ad_34, which has a confirmed 6.89 USD cost per retained eligible order and a 7.14% return rate, within the 10% limit. Its 75 USD local capacity limit is the binding constraint, so 75 USD of the 150 USD decision budget is allocated and the remaining 75 USD stays unallocated, because Mumbai's ad_33 is capped at 0 USD and the higher limit takes effect only on 2026-05-17, after the cutoff. The 460 USD total and 230 USD testing allowance in the brief are not applied here, since the request sets this decision at 150 USD.\"\n}\n```",
+   "error": null,
+   "seconds": 19.1,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 21704,
+    "output_tokens": 3825,
+    "reasoning_tokens": 2453,
+    "cost": 0.0058506800000000005,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 19584
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 21704,
+  "output_tokens": 3825,
+  "reasoning_tokens": 2453,
+  "cost": 0.0058506800000000005,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 19584
+ },
+ "seconds": 19.1
+}

@@ -1,0 +1,174 @@
+{
+ "case_id": "case_290",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_290"
+   },
+   "result_chars": 640
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 708
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_290"
+   },
+   "result_chars": 601
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_290"
+   },
+   "result_chars": 2396
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_290"
+   },
+   "result_chars": 1222
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 1929
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_290"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_290"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_290"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "result_chars": 2907
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_129"
+   },
+   "result_chars": 2907
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_130"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_183"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_208"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_209"
+   },
+   "result_chars": 2907
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_290 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_128\", \"scope_id\": \"scope_825\", \"allocation_usd\": 80}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_290\", \"detail\": \"Question asks for usable spend on retained orders with a featured Creme Bar before the 2026-05-10 deadline; budget 160 USD, cost per outcome objective, featured_bar_substitution_rate must be 10% or less.\"},\n    {\"source_id\": \"scope_825\", \"detail\": \"US Midwest, Instagram feed, mobile; eligible with a 160 USD scope cap.\"},\n    {\"source_id\": \"scope_824\", \"detail\": \"US Northeast, Instagram feed, tablet; eligible with a 160 USD scope cap, but no funds are available there because of ad-limit_253.\"},\n    {\"source_id\": \"ad-limit_255\", \"detail\": \"Approved local backup capacity of 80 USD for ad_128 in scope_825, effective 2026-05-05 and in force at the cutoff.\"},\n    {\"source_id\": \"ad-limit_253\", \"detail\": \"Updated operations approval sets ad_127 in scope_824 to 0 USD remaining capacity, effective 2026-05-05; availability is local and cannot be transferred.\"},\n    {\"source_id\": \"ad-limit_252\", \"detail\": \"Provisional 160 USD allocation for ad_127 in scope_824 from 2026-04-30, superseded in practice by the 0 USD approval in ad-limit_253.\"},\n    {\"source_id\": \"ad-limit_254\", \"detail\": \"160 USD release for ad_127 in scope_824 effective 2026-05-11; not in force at the cutoff and after the decision deadline, so it cannot be used.\"},\n    {\"source_id\": \"ad_128\", \"detail\": \"Client ad: 'Trying the HERSHEY'S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.' CTA Shop Now, 6s video.\"},\n    {\"source_id\": \"delivery_1583\", \"detail\": \"Delivery on 2026-04-20 for ad_128 in scope_825 with 1,167.48 USD spend.\"},\n    {\"source_id\": \"outcome-report_3331\", \"detail\": \"retained_order_with_featured_creme_bar count 162 for ad_128 in scope_825, reported 2026-04-25; gives 7.21 USD cost per outcome.\"},\n    {\"source_id\": \"outcome-report_3330\", \"detail\": \"featured_bar_order_placed count 1,160 for ad_128 in scope_825, reported 2026-04-21.\"},\n    {\"source_id\": \"secondary-report_1652\", \"detail\": \"featured_bar_substitution_rate 88 of 1,160 (7.59%) over a 3-day window for ad_128 in scope_825, reported 2026-04-24; meets the 10% limit.\"},\n    {\"source_id\": \"ad_127\", \"detail\": \"Client ad in scope_824 with 216 retained featured-bar orders at 5.41 USD each, but not fundable because ad-limit_253 caps spend at 0.\"},\n    {\"source_id\": \"delivery_1582\", \"detail\": \"Delivery on 2026-04-20 for ad_127 in scope_824 with 1,167.48 USD spend.\"},\n    {\"source_id\": \"outcome-report_3329\", \"detail\": \"retained_order_with_featured_creme_bar count 216 for ad_127 in scope_824, reported 2026-04-25.\"},\n    {\"source_id\": \"secondary-report_1651\", \"detail\": \"featured_bar_substitution_rate 27 of 423 (6.38%) for ad_127 in scope_824, reported 2026-04-23; meets the limit.\"}\n  ],\n  \"rationale\": \"The only ad with usable capacity is ad_128 in the Midwest, which delivered retained featured-bar orders at 7.21 USD each with a 7.59% substitution rate, inside the 10% limit. Its local backup cap is 80 USD, so 80 USD of the 160 USD budget can be used before the deadline. The remaining 80 USD cannot be spent because the strongest Northeast ad has 0 USD capacity under the updated approval, and the 160 USD release in the Northeast arrives on 2026-05-11, after the decision deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 17.0,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 17752,
+    "output_tokens": 3348,
+    "reasoning_tokens": 1868,
+    "cost": 0.0048217799999999995,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 15632
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 17752,
+  "output_tokens": 3348,
+  "reasoning_tokens": 1868,
+  "cost": 0.0048217799999999995,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 15632
+ },
+ "seconds": 17.0
+}

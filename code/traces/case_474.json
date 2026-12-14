@@ -1,0 +1,158 @@
+{
+ "case_id": "case_474",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_474"
+   },
+   "result_chars": 666
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 727
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_474"
+   },
+   "result_chars": 608
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_474"
+   },
+   "result_chars": 2992
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_474"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 1475
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_474"
+   },
+   "result_chars": 2490
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_474"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_474"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result_chars": 1429
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_125"
+   },
+   "result_chars": 1429
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_126"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_182"
+   },
+   "result_chars": 1429
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_474 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_182\", \"scope_id\": \"scope_231\", \"allocation_usd\": 155}],\n  \"allocation_changes_from_candidate\": \"none; ad_182 in New York (scope_231) stays at $155, which uses the full scope cap and the full $155 request budget. Its confirmed net value of 6749.68 USD is the highest among the fundable pairs, and its return rate of 7.53% meets the 8.0% limit. No ad-specific limit is in force, so the scope cap and budget are the binding constraints.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_474\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Opening line added to the caption: arm_02 opens with \\\"Check availability for the Coastal Collection open earbuds first.\\\"\"],\n      \"held_fixed\": [\"Audience eligibility\", \"Instagram feed placement\", \"Delivery date 2026-06-03\", \"Media asset\", \"Offer\", \"Original body copy\", \"CTA label \\\"Shop Now\\\"\", \"Total arm spend of 642.32 USD\", \"New York scope_231\"],\n      \"finding\": \"The arm with the added opening line (arm_02, ad_182) returned 6749.68 USD net value and 176 retained eligible orders, against 3725.68 USD and 104 orders for the control (arm_01, ad_123), at the same spend. Its Coastal Collection return rate was 7.53%, up from 6.61% for the control, but it still meets the 8.0% limit, although it sits closer to that limit. This supports applying the opening-line edit in New York and funding ad_182 there, as the plan does.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_474\", \"detail\": \"Question on net contribution from retained Coastal Collection orders, evidence cutoff 2026-06-20, decision deadline 2026-06-23, budget 155 USD, return-rate limit of 8.0%.\"},\n    {\"source_id\": \"scope_231\", \"detail\": \"New York, Instagram feed, eligible, scope cap 155 USD.\"},\n    {\"source_id\": \"scope_232\", \"detail\": \"Massachusetts, eligible 0, so it cannot be funded; ad_124 there is marked scope not eligible.\"},\n    {\"source_id\": \"ad_182\", \"detail\": \"Revised copy with the added opening line, \\\"Check availability for the Coastal Collection open earbuds first.\\\", CTA Shop Now, funded in New York.\"},\n    {\"source_id\": \"ad_123\", \"detail\": \"Control copy, \\\"Looking for the open-ear option? Check availability...\\\", CTA Shop Now, net value 3725.68 USD on 104 orders.\"},\n    {\"source_id\": \"delivery_682\", \"detail\": \"New York delivery for ad_182 on 2026-06-03, spend 642.32 USD, 2737 interactions.\"},\n    {\"source_id\": \"delivery_681\", \"detail\": \"New York delivery for ad_123 on 2026-06-03, spend 642.32 USD, 2443 interactions.\"},\n    {\"source_id\": \"ab-test_474\", \"detail\": \"Completed 2026-06-13; arm_01 (ad_123) and arm_02 (ad_182) ran with equal spend and held-fixed elements except the added opening line.\"},\n    {\"source_id\": \"outcome-report_1420\", \"detail\": \"Retained eligible Coastal Collection orders for ad_182: 176, reported 2026-06-11.\"},\n    {\"source_id\": \"outcome-report_1418\", \"detail\": \"Retained eligible Coastal Collection orders for ad_123: 104, reported 2026-06-11.\"},\n    {\"source_id\": \"secondary-report_778\", \"detail\": \"Coastal Collection return rate for ad_182: 56 of 744 (7.53%), 7-day window, reported 2026-06-14.\"},\n    {\"source_id\": \"secondary-report_777\", \"detail\": \"Coastal Collection return rate for ad_123: 40 of 605 (6.61%), 7-day window, reported 2026-06-14.\"}\n  ],\n  \"rationale\": \"We recommend applying the opening-line edit in New York by funding ad_182 at the full $155 scope cap, since in the completed test it produced 6749.68 USD net value against 3725.68 USD for the control at equal spend, with 176 versus 104 retained orders. Its 7.53% Coastal Collection return rate meets the 8.0% limit, though it sits closer to that limit than the control. The brief mentions a $690 total budget, but the $155 request budget and New York cap are the figures this plan uses, and Massachusetts stays unfunded because its scope is not eligible.\"\n}\n```",
+   "error": null,
+   "seconds": 22.6,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 8842,
+    "output_tokens": 4436,
+    "reasoning_tokens": 2843,
+    "cost": 0.00358378,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 6722
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8842,
+  "output_tokens": 4436,
+  "reasoning_tokens": 2843,
+  "cost": 0.00358378,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 6722
+ },
+ "seconds": 22.6
+}

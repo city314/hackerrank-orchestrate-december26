@@ -1,0 +1,184 @@
+{
+ "case_id": "case_210",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_210"
+   },
+   "result_chars": 838
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 719
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_210"
+   },
+   "result_chars": 619
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_210"
+   },
+   "result_chars": 3403
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_210"
+   },
+   "result_chars": 273
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 2487
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_210"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_210"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_210"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result_chars": 2877
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_137"
+   },
+   "result_chars": 2877
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_138"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_185"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_186"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_206"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_207"
+   },
+   "result_chars": 2877
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_210 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_136\", \"scope_id\": \"scope_427\", \"allocation_usd\": 62}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_136\", \"element\": \"video opening and call to action\", \"proposed_change\": \"Introduce the starter repository and the requirement to run the exercise tests before submitting a review within the first seconds, and show the starter-exercise or sign-up call to action on screen before the closing card.\", \"reference\": \"00:00-00:22\", \"reason\": \"The video explains multi-agent prompts for about 22 seconds before the product first appears at 00:22, while the ad copy promises the starter repository and passing tests. The call to action never appears on screen, and the end card shows only the CURSOR wordmark. The same video file is also used by ad_137 and ad_207, so the change would apply to both.\", \"source_id\": \"ad_136\"}\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_210\", \"detail\": \"Question asks what to commit now; evidence cutoff 2026-10-06; decision deadline 2026-10-09; budget USD 125; cost-per-outcome objective with first_exercise_test_failure_rate at or below 12.0%.\"},\n    {\"source_id\": \"campaign_29\", \"detail\": \"Campaign brief: first verified agent-change review in US Northeast and West Coast; USD 660 total budget with up to USD 330 for testing.\"},\n    {\"source_id\": \"scope_427\", \"detail\": \"US Northeast, YouTube in-feed, eligible, no scope-level cap; the only eligible scope.\"},\n    {\"source_id\": \"scope_428\", \"detail\": \"US West Coast, not eligible; excluded from funding.\"},\n    {\"source_id\": \"ad_136\", \"detail\": \"Funded ad in scope_427; 55 qualifying outcomes at USD 12.69 per outcome; 10.47% failure rate, within the 12.0% limit.\"},\n    {\"source_id\": \"outcome-report_1974\", \"detail\": \"Confirmed first submitted review of a passing agent change for ad_136 in scope_427, reported 2026-09-29: 55 outcomes.\"},\n    {\"source_id\": \"outcome-report_1973\", \"detail\": \"Starter review opened for ad_136 in scope_427, reported 2026-09-26: 430 opens.\"},\n    {\"source_id\": \"secondary-report_1034\", \"detail\": \"First exercise test failure rate for ad_136 in scope_427: 45 of 430 (3-day window), reported 2026-09-28.\"},\n    {\"source_id\": \"delivery_965\", \"detail\": \"Ad_136 delivery on 2026-09-24 in scope_427: 41,566 impressions and USD 698.05 spend.\"},\n    {\"source_id\": \"ad-limit_90\", \"detail\": \"Ad_136 ceiling of USD 62.00 in scope_427, effective and in force from 2026-10-05; sets the allocation.\"},\n    {\"source_id\": \"ad_135\", \"detail\": \"Scope_427 result is pending: the outcome report settles 2026-10-10, after the decision deadline, so it cannot justify funding or a follow-up test.\"},\n    {\"source_id\": \"outcome-report_1975\", \"detail\": \"Settlement pending for ad_135 in scope_427; reported 2026-10-03, settles 2026-10-10, count not yet available.\"},\n    {\"source_id\": \"delivery_964\", \"detail\": \"Ad_135 delivery on 2026-09-24 in scope_427: USD 587.85 spend, not yet linked to a settled outcome count.\"},\n    {\"source_id\": \"delivery_966\", \"detail\": \"Ad_135 delivery in scope_428 on 2026-09-15; scope not eligible, so no funding.\"}\n  ],\n  \"rationale\": \"We commit $62 to ad_136 in the US Northeast scope, the only eligible scope with a confirmed review result that meets the 12.0% failure limit, at USD 12.69 per first verified review. The remaining $63 stays unallocated because the West Coast scope is not eligible and ad_135's result settles on 2026-10-10, after the decision deadline. The condition for a follow-up test on ad_135 is not met because its current cohort is pending, not a settled count of zero, so no test is recommended now.\"\n}\n```",
+   "error": null,
+   "seconds": 19.3,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 10275,
+    "output_tokens": 3731,
+    "reasoning_tokens": 2275,
+    "cost": 0.00351788,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 8155
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_29: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 10275,
+  "output_tokens": 3731,
+  "reasoning_tokens": 2275,
+  "cost": 0.00351788,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 8155
+ },
+ "seconds": 19.4
+}

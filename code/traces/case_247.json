@@ -1,0 +1,161 @@
+{
+ "case_id": "case_247",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_247"
+   },
+   "result_chars": 1030
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result_chars": 698
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_247"
+   },
+   "result_chars": 602
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_247"
+   },
+   "result_chars": 3083
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_247"
+   },
+   "result_chars": 1138
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result_chars": 1473
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_247"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_247"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_247"
+   },
+   "result_chars": 455
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result_chars": 1200
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_132"
+   },
+   "result_chars": 1640
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_133"
+   },
+   "result_chars": 1200
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_134"
+   },
+   "result_chars": 1640
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_184"
+   },
+   "result_chars": 1200
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_247 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_132\", \"scope_id\": \"scope_451\", \"allocation_usd\": 107}],\n  \"allocation_changes_from_candidate\": \"The starting plan split the budget into $53 on ad_131 and $67 on ad_132. $67 is not a signed booking amount, and the question allows only one complete block at its signed price, so I reserved the single $107 block for ad_132 (ad-limit_733, which states it is an indivisible $107 booking with no partial placement). The $53 block for ad_131 (ad-limit_731) is not booked because it cannot be combined with the $107 block within the $120 budget. The remaining $13 stays unallocated.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_247\", \"detail\": \"Question asks for one signed Texas block to maximize verified first sandbox campaigns, with a 10% maximum first-publish failure rate and a $120 budget.\"},\n    {\"source_id\": \"campaign_28\", \"detail\": \"Campaign goal is first verified sandbox publishes from eligible Texas and New York organizations, with a USD 510 total budget.\"},\n    {\"source_id\": \"scope_451\", \"detail\": \"Texas LinkedIn feed scope, eligible, with a scope cap of $120.\"},\n    {\"source_id\": \"scope_452\", \"detail\": \"Sydney scope is not eligible and cannot be funded.\"},\n    {\"source_id\": \"ad-limit_733\", \"detail\": \"Signed indivisible $107 booking for ad_132 in scope_451, effective 2026-08-26, in force at cutoff, includes capacity.\"},\n    {\"source_id\": \"ad-limit_731\", \"detail\": \"Signed indivisible $53 booking for ad_131 in scope_451, effective 2026-08-26, in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_732\", \"detail\": \"Provisional $59 quote for ad_131, marked as superseded by the signed quote, so not used.\"},\n    {\"source_id\": \"delivery_1001\", \"detail\": \"ad_132 historical delivery on 2026-08-12 with $590.1 spend.\"},\n    {\"source_id\": \"delivery_1000\", \"detail\": \"ad_131 historical delivery on 2026-08-12 with $590.1 spend.\"},\n    {\"source_id\": \"outcome-report_2058\", \"detail\": \"ad_132 verified first sandbox campaign published: 98 outcomes, reported 2026-08-20.\"},\n    {\"source_id\": \"outcome-report_2056\", \"detail\": \"ad_131 verified first sandbox campaign published: 140 outcomes, reported 2026-08-20.\"},\n    {\"source_id\": \"outcome-report_2057\", \"detail\": \"ad_132 sandbox campaign draft created: 426 drafts, reported 2026-08-17.\"},\n    {\"source_id\": \"secondary-report_1070\", \"detail\": \"ad_132 first sandbox publish failure rate 7.04% (30 of 426), within the 10% limit, reported 2026-08-19.\"},\n    {\"source_id\": \"secondary-report_1069\", \"detail\": \"ad_131 first sandbox publish failure rate 7.92% (16 of 202), within the 10% limit, reported 2026-08-19.\"},\n    {\"source_id\": \"outcome-report_2059\", \"detail\": \"Report published after the 2026-08-27 cutoff, so it was not used.\"}\n  ],\n  \"rationale\": \"Reserving the single $107 signed block for ad_132 in the Texas scope gives the best projected return under the question's formula, because that ad's verified first-publish outcomes are high relative to its historical spend. Its settled failure rate of 7.04% is within the 10% limit, and the booking fits within both the $120 budget and the scope cap. The $53 block on ad_131 is also within the failure limit at 7.92%, but it projects fewer verified publishes for this decision.\"\n}\n```",
+   "error": null,
+   "seconds": 18.3,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 9372,
+    "output_tokens": 3720,
+    "reasoning_tokens": 2406,
+    "cost": 0.0033317800000000003,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 7252
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_28: unknown id",
+  "dropped evidence ref outcome-report_2059: after cutoff"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9372,
+  "output_tokens": 3720,
+  "reasoning_tokens": 2406,
+  "cost": 0.0033317800000000003,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 7252
+ },
+ "seconds": 18.3
+}

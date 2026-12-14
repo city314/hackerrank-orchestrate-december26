@@ -1,0 +1,206 @@
+{
+ "case_id": "case_429",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_429"
+   },
+   "result_chars": 1121
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result_chars": 712
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_429"
+   },
+   "result_chars": 618
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_429"
+   },
+   "result_chars": 3460
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_429"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result_chars": 3163
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_429"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_429"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result_chars": 4479
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_429"
+   },
+   "result_chars": 281
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_107"
+   },
+   "result_chars": 4681
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_108"
+   },
+   "result_chars": 4030
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_109"
+   },
+   "result_chars": 1699
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_110"
+   },
+   "result_chars": 1888
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_111"
+   },
+   "result_chars": 4681
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_112"
+   },
+   "result_chars": 4030
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_177"
+   },
+   "result_chars": 4681
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_178"
+   },
+   "result_chars": 4681
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_191"
+   },
+   "result_chars": 4681
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_204"
+   },
+   "result_chars": 4030
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_205"
+   },
+   "result_chars": 4681
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_429 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [],\n  \"allocation_changes_from_candidate\": \"none. Neither ad clears the first-attempt floor in scope_548: ad_107 reached 93% (secondary-report_2524) and ad_108 reached 92% (secondary-report_2525), both below the 94% limit, so no budget is released. The $140 stays unallocated.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_177\",\n      \"element\": \"ad copy first line\",\n      \"proposed_change\": \"Lead with 'Open the assigned Payment Link in test mode before starting checkout.' in the Share a Payment Link video ads, as ad_177 already does.\",\n      \"reference\": \"Open the assigned Payment Link in test mode before starting checkout.\",\n      \"reason\": \"The current ad_107 and ad_108 copy does not tell merchants to open their assigned link first, and both ads fall short of the 94% first-attempt routing requirement. ad_177 has no delivery or measurement results yet, so it cannot be funded until it has confirmed results that clear the routing requirement.\",\n      \"source_id\": \"ad_177\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_429\", \"detail\": \"Budget of $140.00 with a first-attempt assigned test-link share requirement of at least 94%, and a zero live-mode misroute requirement assessed separately.\"},\n    {\"source_id\": \"scope_548\", \"detail\": \"Eligible US Eastern Facebook feed scope with a $140.00 scope cap, where both ads were evaluated.\"},\n    {\"source_id\": \"scope_549\", \"detail\": \"São Paulo scope is not eligible, so ad_107's $3.43 result there cannot be funded.\"},\n    {\"source_id\": \"ad_107\", \"detail\": \"Confirmed first-attempt share of 93% in scope_548 (below 94%), with 115 first completed assigned test-mode checkouts at $4.17 each.\"},\n    {\"source_id\": \"ad_108\", \"detail\": \"Confirmed first-attempt share of 92% in scope_548 (below 94%), with 85 first completed assigned test-mode checkouts at $5.65 each.\"},\n    {\"source_id\": \"delivery_1148\", \"detail\": \"ad_107 delivery in scope_548 on 2026-10-07 with $479.85 spend.\"},\n    {\"source_id\": \"delivery_1149\", \"detail\": \"ad_108 delivery in scope_548 on 2026-10-07 with $479.85 spend.\"},\n    {\"source_id\": \"outcome-report_2395\", \"detail\": \"ad_107 in scope_548 has 115 first completed assigned test-mode checkouts, reported 2026-10-15.\"},\n    {\"source_id\": \"outcome-report_2397\", \"detail\": \"ad_108 in scope_548 has 85 first completed assigned test-mode checkouts, reported 2026-10-15.\"},\n    {\"source_id\": \"secondary-report_2524\", \"detail\": \"ad_107 in scope_548: 93 of 100 first attempts used the assigned test link, reported 2026-10-22.\"},\n    {\"source_id\": \"secondary-report_2525\", \"detail\": \"ad_108 in scope_548: 92 of 100 first attempts used the assigned test link, reported 2026-10-22.\"},\n    {\"source_id\": \"secondary-report_1217\", \"detail\": \"ad_107 in scope_548 had 0 live-mode misroutes out of 318 checkouts over 3 days, reported 2026-10-15.\"},\n    {\"source_id\": \"secondary-report_1218\", \"detail\": \"ad_108 in scope_548 had 0 live-mode misroutes out of 435 checkouts over 3 days, reported 2026-10-15.\"},\n    {\"source_id\": \"ad_177\", \"detail\": \"Client Stripe ad with the copy line 'Open the assigned Payment Link in test mode before starting checkout.' and no delivery or measurement results yet.\"}\n  ],\n  \"rationale\": \"Neither client ad meets the 94% first-attempt routing requirement in the eligible US Eastern scope: ad_107 reached 93% and ad_108 reached 92%. Because the first-attempt floor is a separate safety check that both ads fail, no budget can be released, and the full $140 remains unallocated. Both ads did record zero live-mode misroutes, but that does not offset the missed first-attempt floor.\"\n}\n```",
+   "error": null,
+   "seconds": 16.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 27506,
+    "output_tokens": 3329,
+    "reasoning_tokens": 1860,
+    "cost": 0.00676308,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 25386
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 27506,
+  "output_tokens": 3329,
+  "reasoning_tokens": 1860,
+  "cost": 0.00676308,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 25386
+ },
+ "seconds": 16.9
+}

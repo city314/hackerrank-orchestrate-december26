@@ -1,0 +1,185 @@
+{
+ "case_id": "case_418",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_418"
+   },
+   "result_chars": 705
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result_chars": 658
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_418"
+   },
+   "result_chars": 602
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_418"
+   },
+   "result_chars": 2639
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_418"
+   },
+   "result_chars": 273
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result_chars": 1706
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_418"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_418"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_418"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_167"
+   },
+   "result_chars": 2454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_188"
+   },
+   "result_chars": 2454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "result_chars": 2454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_72"
+   },
+   "result_chars": 2343
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_73"
+   },
+   "result_chars": 2343
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_74"
+   },
+   "result_chars": 2454
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_418 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_72\", \"scope_id\": \"scope_542\", \"allocation_usd\": 150}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_418\", \"detail\": \"Question asks whether to commit the last $150 today to verified eligible in-store purchases, with at least 8 confirmed outcomes required before funding an unproven option and invalid_campaign_code_rate at or below 10%.\"},\n    {\"source_id\": \"scope_542\", \"detail\": \"Parbhani, eligible, no scope cap below $150 (max_spend_usd 150); Google Display mobile, iOS, en-IN, ages 35-44.\"},\n    {\"source_id\": \"scope_543\", \"detail\": \"Nashik, eligible, max_spend_usd 150; Google Display mobile, Android, en-IN, ages 35-44.\"},\n    {\"source_id\": \"ad_72\", \"ad_source campaign: 'Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.' Spend $71.84 at $3.78 per verified purchase on delivery_1139.\"},\n    {\"source_id\": \"ad_71\", \"ad_source campaign: 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' Spend $71.84 at $7.18 per verified purchase on delivery_1140.\"},\n    {\"source_id\": \"delivery_1139\", \"detail\": \"ad_72 delivery on 2026-05-08: 12,936 impressions, 316 clicks, 360 interactions, $71.84 spend.\"},\n    {\"source_id\": \"delivery_1140\", \"detail\": \"ad_71 delivery on 2026-05-08: 17,901 impressions, 522 clicks, 635 interactions, $71.84 spend.\"},\n    {\"source_id\": \"outcome-report_2377\", \"detail\": \"ad_72 verified_eligible_in_store_purchase: 19 final unique qualifying outcomes after reconciliation, reported 2026-05-19; supersedes the earlier pending report outcome-report_2376.\"},\n    {\"source_id\": \"outcome-report_2376\", \"detail\": \"ad_72 earlier verified_eligible_in_store_purchase report, reported 2026-05-16, settles 2026-05-18, qualification review open; superseded by outcome-report_2377.\"},\n    {\"source_id\": \"outcome-report_2375\", \"detail\": \"ad_71 verified_eligible_in_store_purchase: 10 outcomes, reported 2026-05-11, no reconciliation note.\"},\n    {\"source_id\": \"outcome-report_2373\", \"detail\": \"ad_72 parlour_directions_tap funnel count 119, reported 2026-05-09.\"},\n    {\"source_id\": \"outcome-report_2374\", \"detail\": \"ad_71 parlour_directions_tap funnel count 113, reported 2026-05-11.\"},\n    {\"source_id\": \"secondary-report_1208\", \"detail\": \"ad_72 invalid_campaign_code_rate 9 of 119 (7.56%), 3-day window, reported 2026-05-12; within the 10% limit.\"},\n    {\"source_id\": \"secondary-report_1209\", \"detail\": \"ad_71 invalid_campaign_code_rate 9 of 113 (7.96%), 3-day window, reported 2026-05-11; within the 10% limit.\"},\n    {\"source_id\": \"ad-limit_109\", \"detail\": \"ad_71 in scope_543 capped at $75 from 2026-05-18, in force at cutoff.\"}\n  ],\n  \"rationale\": \"Yes, commit the last $150 today to ad_72 in the Parbhani scope (scope_542). It has 19 confirmed verified in-store purchases at $3.78 each in the final reconciled report of 2026-05-19, and its invalid campaign code rate of 7.56% is within the 10% limit. ad_71 in Nashik also clears the 8-outcome threshold, but it costs $7.18 per purchase and is capped at $75 by its ad limit, so it stays unfunded for now. The efficiency result rests on one delivery, so the client should check whether ad_72 holds its cost per purchase as spend rises.\"\n}\n```",
+   "error": null,
+   "seconds": 21.6,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12527,
+    "output_tokens": 4460,
+    "reasoning_tokens": 3008,
+    "cost": 0.0043327800000000005,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10407
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "message": "Write the campaign plan for case_418 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_72\", \"scope_id\": \"scope_542\", \"allocation_usd\": 150}],\n  \"allocation_changes_from_candidate\": \"none. The allocation keeps the full $150 on ad_72 in scope_542. This ad has 19 confirmed verified in-store purchases in the final reconciled report (outcome-report_2377, reported 2026-05-19), a confirmed cost per outcome of $3.78, and a 7.56% invalid campaign code rate (secondary-report_1208), which is under the 10% limit. No ad-specific limit applies to ad_72, and the $150 equals the scope_542 cap and the remaining budget. ad_71 in scope_543 is the next option, but its cost per outcome is $7.18 and its $75 ceiling (ad-limit_109) is lower than the $150 available for ad_72.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"element\": \"address line in the image\",\n      \"proposed_change\": \"Keep the current creative for this commitment. Before the next weekend promotion, check that the Parbhani address line (VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401) is legible at mobile size, and consider a larger address line in any new version.\",\n      \"reference\": \"83% vertical position\",\n      \"reason\": \"The address is small relative to the frame and the visit is the step that leads to a verified purchase. The copy line 'Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.' also points to scoops and treats, which the image does not show. Any change should be tested as a new variant rather than changing this live ad in the middle of funding.\",\n      \"source_id\": \"ad_72\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_418\", \"detail\": \"Question: commit the last $150 today for receipt-verified eligible in-store purchases, with at least 8 confirmed outcomes required before funding an unproven option; evidence cutoff 2026-05-19, decision deadline 2026-05-21.\"},\n    {\"source_id\": \"campaign_16\", \"detail\": \"Brief: Amul parlour visits in Parbhani and Nashik; primary metric is cost per verified in-store purchase; testing allowance up to $220 of the total.\"},\n    {\"source_id\": \"scope_542\", \"detail\": \"Parbhani, Google Display, eligible, scope cap $150.\"},\n    {\"source_id\": \"scope_543\", \"detail\": \"Nashik, Google Display, eligible, scope cap $150.\"},\n    {\"source_id\": \"delivery_1139\", \"detail\": \"ad_72 in scope_542: $71.84 spend, 316 clicks, delivered 2026-05-08.\"},\n    {\"source_id\": \"delivery_1140\", \"detail\": \"ad_71 in scope_543: $71.84 spend, 522 clicks, delivered 2026-05-08.\"},\n    {\"source_id\": \"outcome-report_2377\", \"detail\": \"ad_72 scope_542: 19 final unique verified eligible in-store purchases after reconciliation, reported 2026-05-19.\"},\n    {\"source_id\": \"outcome-report_2376\", \"detail\": \"ad_72 scope_542: earlier verified-purchase report reported 2026-05-16, settling 2026-05-18 with qualification review open. Superseded by outcome-report_2377.\"},\n    {\"source_id\": \"outcome-report_2375\", \"detail\": \"ad_71 scope_543: 10 verified eligible in-store purchases, reported 2026-05-11.\"},\n    {\"source_id\": \"secondary-report_1208\", \"detail\": \"ad_72 scope_542: invalid campaign code rate 9 of 119 (7.56%), 3-day window, within the 10% limit.\"},\n    {\"source_id\": \"secondary-report_1209\", \"detail\": \"ad_71 scope_543: invalid campaign code rate 9 of 113 (7.96%), within the 10% limit.\"},\n    {\"source_id\": \"ad-limit_109\", \"detail\": \"Ceiling of $75 on ad_71 in scope_543, effective 2026-05-18 and in force at the cutoff. Does not apply to ad_72.\"},\n    {\"source_id\": \"ad_72\", \"detail\": \"Parbhani parlour ad: copy 'Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.'; image headline 'AMUL PARLOUR NOW OPEN AT' with address at 83% vertical position.\"}\n  ],\n  \"rationale\": \"Committing the last $150 to ad_72 in the Parbhani scope meets your goal: it has 19 confirmed verified in-store purchases, which is well above the 8-outcome threshold, at a confirmed cost of $3.78 per outcome. Its 7.56% invalid campaign code rate is within your 10% limit, and the full $150 fits within the scope cap and budget. Since the cost per outcome comes from the $71.84 already spent, watch the next delivery days for any rise in cost per outcome before the 2026-05-21 decision deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 21.3,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12527,
+    "output_tokens": 4322,
+    "reasoning_tokens": 2585,
+    "cost": 0.0024148900000000003,
+    "cache_read_input_tokens": 11849,
+    "cache_creation_input_tokens": 676
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_16: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 2,
+  "input_tokens": 25054,
+  "output_tokens": 8782,
+  "reasoning_tokens": 5593,
+  "cost": 0.006747670000000001,
+  "cache_read_input_tokens": 13967,
+  "cache_creation_input_tokens": 11083
+ },
+ "seconds": 43.0
+}

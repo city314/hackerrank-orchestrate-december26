@@ -1,0 +1,168 @@
+{
+ "case_id": "case_374",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_374"
+   },
+   "result_chars": 1058
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 701
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_374"
+   },
+   "result_chars": 554
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_374"
+   },
+   "result_chars": 3465
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_374"
+   },
+   "result_chars": 549
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 3315
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_374"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_374"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_374"
+   },
+   "result_chars": 454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_153"
+   },
+   "result_chars": 7915
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_32"
+   },
+   "result_chars": 4873
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_33"
+   },
+   "result_chars": 7915
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_34"
+   },
+   "result_chars": 1400
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_35"
+   },
+   "result_chars": 4873
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_36"
+   },
+   "result_chars": 7915
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_374 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_33\", \"scope_id\": \"scope_305\", \"allocation_usd\": 88},\n    {\"ad_variant_id\": \"ad_34\", \"scope_id\": \"scope_306\", \"allocation_usd\": 82}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The Mumbai allocation uses the $88 limit from the signed placement clearance (ad-limit_37, effective 2026-05-12), which replaces the provisional $98 clearance (ad-limit_36).\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_153\",\n      \"element\": \"carousel image 1, headline area\",\n      \"proposed_change\": \"Add a short line naming the compatible iPhone models once they are confirmed, so the compatibility-led copy is backed by the visuals.\",\n      \"reference\": \"image 1 of 8, headline at 14% from top\",\n      \"reason\": \"None of the eight carousel frames states phone-model compatibility, so the copy 'Check your iPhone model before choosing a Stack Leatherette color' would not be reinforced by the creative.\",\n      \"source_id\": \"ad_153\"\n    },\n    {\n      \"ad_variant_id\": \"ad_153\",\n      \"element\": \"copy line 1 and landing page\",\n      \"proposed_change\": \"Confirm the landing page has a phone-model selector that matches the 'Check your iPhone model' promise before the test starts.\",\n      \"reference\": \"ad_153 copy line 1\",\n      \"reason\": \"The ad has no CTA, so the click path must deliver the model check that the first line promises.\",\n      \"source_id\": \"ad_153\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"current copy: 'Find the Stack Leatherette case for your phone model and pick the colour that suits you.' (ad_33)\",\n        \"compatibility-led copy: 'Check your iPhone model before choosing a Stack Leatherette color.' followed by the same colour line (ad_153)\"\n      ],\n      \"varied\": [\"lead sentence: compatibility check added before the colour line\"],\n      \"held_fixed\": [\n        \"eight-image carousel (same media path in both arms)\",\n        \"Mumbai scope_305, Facebook feed, iOS, en-IN, 18+\",\n        \"audience of shoppers with compatible iPhones\",\n        \"no CTA in either arm\",\n        \"delivery window and budget per arm\"\n      ],\n      \"decision_rule\": \"Move the Mumbai copy to the compatibility-led version only if it has a lower cost per retained eligible Stack case order than the current copy and its eligible case return rate is at or below 10%. Otherwise keep the current copy.\",\n      \"estimated_cost_usd\": 56,\n      \"cost_basis\": \"2 arms x $20 minimum media + $16 one-time setup = $56. The balance after rollout is $37, which is $19 short.\",\n      \"fits_deadline\": false,\n      \"timing_basis\": \"No test start date is given. Taking 2026-05-15 as day zero, the earliest read would be about 2026-05-22, based on the 7 days between the delivery date (2026-05-02) and the outcome report (2026-05-09) in this campaign. That is after the 2026-05-15 decision deadline.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_374\", \"detail\": \"Decision budget USD 207; evidence cutoff 2026-05-13; decision deadline 2026-05-15; primary metric cost per retained eligible Stack case order; secondary limit eligible case return rate at or below 10%.\"},\n    {\"source_id\": \"campaign_07\", \"detail\": \"Brief lists a total of USD 460 with a testing allowance of USD 230; this decision is limited to USD 207.\"},\n    {\"source_id\": \"scope_305\", \"detail\": \"Mumbai, eligible, scope cap USD 106.\"},\n    {\"source_id\": \"scope_306\", \"detail\": \"Delhi NCR, eligible, scope cap USD 82, no ad-specific limit.\"},\n    {\"source_id\": \"ad-limit_37\", \"detail\": \"Signed clearance, effective 2026-05-12, caps ad_33 in scope_305 at USD 88; in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_36\", \"detail\": \"Provisional clearance of USD 98 effective 2026-05-08, superseded by the signed USD 88 clearance.\"},\n    {\"source_id\": \"delivery_777\", \"detail\": \"ad_33 in Mumbai, delivered 2026-05-02, USD 100 spent.\"},\n    {\"source_id\": \"delivery_778\", \"detail\": \"ad_34 in Delhi NCR, delivered 2026-05-02, USD 100 spent.\"},\n    {\"source_id\": \"delivery_779\", \"detail\": \"ad_34 in Mumbai, delivered 2026-05-02, USD 100 spent.\"},\n    {\"source_id\": \"outcome-report_1553\", \"detail\": \"ad_33 in Mumbai: 20 retained eligible Stack case orders, reported 2026-05-09.\"},\n    {\"source_id\": \"secondary-report_846\", \"detail\": \"ad_33 in Mumbai: eligible case return rate 3 of 47 (6.38%), reported 2026-05-09.\"},\n    {\"source_id\": \"outcome-report_1555\", \"detail\": \"ad_34 in Delhi NCR: 14 retained eligible Stack case orders, reported 2026-05-09.\"},\n    {\"source_id\": \"secondary-report_847\", \"detail\": \"ad_34 in Delhi NCR: eligible case return rate 3 of 44 (6.82%), reported 2026-05-09.\"},\n    {\"source_id\": \"outcome-report_1557\", \"detail\": \"ad_34 in Mumbai: 27 retained eligible Stack case orders, reported 2026-05-09; not funded because the return rate fails the limit.\"},\n    {\"source_id\": \"secondary-report_848\", \"detail\": \"ad_34 in Mumbai: eligible case return rate 7 of 55 (12.73%), above the 10% limit.\"},\n    {\"source_id\": \"ad_153\", \"detail\": \"Campaign ad with the compatibility-led copy 'Check your iPhone model before choosing a Stack Leatherette color'; no performance results yet.\"},\n    {\"source_id\": \"ad_33\", \"detail\": \"Campaign ad with the current copy 'Find the Stack Leatherette case for your phone model...' and the eight-image carousel; funded in Mumbai.\"}\n  ],\n  \"rationale\": \"The plan funds Mumbai ad_33 at $88, the signed limit, and Delhi NCR ad_34 at its $82 scope cap, the two pairs with confirmed retained-order results and return rates within 10%, leaving $37 of the $207 budget. That balance is $19 short of the $56 needed for a two-arm compatibility test, so the Mumbai test cannot be funded without reducing rollout, and its first read would arrive around 22 May, after the 15 May decision deadline. The compatibility question should be tested in the next cycle, once the budget covers the test and the landing page and creative support the compatibility claim.\"\n}\n```",
+   "error": null,
+   "seconds": 41.8,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 22104,
+    "output_tokens": 9233,
+    "reasoning_tokens": 6818,
+    "cost": 0.008634679999999999,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 19984
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_07: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 22104,
+  "output_tokens": 9233,
+  "reasoning_tokens": 6818,
+  "cost": 0.008634679999999999,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 19984
+ },
+ "seconds": 41.9
+}

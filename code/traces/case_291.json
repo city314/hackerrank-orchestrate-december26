@@ -1,0 +1,176 @@
+{
+ "case_id": "case_291",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_291"
+   },
+   "result_chars": 1254
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 708
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_291"
+   },
+   "result_chars": 599
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_291"
+   },
+   "result_chars": 3040
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_291"
+   },
+   "result_chars": 892
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 1929
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_291"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_291"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_291"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "result_chars": 2907
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_129"
+   },
+   "result_chars": 2907
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_130"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_183"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_208"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_209"
+   },
+   "result_chars": 2907
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_291 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_128\", \"scope_id\": \"scope_475\", \"allocation_usd\": 160}],\n  \"allocation_changes_from_candidate\": \"none. The reservation for ad_128 in scope_475 matches the signed terms in ad-limit_763 and gives the higher projected net value of the two options, so the budget is reserved for it in full.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_291\", \"detail\": \"Budget $160, net value objective, incentive $0.65 per order, featured-bar substitution limit at most 10%, evidence cutoff 2026-05-07.\"},\n    {\"source_id\": \"scope_475\", \"detail\": \"US Northeast, YouTube in-feed, eligible, scope cap $160.\"},\n    {\"source_id\": \"scope_476\", \"detail\": \"Toronto scope, not eligible, so excluded from funding.\"},\n    {\"source_id\": \"ad-limit_763\", \"detail\": \"ad_128 limit of $160 under signed full-booking finance terms, $7.55 contribution per qualifying order before incentive, in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_761\", \"detail\": \"ad_127 limit of $160 under signed full-booking finance terms, $5.20 contribution per qualifying order before incentive, in force at cutoff.\"},\n    {\"source_id\": \"delivery_1038\", \"detail\": \"ad_128 in scope_475: $1,059.52 spend, 76,454 impressions, delivered 2026-04-23.\"},\n    {\"source_id\": \"outcome-report_2144\", \"detail\": \"ad_128 in scope_475: 737 featured Creme Bar orders placed, reported 2026-04-27.\"},\n    {\"source_id\": \"outcome-report_2145\", \"detail\": \"ad_128 in scope_475: 242 retained orders with a featured Creme Bar, reported 2026-05-01.\"},\n    {\"source_id\": \"secondary-report_1107\", \"detail\": \"ad_128 in scope_475: featured-bar substitution rate 7.46% (55 of 737), 3-day window, reported 2026-04-29, meets the 10% limit.\"},\n    {\"source_id\": \"delivery_1037\", \"detail\": \"ad_127 in scope_475: $1,059.52 spend, 92,760 impressions, delivered 2026-04-23.\"},\n    {\"source_id\": \"outcome-report_2143\", \"detail\": \"ad_127 in scope_475: 308 retained orders with a featured Creme Bar, reported 2026-05-01.\"},\n    {\"source_id\": \"secondary-report_1106\", \"detail\": \"ad_127 in scope_475: featured-bar substitution rate 7.69% (75 of 975), 3-day window, reported 2026-04-29, meets the 10% limit.\"},\n    {\"source_id\": \"outcome-report_2146\", \"detail\": \"Reported after the cutoff for ad_127, so it was not used to support any funding decision.\"}\n  ],\n  \"rationale\": \"Reserving the ad_128 placement in the eligible Northeast scope for the full $160 gives the stronger projected net value of the two signed options, because its higher contribution per order more than offsets its smaller projected order count after the $0.65 incentive. Its settled featured-bar substitution rate of 7.46% is under the 10% limit, so the reservation protects the secondary requirement. The whole $160 is used, and the ad_127 reservation is not taken because it projects lower net value.\"\n}\n```",
+   "error": null,
+   "seconds": 21.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 18054,
+    "output_tokens": 4543,
+    "reasoning_tokens": 3371,
+    "cost": 0.005479680000000001,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 15934
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref outcome-report_2146: after cutoff"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 18054,
+  "output_tokens": 4543,
+  "reasoning_tokens": 3371,
+  "cost": 0.005479680000000001,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 15934
+ },
+ "seconds": 21.5
+}

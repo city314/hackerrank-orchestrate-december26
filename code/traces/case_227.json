@@ -1,0 +1,158 @@
+{
+ "case_id": "case_227",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_227"
+   },
+   "result_chars": 729
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 727
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_227"
+   },
+   "result_chars": 300
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_227"
+   },
+   "result_chars": 2452
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_227"
+   },
+   "result_chars": 273
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 1475
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_227"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_227"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_227"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result_chars": 1429
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_125"
+   },
+   "result_chars": 1429
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_126"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_182"
+   },
+   "result_chars": 1429
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_227 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_124\", \"scope_id\": \"scope_435\", \"allocation_usd\": 77}],\n  \"allocation_changes_from_candidate\": \"none. The ad limit ad-limit_92, in force at 2026-06-17, caps ad_124 at $77.00, and no other ad has a confirmed primary result before the cutoff.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_227\", \"detail\": \"Evidence cutoff 2026-06-17, decision deadline 2026-06-20, budget $155, success event retained_eligible_coastal_collection_order, return-rate limit 8.0%.\"},\n    {\"source_id\": \"scope_435\", \"detail\": \"Eligible New York Instagram feed scope with a $155.00 scope cap.\"},\n    {\"source_id\": \"ad-limit_92\", \"detail\": \"ad_124 ceiling of $77.00 effective 2026-06-16, in force at the cutoff, with no remaining capacity figure published.\"},\n    {\"source_id\": \"outcome-report_1999\", \"detail\": \"ad_124 shows 12 confirmed retained eligible Coastal Collection orders, reported 2026-06-14 with no settlement pending.\"},\n    {\"source_id\": \"secondary-report_1045\", \"detail\": \"ad_124 return rate of 6 of 103 orders (5.83%) over 7 days, reported 2026-06-17, within the 8.0% limit.\"},\n    {\"source_id\": \"delivery_976\", \"detail\": \"ad_124 delivered on 2026-06-06 for $94.21 with 7,759 impressions and 234 clicks.\"},\n    {\"source_id\": \"outcome-report_2000\", \"detail\": \"ad_123 retained-order result is pending; it settles on 2026-06-21, after the cutoff, so it cannot justify funding.\"},\n    {\"source_id\": \"secondary-report_1044\", \"detail\": \"ad_123 return rate of 6 of 108 orders (5.56%) is within the limit, but its primary result is not yet confirmed.\"},\n    {\"source_id\": \"delivery_975\", \"detail\": \"ad_123 delivered on 2026-06-06 for $94.21 with 7,673 impressions and 291 clicks.\"}\n  ],\n  \"rationale\": \"Only $77 of the $155 can be committed today: ad_124 in New York is the single pair with at least 10 confirmed retained orders (12) and a 5.83% return rate under the 8% limit, and its $77 ceiling is set by the ad limit in force. The remaining $78 should stay unallocated because ad_123's retained-order result does not settle until 2026-06-21, after the 2026-06-20 deadline, and no other ad has evidence to justify funding.\"\n}\n```",
+   "error": null,
+   "seconds": 15.7,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 7554,
+    "output_tokens": 2959,
+    "reasoning_tokens": 2026,
+    "cost": 0.0025876799999999998,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 5434
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7554,
+  "output_tokens": 2959,
+  "reasoning_tokens": 2026,
+  "cost": 0.0025876799999999998,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 5434
+ },
+ "seconds": 15.7
+}

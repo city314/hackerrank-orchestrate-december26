@@ -1,0 +1,158 @@
+{
+ "case_id": "case_44",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_44"
+   },
+   "result_chars": 934
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 830
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_44"
+   },
+   "result_chars": 301
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_44"
+   },
+   "result_chars": 2294
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_44"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 1652
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_44"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_44"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_44"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_159"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result_chars": 4993
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_52"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_53"
+   },
+   "result_chars": 4993
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_44 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_50\", \"scope_id\": \"scope_1380\", \"allocation_usd\": 125}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_44\", \"detail\": \"Signed contribution terms effective 2026-12-15, in force at the 2026-12-16 cutoff: $22 per qualifying unit for ad_50 and $25 for ad_51, net of returns and offer credits. Service limit is late_gift_delivery_rate at or below 8.0%.\"},\n    {\"source_id\": \"scope_1380\", \"detail\": \"Eligible US Northeast Instagram feed scope, scope cap $125, which equals the $125 block.\"},\n    {\"source_id\": \"delivery_2374\", \"detail\": \"ad_50 delivery on 2026-12-02, $775.10 spend.\"},\n    {\"source_id\": \"delivery_2375\", \"detail\": \"ad_51 delivery on 2026-12-02, $775.10 spend.\"},\n    {\"source_id\": \"outcome-report_4984\", \"detail\": \"ad_50: 200 retained eligible playset orders, reported 2026-12-09, before the cutoff.\"},\n    {\"source_id\": \"outcome-report_4986\", \"detail\": \"ad_51: 160 retained eligible playset orders, reported 2026-12-09, before the cutoff.\"},\n    {\"source_id\": \"secondary-report_2385\", \"detail\": \"ad_50 late gift delivery rate 4.29% (18 of 420), reported 2026-12-05, meets the 8.0% limit.\"},\n    {\"source_id\": \"secondary-report_2386\", \"detail\": \"ad_51 late gift delivery rate 4.84% (24 of 496), reported 2026-12-09, meets the 8.0% limit.\"},\n    {\"source_id\": \"ad_50\", \"detail\": \"Client Cozy Cottage ad; its video shows the Red Roof Cozy Cottage playset and the ad copy asks shoppers to check delivery before ordering.\"}\n  ],\n  \"rationale\": \"Ad_50 should lead the $125 block. It has 200 retained eligible playset orders against 160 for ad_51, and that volume outweighs ad_51's $25 per-unit contribution against ad_50's $22, so ad_50 yields the higher net contribution. Both ads meet the 8.0% late-delivery limit, with ad_50 at 4.29%, and the full $125 fits within the scope cap, so the whole block goes to ad_50.\"\n}\n```",
+   "error": null,
+   "seconds": 14.7,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 13972,
+    "output_tokens": 2747,
+    "reasoning_tokens": 1878,
+    "cost": 0.0041677,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 13970
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13972,
+  "output_tokens": 2747,
+  "reasoning_tokens": 1878,
+  "cost": 0.0041677,
+  "cache_read_input_tokens": 0,
+  "cache_creation_input_tokens": 13970
+ },
+ "seconds": 14.7
+}

@@ -1,0 +1,184 @@
+{
+ "case_id": "case_232",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_232"
+   },
+   "result_chars": 809
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result_chars": 697
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_232"
+   },
+   "result_chars": 607
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_232"
+   },
+   "result_chars": 3386
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_232"
+   },
+   "result_chars": 273
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result_chars": 2701
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_232"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_232"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result_chars": 1529
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_232"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result_chars": 2065
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result_chars": 2072
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_103"
+   },
+   "result_chars": 6440
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_104"
+   },
+   "result_chars": 6440
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result_chars": 1453
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_106"
+   },
+   "result_chars": 5459
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_175"
+   },
+   "result_chars": 2072
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_176"
+   },
+   "result_chars": 2072
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_232 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_101\", \"scope_id\": \"scope_440\", \"allocation_usd\": 67}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_102\", \"element\": \"headline spelling\", \"proposed_change\": \"Before ad_102 runs again, make the flavour name consistent: use one spelling across the headline and the annotation, and match the product name to the official menu (\\\"tea'ramisu Da Hong Pao\\\" versus \\\"tiramisu Base\\\").\", \"reference\": \"headline \\\"tea'ramisu Da Hong Pao Milk tea with Cap\\\" versus annotation \\\"tiramisu Base\\\"\", \"reason\": \"The product name is spelled two ways on the same image, which could weaken trust and cause review problems. This should be fixed before any follow-up creative is compared with ad_102.\", \"source_id\": \"ad_102\"}\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_232\", \"detail\": \"Decision deadline 2026-07-24; evidence cutoff 2026-07-22; budget USD 135; primary cost per fulfilled featured tiramisu drink order; secondary paid pickup cancellation rate at or below 8.0%.\"},\n    {\"source_id\": \"scope_440\", \"detail\": \"Los Angeles, eligible, scope cap USD 135.\"},\n    {\"source_id\": \"scope_441\", \"detail\": \"Orange County, not eligible, so no funding.\"},\n    {\"source_id\": \"ad_101\", \"detail\": \"Funded in scope_440: primary confirmed at 10.01 USD per outcome from 48 qualifying outcomes; secondary cancellation rate 5.94% (12 of 202), meets the 8.0% limit.\"},\n    {\"source_id\": \"ad_102\", \"detail\": \"In scope_440 the primary is pending. The fulfilled-order report outcome-report_2018 settles 2026-07-25, after the cutoff and the decision deadline, so the count is not yet settled and no follow-up test is triggered.\"},\n    {\"source_id\": \"delivery_984\", \"detail\": \"ad_101 in scope_440 delivered on 2026-07-11 at USD 480.52 spend and 46,793 impressions.\"},\n    {\"source_id\": \"delivery_983\", \"detail\": \"ad_102 in scope_440 delivered on 2026-07-11 at USD 404.64 spend and 33,851 impressions.\"},\n    {\"source_id\": \"outcome-report_2017\", \"detail\": \"Fulfilled paid featured tiramisu drink orders for ad_101 in scope_440: 48, reported 2026-07-14.\"},\n    {\"source_id\": \"outcome-report_2018\", \"detail\": \"Fulfilled paid featured tiramisu drink orders for ad_102 in scope_440: pending, settles 2026-07-25, qualification review still open.\"},\n    {\"source_id\": \"outcome-report_2022\", \"detail\": \"Dashboard display count of 0 for ad_102, a placeholder; the signed qualifying outcome report controls the decision.\"},\n    {\"source_id\": \"outcome-report_2019\", \"detail\": \"Published after the cutoff for ad_102, so it cannot support a funding decision.\"},\n    {\"source_id\": \"secondary-report_1053\", \"detail\": \"ad_101 paid pickup cancellation rate of 5.94% (12 of 202), reported 2026-07-14, meets the 8.0% limit.\"},\n    {\"source_id\": \"secondary-report_1052\", \"detail\": \"ad_102 paid pickup cancellation rate of 5.56% (11 of 198), reported 2026-07-15, meets the 8.0% limit.\"},\n    {\"source_id\": \"ad-limit_93\", \"detail\": \"ad_101 in scope_440 has a USD 67.00 approved ceiling in force at the cutoff, effective 2026-07-21.\"}\n  ],\n  \"rationale\": \"We recommend committing USD 67 to ad_101 in Los Angeles, the approved ceiling for that delivery line, which has a confirmed cost of USD 10.01 per fulfilled featured tiramisu drink order and a cancellation rate of 5.94%, within the 8.0% limit. The remaining USD 68 stays unallocated because ad_102 in Los Angeles cannot be funded until its fulfilled-order count settles on 2026-07-25, after the 2026-07-24 deadline, and the Orange County scope is not eligible. Because that count is still pending rather than settled at zero, we do not recommend a follow-up creative test for ad_102 now; we should revisit it once the report settles.\"\n}\n```",
+   "error": null,
+   "seconds": 20.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 19858,
+    "output_tokens": 4058,
+    "reasoning_tokens": 2500,
+    "cost": 0.005597980000000001,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 17738
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref outcome-report_2019: after cutoff"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 19858,
+  "output_tokens": 4058,
+  "reasoning_tokens": 2500,
+  "cost": 0.005597980000000001,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 17738
+ },
+ "seconds": 20.2
+}

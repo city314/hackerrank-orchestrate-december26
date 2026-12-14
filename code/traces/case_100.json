@@ -1,0 +1,196 @@
+{
+ "case_id": "case_100",
+ "source": "model_repaired",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_100"
+   },
+   "result_chars": 914
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 708
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_100"
+   },
+   "result_chars": 600
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_100"
+   },
+   "result_chars": 3582
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_100"
+   },
+   "result_chars": 1103
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 1929
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_100"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_100"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_100"
+   },
+   "result_chars": 457
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "result_chars": 3239
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_129"
+   },
+   "result_chars": 3239
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_130"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_183"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_208"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_209"
+   },
+   "result_chars": 3239
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_100 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_127\", \"scope_id\": \"scope_1383\", \"allocation_usd\": 95},\n    {\"ad_variant_id\": \"ad_128\", \"scope_id\": \"scope_1384\", \"allocation_usd\": 65}\n  ],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"element\": \"video opening\",\n      \"proposed_change\": \"Build a separate test cut in which Salted Caramel stays alone on screen for the whole opening before any Affogato shot. Keep the live cut unchanged until the comparison reports.\",\n      \"reference\": \"00:00-00:01\",\n      \"reason\": \"In the current 6-second cut, Salted Caramel is alone only from 00:00 to 00:01, and Affogato appears at 00:01-00:02. This is the element the isolated first-flavor question tests.\",\n      \"source_id\": \"video-segment_603\"\n    },\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"element\": \"flavor naming in the opening\",\n      \"proposed_change\": \"Name the featured flavor on screen within the first second, rather than leaving the opening as an unnamed Hershey's bar.\",\n      \"reference\": \"00:00-00:01\",\n      \"reason\": \"The 15-second cut shows an unnamed Hershey's bar in its first second, and the flavor names appear only in the overlay at 00:11.5. Earlier naming would help viewers connect the product to the featured flavors.\",\n      \"source_id\": \"video-segment_606\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"current 6-second opening: Salted Caramel shown 00:00-00:01, then Affogato from 00:01\",\n        \"isolated first-flavor opening: Salted Caramel alone for the full opening, with Affogato introduced after it\"\n      ],\n      \"varied\": [\"opening shot sequence in the first seconds of the video\"],\n      \"held_fixed\": [\n        \"ad copy line 'Trying the HERSHEY'S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.'\",\n        \"CTA 'Shop Now'\",\n        \"Midwest scope_1384 audience, platform, device and language\",\n        \"facebook_feed placement\",\n        \"video length after the opening\",\n        \"budget\"\n      ],\n      \"decision_rule\": \"Adopt the isolated first-flavor opening for future allocation only if its cost per retained order containing a featured Creme Bar (primary) is lower than the current opening's and its featured_bar_substitution_rate (secondary) stays at or below 10%. Keep the current opening if the primary is not lower or the secondary exceeds 10%.\",\n      \"estimated_cost_usd\": null,\n      \"cost_basis\": null,\n      \"fits_deadline\": null,\n      \"timing_basis\": null\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_100\", \"detail\": \"Question asks for the $160 split across the two approved markets, whether the creative comparison should affect today's spend, and a comparison if it addresses the question. Decision deadline is 2026-05-09.\"},\n    {\"source_id\": \"campaign_27\", \"detail\": \"Brief states a total budget of USD 620 with a testing allowance of up to USD 310. This plan uses the $160 budget in the request.\"},\n    {\"source_id\": \"scope_1383\", \"detail\": \"Eligible US Northeast scope, Facebook feed, mobile iOS, with a scope cap of $160.\"},\n    {\"source_id\": \"scope_1384\", \"detail\": \"Eligible US Midwest scope, Facebook feed, tablet Android, with a scope cap of $160.\"},\n    {\"source_id\": \"ad_127\", \"detail\": \"Fundable in scope_1383. Confirmed substitution rate of 7.98% meets the 10% limit, and 140 retained featured-Creme-Bar orders are confirmed.\"},\n    {\"source_id\": \"ad_128\", \"detail\": \"Fundable in scope_1384. Confirmed substitution rate of 7.62% meets the 10% limit, and 91 retained featured-Creme-Bar orders are confirmed.\"},\n    {\"source_id\": \"ad_129\", \"detail\": \"Not fundable in scope_1383. Its substitution rate of 15.38% exceeds the 10% limit, despite having the lowest cost per retained order.\"},\n    {\"source_id\": \"ad-limit_494\", \"detail\": \"In-force $95 spend limit for ad_127 in scope_1383, effective 2026-05-04. This sets the $95 allocation.\"},\n    {\"source_id\": \"ad-limit_495\", \"detail\": \"In-force $90 spend limit for ad_128 in scope_1384, effective 2026-05-04. The $65 allocation stays within it.\"},\n    {\"source_id\": \"ad-limit_493\", \"detail\": \"Earlier provisional $75 limit for ad_127, superseded by the signed $95 limit effective 2026-05-04.\"},\n    {\"source_id\": \"ad-limit_496\", \"detail\": \"$160 limit for ad_127 effective 2026-05-10, not in force at the 2026-05-05 cutoff. Not used.\"},\n    {\"source_id\": \"outcome-report_4992\", \"detail\": \"Retained_order_with_featured_creme_bar count of 140 for ad_127, reported 2026-04-29.\"},\n    {\"source_id\": \"outcome-report_4994\", \"detail\": \"Retained_order_with_featured_creme_bar count of 91 for ad_128, reported 2026-04-29.\"},\n    {\"source_id\": \"secondary-report_2389\", \"detail\": \"Featured bar substitution rate of 7.98% for ad_127 (65 of 815), 3-day window, reported 2026-04-29.\"},\n    {\"source_id\": \"secondary-report_2390\", \"detail\": \"Featured bar substitution rate of 7.62% for ad_128 (64 of 840), 3-day window, reported 2026-04-27.\"},\n    {\"source_id\": \"delivery_2378\", \"detail\": \"ad_127 delivery on 2026-04-24, spend of $661.71 in scope_1383.\"},\n    {\"source_id\": \"delivery_2379\", \"detail\": \"ad_128 delivery on 2026-04-24, spend of $661.71 in scope_1384.\"},\n    {\"source_id\": \"video-segment_603\", \"detail\": \"ad_128 opening 00:00-00:01 shows Salted Caramel alone with on-screen text 'HERSHEY'S Salted Caramel Creme KING SIZE'.\"},\n    {\"source_id\": \"video-segment_606\", \"detail\": \"ad_127 opening 00:00-00:01 shows a Hershey's bar with no on-screen flavor name.\"}\n  ],\n  \"rationale\": \"Keep the $95 spend in the Northeast for the 15-second video (ad_127) and the $65 in the Midwest for the 6-second video (ad_128). These are the only two ads in the eligible markets with confirmed retained-order results and substitution rates at or below 10%, and both allocations sit inside the spend limits in force on 2026-05-04. The isolated first-flavor comparison is still awaiting approval and has no results, so it should not change today's spend.\"\n}\n```",
+   "error": null,
+   "seconds": 38.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 18779,
+    "output_tokens": 8528,
+    "reasoning_tokens": 6085,
+    "cost": 0.00761718,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 16659
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "message": "Your plan for case_100 failed these hard checks:\n- evidence video-segment_603: reported 2026-05-06 after as_of 2026-05-05\n- evidence video-segment_606: reported 2026-05-06 after as_of 2026-05-05\nHere was your answer:\n```json\n{\"allocations\": [{\"ad_variant_id\": \"ad_127\", \"scope_id\": \"scope_1383\", \"allocation_usd\": 95}, {\"ad_variant_id\": \"ad_128\", \"scope_id\": \"scope_1384\", \"allocation_usd\": 65}], \"allocation_changes_from_candidate\": \"none\", \"creative_recommendations\": [{\"ad_variant_id\": \"ad_128\", \"element\": \"video opening\", \"proposed_change\": \"Build a separate test cut in which Salted Caramel stays alone on screen for the whole opening before any Affogato shot. Keep the live cut unchanged until the comparison reports.\", \"reference\": \"00:00-00:01\", \"reason\": \"In the current 6-second cut, Salted Caramel is alone only from 00:00 to 00:01, and Affogato appears at 00:01-00:02. This is the element the isolated first-flavor question tests.\", \"source_id\": \"video-segment_603\"}, {\"ad_variant_id\": \"ad_127\", \"element\": \"flavor naming in the opening\", \"proposed_change\": \"Name the featured flavor on screen within the first second, rather than leaving the opening as an unnamed Hershey's bar.\", \"reference\": \"00:00-00:01\", \"reason\": \"The 15-second cut shows an unnamed Hershey's bar in its first second, and the flavor names appear only in the overlay at 00:11.5. Earlier naming would help viewers connect the product to the featured flavors.\", \"source_id\": \"video-segment_606\"}], \"comparisons\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current 6-second opening: Salted Caramel shown 00:00-00:01, then Affogato from 00:01\", \"isolated first-flavor opening: Salted Caramel alone for the full opening, with Affogato introduced after it\"], \"varied\": [\"opening shot sequence in the first seconds of the video\"], \"held_fixed\": [\"ad copy line 'Trying the HERSHEY'S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.'\", \"CTA 'Shop Now'\", \"Midwest scope_1384 audience, platform, device and language\", \"facebook_feed placement\", \"video length after the opening\", \"budget\"], \"decision_rule\": \"Adopt the isolated first-flavor opening for future allocation only if its cost per retained order containing a featured Creme Bar (primary) is lower than the current opening's and its featured_bar_substitution_rate (secondary) stays at or below 10%. Keep the current opening if the primary is not lower or the secondary exceeds 10%.\", \"estimated_cost_usd\": null, \"cost_basis\": null, \"fits_deadline\": null, \"timing_basis\": null}], \"evidence_refs\": [{\"source_id\": \"case_100\", \"detail\": \"Question asks for the $160 split across the two approved markets, whether the creative comparison should affect today's spend, and a comparison if it addresses the question. Decision deadline is 2026-05-09.\"}, {\"source_id\": \"campaign_27\", \"detail\": \"Brief states a total budget of USD 620 with a testing allowance of up to USD 310. This plan uses the $160 budget in the request.\"}, {\"source_id\": \"scope_1383\", \"detail\": \"Eligible US Northeast scope, Facebook feed, mobile iOS, with a scope cap of $160.\"}, {\"source_id\": \"scope_1384\", \"detail\": \"Eligible US Midwest scope, Facebook feed, tablet Android, with a scope cap of $160.\"}, {\"source_id\": \"ad_127\", \"detail\": \"Fundable in scope_1383. Confirmed substitution rate of 7.98% meets the 10% limit, and 140 retained featured-Creme-Bar orders are confirmed.\"}, {\"source_id\": \"ad_128\", \"detail\": \"Fundable in scope_1384. Confirmed substitution rate of 7.62% meets the 10% limit, and 91 retained featured-Creme-Bar orders are confirmed.\"}, {\"source_id\": \"ad_129\", \"detail\": \"Not fundable in scope_1383. Its substitution rate of 15.38% exceeds the 10% limit, despite having the lowest cost per retained order.\"}, {\"source_id\": \"ad-limit_494\", \"detail\": \"In-force $95 spend limit for ad_127 in scope_1383, effective 2026-05-04. This sets the $95 allocation.\"}, {\"source_id\": \"ad-limit_495\", \"detail\": \"In-force $90 spend limit for ad_",
+   "text": "```json\n{\"allocations\": [{\"ad_variant_id\": \"ad_127\", \"scope_id\": \"scope_1383\", \"allocation_usd\": 95}, {\"ad_variant_id\": \"ad_128\", \"scope_id\": \"scope_1384\", \"allocation_usd\": 65}], \"allocation_changes_from_candidate\": \"none\", \"creative_recommendations\": [], \"comparisons\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current 6-second opening: Salted Caramel shown first, Affogato introduced from 00:01\", \"isolated first-flavor opening: Salted Caramel alone on screen for the whole opening, with Affogato introduced after it\"], \"varied\": [\"opening shot sequence in the first seconds of the video\"], \"held_fixed\": [\"ad copy line 'Trying the HERSHEY'S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.'\", \"CTA 'Shop Now'\", \"scope_1384 audience, platform, device and language\", \"facebook_feed placement\", \"video length after the opening\", \"budget\"], \"decision_rule\": \"Adopt the isolated first-flavor opening for future allocation only if its cost per retained order containing a featured Creme Bar (primary) is lower than the current opening's and its featured_bar_substitution_rate (secondary) stays at or below 10%. Keep the current opening if the primary is not lower or the secondary exceeds 10%.\"}], \"evidence_refs\": [{\"source_id\": \"case_100\", \"detail\": \"Question asks for the $160 split across the two approved markets, whether the proposed creative comparison should affect today's spend, and a comparison if it addresses the question. Evidence cutoff is 2026-05-05 and decision deadline is 2026-05-09.\"}, {\"source_id\": \"campaign_27\", \"detail\": \"Brief states a total budget of USD 620 with a testing allowance of up to USD 310. This plan uses the $160 budget in the request.\"}, {\"source_id\": \"scope_1383\", \"detail\": \"Eligible US Northeast scope, Facebook feed, mobile iOS, with a scope cap of $160.\"}, {\"source_id\": \"scope_1384\", \"detail\": \"Eligible US Midwest scope, Facebook feed, tablet Android, with a scope cap of $160.\"}, {\"source_id\": \"ad_127\", \"detail\": \"Fundable in scope_1383. Confirmed substitution rate of 7.98% meets the 10% limit, and 140 retained featured-Creme-Bar orders are confirmed.\"}, {\"source_id\": \"ad_128\", \"detail\": \"Fundable in scope_1384. Confirmed substitution rate of 7.62% meets the 10% limit, and 91 retained featured-Creme-Bar orders are confirmed. Its creative description places the Salted Caramel bar in the opening and introduces Affogato from 1000 ms, which is the current opening used as the comparison baseline.\"}, {\"source_id\": \"ad_129\", \"detail\": \"Not fundable in scope_1383. Its substitution rate of 15.38% exceeds the 10% limit, despite having the lowest cost per retained order.\"}, {\"source_id\": \"ad-limit_494\", \"detail\": \"In-force $95 spend limit for ad_127 in scope_1383, effective 2026-05-04. This sets the $95 allocation.\"}, {\"source_id\": \"ad-limit_495\", \"detail\": \"In-force $90 spend limit for ad_128 in scope_1384, effective 2026-05-04. The $65 allocation stays within it.\"}, {\"source_id\": \"ad-limit_493\", \"detail\": \"Earlier $75 limit for ad_127, superseded by the $95 limit effective 2026-05-04. Not used.\"}, {\"source_id\": \"ad-limit_496\", \"detail\": \"$160 limit for ad_127 effective 2026-05-10, not in force at the 2026-05-05 cutoff. Not used.\"}, {\"source_id\": \"outcome-report_4992\", \"detail\": \"Retained_order_with_featured_creme_bar count of 140 for ad_127, reported 2026-04-29.\"}, {\"source_id\": \"outcome-report_4994\", \"detail\": \"Retained_order_with_featured_creme_bar count of 91 for ad_128, reported 2026-04-29.\"}, {\"source_id\": \"secondary-report_2389\", \"detail\": \"Featured bar substitution rate of 7.98% for ad_127 (65 of 815), 3-day window, reported 2026-04-29.\"}, {\"source_id\": \"secondary-report_2390\", \"detail\": \"Featured bar substitution rate of 7.62% for ad_128 (64 of 840), 3-day window, reported 2026-04-27.\"}, {\"source_id\": \"delivery_2378\", \"detail\": \"ad_127 delivery on 2026-04-24, spend of $661.71 in scope_1383.\"}, {\"source_id\": \"delivery_2379\", \"detail\": \"ad_128 delivery on 2026-04-24, spend of $661.71 in scope_1384.\"}], \"rationale\": \"Keep $95 in the Northeast for ad_127 and $65 in the Midwest for ad_128, the only two ads in the eligible markets with confirmed retained-order results and substitution rates at or below 10%. Both allocations sit within the spend limits in force on 2026-05-04 and use the $160 budget in full. The isolated first-flavor opening has no completed results, so it should not change today's spend; run it as a separate comparison in the Midwest market after approval.\"}\n```",
+   "error": null,
+   "seconds": 17.1,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 21173,
+    "output_tokens": 3563,
+    "reasoning_tokens": 1732,
+    "cost": 0.0056134800000000006,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 19053
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_27: unknown id",
+  "dropped evidence ref video-segment_603: after cutoff",
+  "dropped evidence ref video-segment_606: after cutoff",
+  "dropped evidence ref campaign_27: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 2,
+  "input_tokens": 39952,
+  "output_tokens": 12091,
+  "reasoning_tokens": 7817,
+  "cost": 0.013230660000000002,
+  "cache_read_input_tokens": 4236,
+  "cache_creation_input_tokens": 35712
+ },
+ "seconds": 55.5
+}

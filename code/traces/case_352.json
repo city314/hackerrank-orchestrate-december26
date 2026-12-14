@@ -1,0 +1,184 @@
+{
+ "case_id": "case_352",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_352"
+   },
+   "result_chars": 1090
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result_chars": 1101
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_352"
+   },
+   "result_chars": 561
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_352"
+   },
+   "result_chars": 3531
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_352"
+   },
+   "result_chars": 550
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result_chars": 2489
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_352"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_352"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_352"
+   },
+   "result_chars": 454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_151"
+   },
+   "result_chars": 2168
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_152"
+   },
+   "result_chars": 2168
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_196"
+   },
+   "result_chars": 4753
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_197"
+   },
+   "result_chars": 4753
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result_chars": 2168
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "result_chars": 4753
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_30"
+   },
+   "result_chars": 4753
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_31"
+   },
+   "result_chars": 2168
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_352 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_28\", \"scope_id\": \"scope_299\", \"allocation_usd\": 69},\n    {\"ad_variant_id\": \"ad_29\", \"scope_id\": \"scope_300\", \"allocation_usd\": 75}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The signed clearance (ad-limit_28, $69 for ad_28 in Dallas–Fort Worth, effective 2026-03-10) replaces the provisional $106 clearance (ad-limit_27), so $69 is the binding limit for ad_28. The Houston allocation for ad_29 is limited by the $75 scope cap, since no ad-specific limit applies to that pair.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_28\", \"element\": \"legal line\", \"proposed_change\": \"Correct \\\"Terms & rest's apply\\\" to the intended wording (\\\"restrictions\\\") and confirm the wording before the rollout continues.\", \"reference\": \"legal text at 57% vertical position\", \"reason\": \"The image is funded at the Dallas–Fort Worth rollout, and the typo appears in the terms line that qualifies the offer.\", \"source_id\": \"ad_28\"},\n    {\"ad_variant_id\": \"ad_29\", \"element\": \"offer panel legal line\", \"proposed_change\": \"Correct \\\"Terms & rest's apply\\\" to the intended wording (\\\"restrictions\\\") in the video's final panel and confirm it before the Houston placement runs again.\", \"reference\": \"00:06.3-00:11.6\", \"reason\": \"The Houston video is funded, and this window carries the price offer and its terms, where the typo appears alongside the \\\"$25 mo per line for 4 lines\\\" claim.\", \"source_id\": \"ad_29\"}\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Dallas–Fort Worth, ad_28 copy: \\\"Bring four eligible phones and see whether your household qualifies...\\\" (Shop Now)\",\n        \"Dallas–Fort Worth, ad_151 copy: \\\"Check all four devices before you start switching your household.\\\" added above the same text (Shop Now)\"\n      ],\n      \"varied\": [\"Opening line: a device check placed before the offer, so households with fewer than four eligible phones see the requirement before they start a switch\"],\n      \"held_fixed\": [\"Image bring-your-phone-still-1448495016928983.jpg\", \"CTA Shop Now\", \"scope_299 (Dallas–Fort Worth, Facebook feed, mobile, iOS, en-US, 18+)\", \"Equal media per arm\", \"Primary metric cost per household with four distinct lines active and ports complete within seven days\", \"Secondary metric transfer failure rate at or below 10%\"],\n      \"decision_rule\": \"Switch the Dallas–Fort Worth placement to the device-check arm only if its cost per qualifying household is lower than the current arm's at comparable spend and its number transfer failure rate is at or below 10%. Otherwise keep the rollout as funded.\",\n      \"estimated_cost_usd\": 64,\n      \"cost_basis\": \"2 arms x $32 minimum = $64 media; no setup or one-time fees are given in the record. Only $45 remains under the Dallas–Fort Worth scope cap after the $69 rollout allocation ($114 - $69), and ad_28 has no room left under its $69 limit, so the test cannot be funded as specified.\",\n      \"fits_deadline\": false,\n      \"timing_basis\": \"Start 2026-03-11 as day zero. The latest outcome report for a 2026-02-27 delivery arrived on 2026-03-07, eight days after delivery start, so the earliest read for this test would be about 2026-03-19, after the 2026-03-15 decision deadline.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_352\", \"detail\": \"Budget $215; objective cost per outcome; success event four distinct lines active and ports complete; secondary limit transfer failure rate at or below 10%; cutoff 2026-03-11; decision deadline 2026-03-15.\"},\n    {\"source_id\": \"scope_299\", \"detail\": \"Dallas–Fort Worth, eligible; scope cap $114; $69 allocated to ad_28, leaving $45.\"},\n    {\"source_id\": \"scope_300\", \"detail\": \"Houston, eligible; scope cap $75; fully allocated to ad_29.\"},\n    {\"source_id\": \"ad-limit_28\", \"detail\": \"ad_28 in scope_299: signed placement clearance, $69 maximum, effective 2026-03-10, in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_27\", \"detail\": \"ad_28 in scope_299: provisional clearance, $106 maximum, effective 2026-03-06; superseded by ad-limit_28.\"},\n    {\"source_id\": \"ad_28\", \"detail\": \"Dallas–Fort Worth: 26 four-line outcomes on $93 spend; cost per outcome $3.58 (confirmed); transfer failure 4/53 = 7.55% (meets limit); delivery_768.\"},\n    {\"source_id\": \"outcome-report_1535\", \"detail\": \"ad_28 Dallas–Fort Worth: four_distinct_lines_active_and_ports_complete count 26, reported 2026-03-07.\"},\n    {\"source_id\": \"secondary-report_837\", \"detail\": \"ad_28 Dallas–Fort Worth: number_transfer_failure_rate 4/53, 8-day window, reported 2026-03-07.\"},\n    {\"source_id\": \"ad_29\", \"detail\": \"Houston: 21 four-line outcomes on $93 spend; cost per outcome $4.43 (confirmed); transfer failure 4/51 = 7.84% (meets limit); delivery_769.\"},\n    {\"source_id\": \"outcome-report_1537\", \"detail\": \"ad_29 Houston: four_distinct_lines_active_and_ports_complete count 21, reported 2026-03-07.\"},\n    {\"source_id\": \"secondary-report_838\", \"detail\": \"ad_29 Houston: number_transfer_failure_rate 4/51, 8-day window, reported 2026-03-07.\"},\n    {\"source_id\": \"ad_29 (scope_299)\", \"detail\": \"Dallas–Fort Worth: transfer failure 8/61 = 13.11% fails the 10% limit (secondary-report_839, delivery_770); not fundable.\"},\n    {\"source_id\": \"ad_151\", \"detail\": \"Client ad whose opening line \\\"Check all four devices before you start switching your household.\\\" is the single added element in the proposed test.\"}\n  ],\n  \"rationale\": \"We recommend funding the two rollout placements: ad_28 in Dallas–Fort Worth at $69, which is the signed limit in force at the cutoff, and ad_29 in Houston at its $75 scope cap, for $144 in total with $71 unallocated. The proposed Dallas–Fort Worth device-check test would need two arms of at least $32 each ($64), which the remaining balance covers, but only $45 is left under that scope's cap and results could not arrive before the 2026-03-15 decision deadline, so we do not recommend funding it now. The ad_29 variant in Dallas–Fort Worth exceeds the 10% transfer-failure limit at 13.11%, so it stays unfunded.\"\n}\n```",
+   "error": null,
+   "seconds": 47.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 18826,
+    "output_tokens": 10376,
+    "reasoning_tokens": 7886,
+    "cost": 0.008550579999999999,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 16706
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref ad_29 (scope_299): unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 18826,
+  "output_tokens": 10376,
+  "reasoning_tokens": 7886,
+  "cost": 0.008550579999999999,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 16706
+ },
+ "seconds": 47.9
+}

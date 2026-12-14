@@ -1,0 +1,166 @@
+{
+ "case_id": "case_332",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_332"
+   },
+   "result_chars": 1069
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result_chars": 708
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_332"
+   },
+   "result_chars": 616
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_332"
+   },
+   "result_chars": 2332
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_332"
+   },
+   "result_chars": 1099
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result_chars": 1869
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_332"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_332"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_332"
+   },
+   "result_chars": 455
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_157"
+   },
+   "result_chars": 1266
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_158"
+   },
+   "result_chars": 1266
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result_chars": 1266
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "result_chars": 1310
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_48"
+   },
+   "result_chars": 1310
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_49"
+   },
+   "result_chars": 1266
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_332 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_46\", \"scope_id\": \"scope_1411\", \"allocation_usd\": 70},\n    {\"ad_variant_id\": \"ad_47\", \"scope_id\": \"scope_1412\", \"allocation_usd\": 35}\n  ],\n  \"allocation_changes_from_candidate\": \"Total reduced from $120 to $105. The shared cap for ad_46 and ad_47 combined was $128 from 2026-08-12, and the $105 cap effective 2026-08-18 supersedes it. The $120 total would exceed the $105 cap, so ad_47 is cut from $50 to $35 while ad_46 keeps its $70 limit (ad-limit_546, in force from 2026-08-18). The $15 difference is left unallocated.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_47\", \"element\": \"ad copy\", \"proposed_change\": \"Name the audience in the first sentence, for example: 'Data center planners comparing power and rack requirements: size your next AI deployment with the NVIDIA DGX guide.'\", \"reference\": \"\\\"Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\\\"\", \"reason\": \"The image has no text, logos or people, so the copy is the only place the audience can be stated. The copy currently says 'your infrastructure team', which is broader than the scope audience of data center planners comparing power and rack requirements.\", \"source_id\": \"ad_47\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current ad_47 copy: 'Sizing your next AI deployment? Download the NVIDIA DGX guide...for your infrastructure team.'\", \"ad_47 copy with the audience named explicitly in the opening line\"], \"varied\": [\"audience wording in the ad copy\"], \"held_fixed\": [\"ai-factory-roi image\", \"Download CTA\", \"scope_1412 (West Coast, Facebook feed, mobile Android)\", \"daily budget and objective\", \"unique confirmed AI factory guide download as the qualifying outcome\"], \"decision_rule\": \"Switch the sizing guide ad to the audience-explicit copy if it achieves a lower cost per unique confirmed download than the current $6.45 and its failed guide delivery rate stays at or below 8%. Keep the current copy if it does not beat $6.45 or if it breaks the 8% limit. Treat results as directional until the test has enough confirmed downloads to compare the two arms.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_332\", \"detail\": \"Client question as of 2026-08-19: $120 left, shared cap for ad_46 and ad_47 of $105 effective 2026-08-18 (superseding $128 from 2026-08-12), primary metric unique confirmed AI factory guide downloads, secondary failed_guide_delivery_rate <= 8%.\"},\n    {\"source_id\": \"scope_1411\", \"detail\": \"Northeast, Facebook feed, mobile iOS, eligible, scope cap $120; hosts ad_46.\"},\n    {\"source_id\": \"scope_1412\", \"detail\": \"West Coast, Facebook feed, mobile Android, eligible, scope cap $85; hosts ad_47.\"},\n    {\"source_id\": \"ad-limit_546\", \"detail\": \"ad_46 in scope_1411: $70 limit effective and reported 2026-08-18, in force at cutoff, signed spend clearance.\"},\n    {\"source_id\": \"ad-limit_545\", \"detail\": \"ad_46 in scope_1411: earlier $82 provisional limit effective 2026-08-12, superseded by the 2026-08-18 $70 limit.\"},\n    {\"source_id\": \"ad-limit_548\", \"detail\": \"ad_46 in scope_1411: $120 limit effective 2026-08-23, not in force at cutoff, not used.\"},\n    {\"source_id\": \"ad-limit_547\", \"detail\": \"ad_47 in scope_1412: $50 limit effective and reported 2026-08-18, in force at cutoff.\"},\n    {\"source_id\": \"delivery_2416\", \"detail\": \"ad_46 in scope_1411: delivered 2026-05-27, $464.12 spend, 24,978 impressions, 496 clicks.\"},\n    {\"source_id\": \"delivery_2417\", \"detail\": \"ad_47 in scope_1412: delivered 2026-05-27, $464.12 spend, 37,797 impressions, 1,050 clicks.\"},\n    {\"source_id\": \"outcome-report_5068\", \"detail\": \"ad_46 unique confirmed AI factory guide downloads: 96, reported 2026-05-30; cost per download $4.83.\"},\n    {\"source_id\": \"outcome-report_5070\", \"detail\": \"ad_47 unique confirmed AI factory guide downloads: 72, reported 2026-05-30; cost per download $6.45.\"},\n    {\"source_id\": \"secondary-report_2427\", \"detail\": \"ad_46 failed_guide_delivery_rate 3.03% (4 of 132), reported 2026-05-30, meets the <= 8% limit.\"},\n    {\"source_id\": \"secondary-report_2428\", \"detail\": \"ad_47 failed_guide_delivery_rate 5.26% (20 of 380), reported 2026-06-01, meets the <= 8% limit.\"},\n    {\"source_id\": \"ad_46\", \"detail\": \"Copy 'Planning an AI factory? Read the NVIDIA DGX guide...', CTA Learn more, ai-factory-build image.\"},\n    {\"source_id\": \"ad_47\", \"detail\": \"Copy 'Sizing your next AI deployment? Download the NVIDIA DGX guide... for your infrastructure team.', CTA Download, ai-factory-roi image with no text or people.\"}\n  ],\n  \"rationale\": \"Allocating $70 to ad_46 and $35 to ad_47 keeps total spend within the $105 shared cap and uses the more efficient ad first, at $4.83 per unique confirmed download against $6.45, with both secondary failure rates under the 8% limit. The remaining $15 stays unallocated because the shared cap does not allow more. The proposed copy test checks whether naming the data center planner audience in the sizing guide ad lowers the cost per confirmed download without breaking the delivery limit.\"\n}\n```",
+   "error": null,
+   "seconds": 25.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 9367,
+    "output_tokens": 5785,
+    "reasoning_tokens": 3653,
+    "cost": 0.004363280000000001,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 7247
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9367,
+  "output_tokens": 5785,
+  "reasoning_tokens": 3653,
+  "cost": 0.004363280000000001,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 7247
+ },
+ "seconds": 26.0
+}

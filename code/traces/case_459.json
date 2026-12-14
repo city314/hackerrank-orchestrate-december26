@@ -1,0 +1,182 @@
+{
+ "case_id": "case_459",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_459"
+   },
+   "result_chars": 747
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 1025
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_459"
+   },
+   "result_chars": 829
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_459"
+   },
+   "result_chars": 3794
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_459"
+   },
+   "result_chars": 1241
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 2509
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_459"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_459"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_459"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_149"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_150"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_210"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_211"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_26"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_27"
+   },
+   "result_chars": 2267
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_459 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_24\", \"scope_id\": \"scope_1306\", \"allocation_usd\": 110.0}],\n  \"allocation_changes_from_candidate\": \"none. The provisional accelerated quote in ad-limit_700 is replaced by the approved slot quote in ad-limit_701, and the $110 scope cap remains the binding limit for the US general guide.\",\n  \"creative_recommendations\": [{\"ad_variant_id\": \"ad_24\", \"element\": \"image headline\", \"proposed_change\": \"Keep the headline unchanged across both test arms, and substantiate or soften the speed claim before the image runs live.\", \"reference\": \"A faster way to tame API sprawl.\", \"reason\": \"The headline is the same in every arm, so it cannot explain a difference between arms. It is a comparative speed claim with no basis shown in the ad.\", \"source_id\": \"ad_24\"}],\n  \"comparisons\": [\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"Current opening: 'Teams building the same API twice?'\", \"New opening: 'Find out who owns each API before your next platform review.'\"], \"varied\": [\"First sentence of the ad copy\"], \"held_fixed\": [\"US general guide PDF (media/postman/api-platform-guide-908447204974668.jpg)\", \"Download CTA\", \"Facebook feed, mobile, iOS, en-US, 18+, scope_1306\", \"Remaining copy and the image headline\"], \"decision_rule\": \"Switch the opening only if, at the readout, the new opening has a lower cost per unique confirmed guide download than the current opening's $5.29 and its failed guide delivery rate is 8% or lower.\", \"estimated_cost_usd\": 28, \"cost_basis\": \"Standard slot at $28 total for both arms, with no other one-time fees quoted\", \"fits_deadline\": false, \"timing_basis\": \"Start Feb 22 (day 0). 30 per arm at 12 per arm per day takes 3 delivery days (Feb 25 at the end of delivery), plus 2 review days gives a result on Feb 27. Even the 24-per-arm minimum (2 delivery days) gives Feb 26, after the Feb 25 deadline.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_459\", \"detail\": \"Decision deadline Feb 25, 2026; budget $140; primary cost per unique confirmed intended guide download; secondary failed guide delivery rate at or below 8%.\"},\n    {\"source_id\": \"scope_1306\", \"detail\": \"Only eligible US scope in this case, with a $110 scope cap.\"},\n    {\"source_id\": \"scope_1305\", \"detail\": \"Not eligible for funding; excluded from the plan.\"},\n    {\"source_id\": \"scope_1307\", \"detail\": \"Canada scope not eligible for funding; ad_25 there shows 24 confirmed downloads but cannot be funded.\"},\n    {\"source_id\": \"ad-limit_700\", \"detail\": \"Provisional accelerated quote of $19 per arm and 28 available per arm, based on a roster that had not been deduplicated; superseded and not used.\"},\n    {\"source_id\": \"ad-limit_701\", \"detail\": \"Approved slot quote effective Feb 21: standard $28 total, 24 minimum per arm, 30 available per arm, 12 per arm per day; accelerated $22 total, 16 minimum per arm but only 13 approved unique users per arm, so it cannot run; start Feb 22 with 2 review days.\"},\n    {\"source_id\": \"ad_24\", \"detail\": \"Current opening 'Teams building the same API twice?' in scope_1306; $110 allocated; delivery_2271 spent $74.04 on 2026-02-11.\"},\n    {\"source_id\": \"outcome-report_4771\", \"detail\": \"ad_24 in scope_1306: 14 unique confirmed intended guide downloads reported Feb 14, giving a cost per outcome of $5.29.\"},\n    {\"source_id\": \"secondary-report_2296\", \"detail\": \"ad_24 in scope_1306: failed guide delivery 2 of 43, or 4.65%, reported Feb 14, meeting the 8% limit.\"},\n    {\"source_id\": \"outcome-report_4773\", \"detail\": \"ad_25 in scope_1306: 10 unique confirmed downloads reported Feb 14, giving a cost per outcome of $7.40.\"},\n    {\"source_id\": \"secondary-report_2297\", \"detail\": \"ad_25 in scope_1306: failed guide delivery 3 of 47, or 6.38%, reported Feb 14, meeting the 8% limit.\"},\n    {\"source_id\": \"ad_149\", \"detail\": \"Source of the proposed new opening line 'Find out who owns each API before your next platform review.'\"}\n  ],\n  \"rationale\": \"Keeping $110 on the US general guide in scope_1306 fits the cost-per-download goal and the 8% failed-delivery limit, and $28 of the remaining budget covers the test slot. A meaningful opening-copy test cannot read out by February 25: the accelerated slot would finish that day but has only 13 approved users per arm against a 16-user minimum, so the standard slot is the only one that runs, with results on February 26 at the earliest and February 27 at 30 per arm. The test is therefore not feasible by the deadline and should be scheduled for after the readout.\"\n}\n```",
+   "error": null,
+   "seconds": 36.8,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 14175,
+    "output_tokens": 7998,
+    "reasoning_tokens": 6203,
+    "cost": 0.0064313799999999996,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 12055
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 14175,
+  "output_tokens": 7998,
+  "reasoning_tokens": 6203,
+  "cost": 0.0064313799999999996,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 12055
+ },
+ "seconds": 36.8
+}

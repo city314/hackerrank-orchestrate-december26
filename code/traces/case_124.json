@@ -1,0 +1,182 @@
+{
+ "case_id": "case_124",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_124"
+   },
+   "result_chars": 818
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result_chars": 680
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_124"
+   },
+   "result_chars": 588
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_124"
+   },
+   "result_chars": 3638
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_124"
+   },
+   "result_chars": 273
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result_chars": 2121
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_124"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_124"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_124"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_113"
+   },
+   "result_chars": 4068
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_114"
+   },
+   "result_chars": 4068
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_115"
+   },
+   "result_chars": 3903
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_116"
+   },
+   "result_chars": 4068
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_179"
+   },
+   "result_chars": 4068
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_180"
+   },
+   "result_chars": 4068
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_198"
+   },
+   "result_chars": 4068
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_199"
+   },
+   "result_chars": 4068
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_124 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_114\", \"scope_id\": \"scope_381\", \"allocation_usd\": 72}],\n  \"allocation_changes_from_candidate\": \"None. The $72 for ad_114 in scope_381 is the largest amount the approved ceiling allows (ad-limit_83, effective 2026-02-03 and in force at the 2026-02-04 cutoff). ad_113 stays unfunded because its final verified-outcome count is zero (outcome-report_1813). The remaining $73 stays unallocated because no other ad in an eligible scope has a confirmed primary result.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_113\", \"element\": \"video ending and call to action\", \"proposed_change\": \"Add a shot that shows the generated project being published and its URL being checked, placed before the end screen, and show a call to action on screen from the start of that shot.\", \"reference\": \"00:09-00:12\", \"reason\": \"The copy says builders should verify the workflow, publish, and check the URL, but the video ends on a schedule view with no publish or URL step. The call to action first appears only at 00:12 on the end screen.\", \"source_id\": \"ad_113\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current ad_113 (shift-app video with copy 'Ready to share your first Lovable project?')\", \"ad_113 with a publish and URL-check shot added before the end screen, with a call to action\"], \"varied\": [\"added publish and URL-check shot before the end screen\", \"call to action shown on screen during that shot\"], \"held_fixed\": [\"ad copy\", \"shift-app opening and prompt sequence\", \"scope_381 targeting and placement\", \"delivery window and spend\"], \"decision_rule\": \"Move ad_113 into funding only if the revised arm reaches a confirmed cost per verified first published project at or below $9.10 (the confirmed ad_114 result) and a confirmed post-publish verification failure rate at or below 10.0 percent in a settled outcome report. Otherwise keep ad_113 unfunded.\", \"fits_deadline\": false, \"timing_basis\": \"Start is taken as 2026-02-04 (day zero). In the prior cohort, delivery started 2026-01-20, the first verified-outcome report came 2026-01-28 (day 8), and the reconciled final report came 2026-02-04 (day 15). An earliest readout on day 8 would be 2026-02-12, after the 2026-02-07 decision deadline.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_124\", \"detail\": \"Client question on the post-launch creative revision for verified first published working projects, with a decision deadline of 2026-02-07 and a 10.0 percent limit on post-publish verification failure rate.\"},\n    {\"source_id\": \"scope_381\", \"detail\": \"US Northeast, LinkedIn mobile feed, eligible, with a scope cap of $145.00.\"},\n    {\"source_id\": \"scope_382\", \"detail\": \"West Coast scope, not eligible for funding.\"},\n    {\"source_id\": \"ad_114\", \"detail\": \"Confirmed primary cost per verified first published project of $9.10 (50 outcomes on $454.85 spend) and confirmed post-publish verification failure rate of 7.48 percent (40 of 535), meeting the 10.0 percent limit.\"},\n    {\"source_id\": \"ad_113\", \"detail\": \"Zero verified outcomes on $383.05 spend in scope_381; primary unavailable; not fundable.\"},\n    {\"source_id\": \"outcome-report_1813\", \"detail\": \"Final reconciled count of 0 verified first published projects for ad_113, reported 2026-02-04 at the cutoff.\"},\n    {\"source_id\": \"outcome-report_1812\", \"detail\": \"Earlier ad_113 outcome report (2026-02-01) still open for qualification review, settling 2026-02-03; superseded by the reconciled count in outcome-report_1813.\"},\n    {\"source_id\": \"outcome-report_1811\", \"detail\": \"Verified first published projects for ad_114: 50, reported 2026-01-28.\"},\n    {\"source_id\": \"secondary-report_963\", \"detail\": \"Post-publish verification failure rate for ad_114: 40 of 535 (7.48 percent), 3-day window, reported 2026-01-27.\"},\n    {\"source_id\": \"ad-limit_83\", \"detail\": \"Ad-level ceiling of $72.00 on ad_114 in scope_381, effective 2026-02-03 and in force at the cutoff.\"},\n    {\"source_id\": \"delivery_894\", \"detail\": \"ad_114 delivery in scope_381 on 2026-01-20, $454.85 spend.\"},\n    {\"source_id\": \"delivery_893\", \"detail\": \"ad_113 delivery in scope_381 on 2026-01-20, $383.05 spend; same creative file and date as ad_114 with different copy.\"}\n  ],\n  \"rationale\": \"Commit $72 to ad_114 in the US Northeast scope now, since it is the only ad with a confirmed cost of $9.10 per verified first published project and a verification failure rate within the 10.0 percent limit, and that spend is within the current ad ceiling. Keep the remaining $73 unallocated because no other eligible ad has a confirmed result. Because the verified count for ad_113 is settled at zero, revise its closing shots and call to action before any new test, but a test started now cannot report before the 2026-02-07 decision deadline, so that decision should cover only the ad_114 commitment.\"\n}\n```",
+   "error": null,
+   "seconds": 35.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 20109,
+    "output_tokens": 7448,
+    "reasoning_tokens": 5591,
+    "cost": 0.00734318,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 17989
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 20109,
+  "output_tokens": 7448,
+  "reasoning_tokens": 5591,
+  "cost": 0.00734318,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 17989
+ },
+ "seconds": 35.9
+}

@@ -1,0 +1,182 @@
+{
+ "case_id": "case_421",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_421"
+   },
+   "result_chars": 703
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 1025
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_421"
+   },
+   "result_chars": 310
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_421"
+   },
+   "result_chars": 2650
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_421"
+   },
+   "result_chars": 273
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 2509
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_421"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_421"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_421"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_149"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_150"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_210"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_211"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_26"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_27"
+   },
+   "result_chars": 2267
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_421 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_24\", \"scope_id\": \"scope_546\", \"allocation_usd\": 140}],\n  \"allocation_changes_from_candidate\": \"none. The plan keeps the full $140 on ad_24 in scope_546. Its confirmed primary result (outcome-report_2388, 20 unique confirmed downloads, final after reconciliation) and its secondary result (secondary-report_1213, failed guide delivery rate 5.83% against the 8.0% limit) both pass, and no ad limit in the record applies to ad_24. ad-limit_110 caps only ad_25, which is less efficient, so the money stays on ad_24.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_24\", \"element\": \"call to action\", \"proposed_change\": \"Make the on-image button match the ad's Download call to action, or confirm the button leads to the same guide download page.\", \"reference\": \"'Read the guide' button at 73.8% of image height\", \"reason\": \"The campaign is measured on completed guide downloads, and the ad and the image currently ask for different actions.\", \"source_id\": \"ad_24\"},\n    {\"ad_variant_id\": \"ad_24\", \"element\": \"headline\", \"proposed_change\": \"Confirm that the speed claim 'A faster way to tame API sprawl.' is supported, or replace it with a claim that is.\", \"reference\": \"Headline at 29.2% of image height\", \"reason\": \"The claim has no stated basis in the ad, so it should be checked before the spend runs.\", \"source_id\": \"ad_24\"}\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_421\", \"detail\": \"Question asks whether the last $140 can be committed today, requires at least 9 confirmed outcomes before funding an unproven option, and sets a failed-delivery limit of 8.0%.\"},\n    {\"source_id\": \"scope_546\", \"detail\": \"US platform leads on Instagram feed (iOS, mobile); eligible, with a scope cap of $140.\"},\n    {\"source_id\": \"delivery_1144\", \"detail\": \"ad_24 delivered on 2026-02-07 with $107.67 spent, 9,596 impressions and 181 clicks.\"},\n    {\"source_id\": \"outcome-report_2388\", \"detail\": \"ad_24 has 20 unique confirmed intended guide downloads, final after reconciliation, reported 2026-02-17.\"},\n    {\"source_id\": \"outcome-report_2387\", \"detail\": \"Earlier ad_24 outcome report that settled 2026-02-17 with qualification review still open; superseded by outcome-report_2388.\"},\n    {\"source_id\": \"secondary-report_1213\", \"detail\": \"ad_24 failed guide delivery rate is 7 of 120 (5.83%), within the 8.0% limit, over a 3-day window reported 2026-02-10.\"},\n    {\"source_id\": \"ad-limit_110\", \"detail\": \"Ceiling of $70 on ad_25 in scope_546, in force from 2026-02-17; does not apply to ad_24.\"},\n    {\"source_id\": \"ad_24\", \"detail\": \"Copy: 'Teams building the same API twice? Download Postman's platform engineering guide...' with a Download CTA; the image carries a 'Read the guide' button at 73.8% of image height and the headline 'A faster way to tame API sprawl.' at 29.2%.\"},\n    {\"source_id\": \"ad_25\", \"detail\": \"FinServ edition in the same scope with 11 confirmed downloads at a primary value of 9.79 USD (outcome-report_2386); less efficient than ad_24, so it receives no funding in this plan.\"}\n  ],\n  \"rationale\": \"Yes, you can commit the last $140 today. ad_24 in the US platform-leads scope has 20 confirmed unique guide downloads at a primary cost of 5.38 USD, clears the 9-outcome threshold, and keeps its failed guide delivery rate at 5.83%, below the 8.0% limit. The full $140 fits within the scope cap and the total budget, and the two creative points above should be checked before the spend runs.\"\n}\n```",
+   "error": null,
+   "seconds": 20.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 13015,
+    "output_tokens": 4039,
+    "reasoning_tokens": 2661,
+    "cost": 0.0042198800000000005,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10895
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13015,
+  "output_tokens": 4039,
+  "reasoning_tokens": 2661,
+  "cost": 0.0042198800000000005,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 10895
+ },
+ "seconds": 20.5
+}

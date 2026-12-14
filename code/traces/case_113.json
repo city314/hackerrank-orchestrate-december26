@@ -1,0 +1,118 @@
+{
+ "case_id": "case_113",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_113"
+   },
+   "result_chars": 1015
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result_chars": 723
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_113"
+   },
+   "result_chars": 569
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_113"
+   },
+   "result_chars": 3559
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_113"
+   },
+   "result_chars": 549
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result_chars": 1435
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_113"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_113"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_113"
+   },
+   "result_chars": 454
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_113 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_58\", \"scope_id\": \"scope_311\", \"allocation_usd\": 45},\n    {\"ad_variant_id\": \"ad_61\", \"scope_id\": \"scope_312\", \"allocation_usd\": 64}\n  ],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"ad_162\", \"ad_163\"],\n      \"varied\": [\"Call to action: 'Schedule a test post' (ad_162) versus 'Learn More' (ad_163)\"],\n      \"held_fixed\": [\n        \"Copy: 'Open the preview and check both publishing destinations. / Schedule a test post / Open on the calendar'\",\n        \"Text only, no image or video\",\n        \"US Eastern (scope_311), workspace_prompt, desktop, web, en-US, 18+, eligible small marketing workspaces\"\n      ],\n      \"decision_rule\": \"Switch the workspace prompt to the arm with the lower cost per first confirmed two-channel cross-post, but only if that arm's two_channel_publication_failure_rate is at or below 12.0%. If neither arm meets 12.0%, or the reports do not show a clear cost difference, keep the current prompt.\",\n      \"estimated_cost_usd\": 56,\n      \"cost_basis\": \"2 arms x $28 = $56; no setup or incentive fees are stated (incentive_cost_usd is null)\",\n      \"fits_deadline\": true,\n      \"timing_basis\": \"Day zero is 2026-04-07, the evidence cutoff, with delivery on that single day, as the rollout did on 2026-03-27. Outcome and secondary reports came three days after delivery (2026-03-27 delivery, reports on 2026-03-30), so results land on 2026-04-10, the decision deadline. It fits, with no slack.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_113\", \"detail\": \"Decision deadline 2026-04-10, evidence cutoff 2026-04-07, budget $174, secondary limit failure rate at or below 12.0%\"},\n    {\"source_id\": \"scope_311\", \"detail\": \"US Eastern, eligible, scope cap $101; $45 rollout allocation leaves $56 for the test slot\"},\n    {\"source_id\": \"scope_312\", \"detail\": \"US Pacific, eligible, scope cap $64; fully used by the rollout\"},\n    {\"source_id\": \"ad-limit_46\", \"detail\": \"Signed placement clearance for ad_58 in US Eastern at $45, effective 2026-04-06, in force at cutoff\"},\n    {\"source_id\": \"ad-limit_45\", \"detail\": \"Provisional $93 limit for ad_58 in US Eastern, superseded by the signed $45 clearance\"},\n    {\"source_id\": \"delivery_786\", \"detail\": \"ad_58 in US Eastern, delivered 2026-03-27, $109 spend, 26 confirmed two-channel cross-posts\"},\n    {\"source_id\": \"delivery_787\", \"detail\": \"ad_61 in US Pacific, delivered 2026-03-27, $109 spend, 20 confirmed two-channel cross-posts\"},\n    {\"source_id\": \"delivery_788\", \"detail\": \"ad_61 in US Eastern, delivered 2026-03-27, failure rate 14.75%, above the 12.0% limit, so not funded\"},\n    {\"source_id\": \"outcome-report_1571\", \"detail\": \"ad_58 US Eastern: 26 confirmed two-channel cross-posts, reported 2026-03-30, cost per outcome $4.19\"},\n    {\"source_id\": \"outcome-report_1573\", \"detail\": \"ad_61 US Pacific: 20 confirmed two-channel cross-posts, reported 2026-03-30, cost per outcome $5.45\"},\n    {\"source_id\": \"secondary-report_855\", \"detail\": \"ad_58 US Eastern: failure rate 9.43% (5 of 53), 3-day window, reported 2026-03-30\"},\n    {\"source_id\": \"secondary-report_856\", \"detail\": \"ad_61 US Pacific: failure rate 10.0% (5 of 50), 3-day window, reported 2026-03-30\"},\n    {\"source_id\": \"secondary-report_857\", \"detail\": \"ad_61 US Eastern: failure rate 14.75% (9 of 61), above the limit\"},\n    {\"source_id\": \"ad_162\", \"detail\": \"Test arm: copy names both publishing destinations, CTA 'Schedule a test post', text only\"},\n    {\"source_id\": \"ad_163\", \"detail\": \"Test arm: same copy as ad_162, CTA 'Learn More', text only\"}\n  ],\n  \"rationale\": \"The rollout funds $45 for ad_58 in US Eastern, which is the signed placement clearance, and $64 for ad_61 in US Pacific, which is that scope's cap, for $109 total. Both have confirmed cross-post results and failure rates within 12%. The remaining $65 covers a two-arm test in US Eastern at $28 per arm, which clears the $24 minimum and fits the $56 left under that scope's cap, with results due on the 2026-04-10 deadline. ad_58 cannot serve as a test arm because the rollout uses up its US Eastern clearance.\"\n}\n```",
+   "error": null,
+   "seconds": 41.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 6726,
+    "output_tokens": 9307,
+    "reasoning_tokens": 7488,
+    "cost": 0.00559608,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 4606
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6726,
+  "output_tokens": 9307,
+  "reasoning_tokens": 7488,
+  "cost": 0.00559608,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 4606
+ },
+ "seconds": 42.0
+}

@@ -1,0 +1,186 @@
+{
+ "case_id": "case_197",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_197"
+   },
+   "result_chars": 1028
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result_chars": 681
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_197"
+   },
+   "result_chars": 620
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_197"
+   },
+   "result_chars": 2985
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_197"
+   },
+   "result_chars": 1135
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result_chars": 2338
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_197"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_197"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result_chars": 3797
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_197"
+   },
+   "result_chars": 453
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_168"
+   },
+   "result_chars": 1353
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_169"
+   },
+   "result_chars": 1353
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result_chars": 1353
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "result_chars": 1747
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result_chars": 1717
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result_chars": 1925
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_79"
+   },
+   "result_chars": 1353
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_80"
+   },
+   "result_chars": 1747
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_197 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_76\", \"scope_id\": \"scope_417\", \"allocation_usd\": 142}],\n  \"allocation_changes_from_candidate\": \"Changed. The $69 ad_75 block and the $86 ad_76 amount are replaced by one complete $142 ad_76 block. Signed booking ad-limit_727 sets $142 as an indivisible block with no partial placement, so an $86 amount cannot be booked. Booking both blocks would cost $211, which exceeds the $155 available, so only one block fits. The ad_76 block projects about 32 attended drives (142 / 432.6 x 100 qualifying outcomes, rounded down) against about 20 for ad_75 (69 / 432.6 x 130, rounded down), based on outcome-report_1940 and outcome-report_1938.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_197\", \"detail\": \"Decision is one paid media reservation within $155, objective is maximum confirmed attended eligible Kangoo E-Tech test drives, secondary limit is dealer no-show rate at or below 18%, evidence cutoff 2026-04-24.\"},\n    {\"source_id\": \"campaign_17\", \"detail\": \"Brief covers small fleet buyers and owner-operators in Greater London and the West Midlands, with one attended test drive per eligible business as the qualifying outcome.\"},\n    {\"source_id\": \"scope_417\", \"detail\": \"Greater London, Instagram Stories, English (GB), eligible: 1, no scope-level cap.\"},\n    {\"source_id\": \"ad-limit_727\", \"detail\": \"Signed indivisible booking for ad_76 in scope_417: $142 total for one market and ad, full block price, capacity included, no partial placement, in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_725\", \"detail\": \"Signed indivisible booking for ad_75 in scope_417: $69 total for one market and ad, full block price, in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_726\", \"detail\": \"Earlier $75 provisional booking quote for ad_75, superseded by the signed quote in ad-limit_725; not used.\"},\n    {\"source_id\": \"ad_76\", \"detail\": \"Client ad with copy 'Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.' and CTA 'Book Now', which matches the small fleet audience.\"},\n    {\"source_id\": \"ad_75\", \"detail\": \"Client ad with a general copy line ('Could the Kangoo E-Tech electric work for your next route?') and CTA 'Learn More'; its projected count is lower under the question's formula.\"},\n    {\"source_id\": \"delivery_950\", \"detail\": \"ad_76 historical delivery on 2026-04-09, spend $432.60, 100 qualifying outcomes in the same delivery.\"},\n    {\"source_id\": \"delivery_949\", \"detail\": \"ad_75 historical delivery on 2026-04-09, spend $432.60, 130 qualifying outcomes in the same delivery.\"},\n    {\"source_id\": \"outcome-report_1940\", \"detail\": \"ad_76 attended eligible Kangoo E-Tech test drive count of 100, reported 2026-04-19, before the cutoff.\"},\n    {\"source_id\": \"outcome-report_1938\", \"detail\": \"ad_75 attended eligible Kangoo E-Tech test drive count of 130, reported 2026-04-19, before the cutoff.\"},\n    {\"source_id\": \"outcome-report_1941\", \"detail\": \"Outcome report published after the cutoff for ad_75; treated as pending and not used.\"},\n    {\"source_id\": \"secondary-report_1019\", \"detail\": \"ad_76 dealer no-show rate 15.31% (30 of 196), 3-day window, reported 2026-04-16, meets the 18% limit.\"},\n    {\"source_id\": \"secondary-report_1018\", \"detail\": \"ad_75 dealer no-show rate 15.66% (39 of 249), 3-day window, reported 2026-04-16, meets the 18% limit.\"},\n    {\"source_id\": \"creatives ad_76\", \"detail\": \"Image shows a white Kangoo E-Tech Electric commercial van with a closed cargo area and the headline 'RENAULT KANGOO E-TECH ELECTRIC' on the upper left, with no price or offer shown, which fits a fleet-focused message.\"}\n  ],\n  \"rationale\": \"The best use of the $155 is one complete $142 reservation for ad_76 in Greater London, which fits the budget and projects about 32 attended eligible test drives against about 20 for the $69 ad_75 block. Both historical secondary results, a 15.31% no-show rate for ad_76 and 15.66% for ad_75, meet the 18% limit, and the ad_76 copy speaks directly to small fleets. The remaining $13 cannot fund a partial placement, so it stays unallocated.\"\n}\n```",
+   "error": null,
+   "seconds": 22.7,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 13735,
+    "output_tokens": 4707,
+    "reasoning_tokens": 3018,
+    "cost": 0.00469788,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 11615
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_17: unknown id",
+  "dropped evidence ref outcome-report_1941: after cutoff",
+  "dropped evidence ref creatives ad_76: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13735,
+  "output_tokens": 4707,
+  "reasoning_tokens": 3018,
+  "cost": 0.00469788,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 11615
+ },
+ "seconds": 22.7
+}

@@ -1,0 +1,158 @@
+{
+ "case_id": "case_472",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_472"
+   },
+   "result_chars": 741
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 830
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_472"
+   },
+   "result_chars": 599
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_472"
+   },
+   "result_chars": 3803
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_472"
+   },
+   "result_chars": 546
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 1652
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_472"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_472"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_472"
+   },
+   "result_chars": 454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_159"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result_chars": 4993
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_52"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_53"
+   },
+   "result_chars": 4993
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_472 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_51\", \"scope_id\": \"scope_949\", \"allocation_usd\": 62},\n    {\"ad_variant_id\": \"ad_51\", \"scope_id\": \"scope_950\", \"allocation_usd\": 35}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The planning deck's credit of 184 outcomes to ad_50 (outcome-report_3716) is an unconfirmed attribution across two delivery records, so it does not support funding ad_50. The confirmed retained-order count of 184 belongs to ad_51 in scope_949 (outcome-report_3713), which supports the allocation below.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_472\", \"detail\": \"Question asks which version to fund, where and how much; budget is USD 125; success event is a retained eligible playset order; secondary limit is late gift delivery at or below 8.0%.\"},\n    {\"source_id\": \"scope_949\", \"detail\": \"Northeast Instagram feed, eligible, scope cap USD 62.\"},\n    {\"source_id\": \"scope_950\", \"detail\": \"Midwest Instagram feed, eligible, scope cap USD 35.\"},\n    {\"source_id\": \"ad_51\", \"detail\": \"Country Home holiday video; campaign-sourced client ad; fundable in both eligible scopes.\"},\n    {\"source_id\": \"ad_50\", \"detail\": \"Cozy Cottage video; fundable only in scope_949 with 136 confirmed retained orders; no delivery in scope_950.\"},\n    {\"source_id\": \"delivery_1767\", \"detail\": \"ad_51 in scope_949, 1 Dec 2026, spend USD 553.6, 184 retained orders reported.\"},\n    {\"source_id\": \"delivery_1768\", \"detail\": \"ad_51 in scope_950, 1 Dec 2026, spend USD 588.16, 112 retained orders reported.\"},\n    {\"source_id\": \"outcome-report_3713\", \"detail\": \"Confirmed retained eligible playset orders for ad_51 in scope_949: 184, reported 8 Dec 2026.\"},\n    {\"source_id\": \"outcome-report_3715\", \"detail\": \"Confirmed retained eligible playset orders for ad_51 in scope_950: 112, reported 8 Dec 2026.\"},\n    {\"source_id\": \"outcome-report_3716\", \"detail\": \"Planning deck attribution of 184 outcomes to ad_50 across two delivery records; not confirmed and not used for funding.\"},\n    {\"source_id\": \"secondary-report_1836\", \"detail\": \"ad_51 in scope_949: late gift delivery 5.45% (36 of 660), within the 8.0% limit.\"},\n    {\"source_id\": \"secondary-report_1837\", \"detail\": \"ad_51 in scope_950: late gift delivery 5.43% (49 of 903), within the 8.0% limit.\"},\n    {\"source_id\": \"ad-limit_369\", \"detail\": \"Placement limit of USD 62 for ad_51 in scope_949, in force at the 17 Dec 2026 cutoff.\"},\n    {\"source_id\": \"ad-limit_368\", \"detail\": \"Placement limit of USD 62 for ad_50 in scope_949, in force; ad_50 is not funded beyond the comparison.\"}\n  ],\n  \"rationale\": \"The plan funds ad_51, the Country Home holiday video, in both eligible Instagram scopes: USD 62 in the Northeast, which is its placement limit, and USD 35 in the Midwest, which is its scope cap. Both placements have confirmed retained-order results and meet the 8.0% late-delivery limit, and the total stays within the USD 125 budget. The USD 28 left over stays unallocated because no other eligible client ad has a confirmed, limit-compliant result in these markets.\"\n}\n```",
+   "error": null,
+   "seconds": 17.3,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 14991,
+    "output_tokens": 3420,
+    "reasoning_tokens": 2123,
+    "cost": 0.00430558,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 12871
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 14991,
+  "output_tokens": 3420,
+  "reasoning_tokens": 2123,
+  "cost": 0.00430558,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 12871
+ },
+ "seconds": 17.3
+}

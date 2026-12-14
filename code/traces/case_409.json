@@ -1,0 +1,190 @@
+{
+ "case_id": "case_409",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_409"
+   },
+   "result_chars": 1072
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result_chars": 664
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_409"
+   },
+   "result_chars": 617
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_409"
+   },
+   "result_chars": 3652
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_409"
+   },
+   "result_chars": 2136
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result_chars": 2567
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_409"
+   },
+   "result_chars": 2278
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_409"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_409"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_02"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_03"
+   },
+   "result_chars": 1974
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_04"
+   },
+   "result_chars": 1675
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_05"
+   },
+   "result_chars": 1422
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_143"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_144"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_212"
+   },
+   "result_chars": 1422
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_213"
+   },
+   "result_chars": 1538
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_409 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_213\", \"scope_id\": \"scope_1281\", \"allocation_usd\": 120}],\n  \"allocation_changes_from_candidate\": \"none. The 28 January trafficking note (ad-limit_897) keeps ad_213 at its $120 limit and approves its delivered image, caption and CTA as served. The 26 January slot spec (ad-limit_893) requires a written headline, which ad_212 lacks, so it cannot take this slot.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_213\", \"element\": \"approved package as served\", \"proposed_change\": \"Go live today with the drill-and-toddler image, the on-image headline 'Anchoring furniture keeps homes safer', the copy line 'Check your dresser model before you request IKEA's free wall-anchoring kit.' and the Learn More button, unchanged.\", \"reference\": \"headline at 19% from the top of the image\", \"reason\": \"This is the arm that beat the other on both measures in the completed comparison, and it carries the written headline and model-check caption that the slot spec requires. The headline is an unqualified safety claim, so its wording should not be edited in market.\", \"source_id\": \"ad-limit_897\"},\n    {\"ad_variant_id\": \"ad_212\", \"element\": \"on-image headline\", \"proposed_change\": \"Do not serve the four-drawer image in this slot. If it is reused, add the written anchoring safety headline and model-check caption.\", \"reference\": \"no on-image text\", \"reason\": \"The image has no written headline, which the 26 January slot spec requires, and its arm had the higher cost per confirmed kit request.\", \"source_id\": \"ad-limit_895\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"analyzed\", \"comparison_id\": \"ab-test_409\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Creative image and on-image headline: arm_01 (ad_213) shows a woman holding a drill with a toddler and a dresser, with the headline 'Anchoring furniture keeps homes safer' at 19% from the top; arm_02 (ad_212) shows a four-drawer chest with its drawers pulled out and no on-image text.\"], \"held_fixed\": [\"Copy 'Check your dresser model before you request IKEA's free wall-anchoring kit.'\", \"Learn More CTA\", \"Eligible randomized audience in scope_1281\", \"Placement, delivery dates, offer and destination\"], \"finding\": \"arm_01 (delivery_2238) produced 49 final confirmed kit requests at $14.07 each with an 8.82% kit eligibility rejection rate. arm_02 (delivery_2239) produced 36 at $19.15 each with 9.8%. Both met the 12% limit, and arm_01 was better on both measures. Copy, CTA, audience, placement, dates and offer were identical, so the gain belongs to the creative as a whole (image with overlay headline), not to one element. The 1 January counts of 51 for each arm are superseded by the final 29 January reports.\"},\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current drill-and-toddler image with headline (ad_213)\", \"tilted-dresser demonstration image with open drawers, same headline (media of ad_04)\"], \"varied\": [\"Image only: a drill-and-toddler scene versus a dresser tipping forward with drawers pulled out\"], \"held_fixed\": [\"Copy 'Check your dresser model before you request IKEA's free wall-anchoring kit.'\", \"On-image headline 'Anchoring furniture keeps homes safer' at 19% from the top\", \"Learn More CTA\", \"scope_1281 audience and placement\", \"Offer and destination\"], \"decision_rule\": \"Switch the slot to the tilted-dresser image only if the served image is confirmed to show a tilted dresser with open drawers, and its final confirmed cost per kit request is below $14.07 with a confirmed kit eligibility rejection rate at or below 12.0%. Otherwise keep ad_213 as served.\", \"fits_deadline\": false, \"timing_basis\": \"Day zero is the 29 January 2026 cutoff. The decision deadline is 1 February 2026, three days later. The pilot's delivery started 2 January and its final outcome report settled on 29 January, 27 days later, so a new test cannot report before the deadline.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_409\", \"detail\": \"Decision for IKEA wall-anchoring kit requests in New York City, cutoff 29 January 2026, deadline 1 February 2026, $120 budget, primary cost per confirmed eligible kit request, secondary rejection rate at or below 12%.\"},\n    {\"source_id\": \"scope_1281\", \"detail\": \"New York City, eligible, $120 scope cap; the only fundable scope.\"},\n    {\"source_id\": \"scope_1282\", \"detail\": \"Chicago, not eligible; ad_02 there is not fundable and receives no funding.\"},\n    {\"source_id\": \"ad_213\", \"detail\": \"Funded creative. Drill-and-toddler image, headline at 19% from top, copy 'Check your dresser model before you request IKEA's free wall-anchoring kit.', Learn More CTA; 49 final confirmed requests at $14.07, rejection 8.82%.\"},\n    {\"source_id\": \"ad_212\", \"detail\": \"Comparison arm with four-drawer image and no on-image text; 36 final confirmed requests at $19.15, rejection 9.8%; fundable but not selected.\"},\n    {\"source_id\": \"ad_04\", \"detail\": \"Tilted-dresser demonstration image with drawers pulled out and the same headline overlay; used only as the proposed test arm.\"},\n    {\"source_id\": \"delivery_2238\", \"detail\": \"Delivery for ad_213 on 2 January 2026, $689.43 spend.\"},\n    {\"source_id\": \"delivery_2239\", \"detail\": \"Delivery for ad_212 on 2 January 2026, $689.43 spend.\"},\n    {\"source_id\": \"outcome-report_5260\", \"detail\": \"Final attributed confirmed outcome for ad_213: 49, reported 29 January 2026, deduplicated within the assignment roster.\"},\n    {\"source_id\": \"outcome-report_5261\", \"detail\": \"Final attributed confirmed outcome for ad_212: 36, reported 29 January 2026.\"},\n    {\"source_id\": \"secondary-report_2266\", \"detail\": \"Rejection rate for ad_213: 42 of 476 (8.82%), reported 5 January 2026, 3-day window.\"},\n    {\"source_id\": \"secondary-report_2267\", \"detail\": \"Rejection rate for ad_212: 35 of 357 (9.8%), reported 6 January 2026, 3-day window.\"},\n    {\"source_id\": \"ad-limit_897\", \"detail\": \"Trafficking note effective 28 January 2026: approves the delivered ad's asset, caption and CTA; demonstration inventory allowed only if the served image shows a tilted dresser and open drawers.\"},\n    {\"source_id\": \"ad-limit_893\", \"detail\": \"Slot spec effective 26 January 2026 for ad_213: written anchoring safety headline and model-check caption required; superseded by the 28 January note.\"},\n    {\"source_id\": \"ad-limit_898\", \"detail\": \"Trafficking note effective 28 January 2026 applied to ad_212; headline-only comparison asset is outside the slot.\"},\n    {\"source_id\": \"ad-limit_895\", \"detail\": \"Slot spec effective 26 January 2026 for ad_212: written headline and model-check caption required.\"},\n    {\"source_id\": \"ab-test_409\", \"detail\": \"Completed comparison in scope_1281 with identical copy and CTA; the image and overlay headline were the only difference, and the arm with the headline and drill image performed better on both measures.\"}\n  ],\n  \"rationale\": \"Put the full $120 on ad_213 in New York City, the only eligible option that met the 12% rejection limit and had the lower cost per confirmed kit request ($14.07 versus $19.15). The 28 January trafficking note approves that delivered package as served, so it can go live today with its drill-and-toddler image, the 'Anchoring furniture keeps homes safer' overlay and the Learn More button. Chicago is not eligible for this funding, and the tilted-dresser test is a next step that cannot report before the 1 February deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 66.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 13769,
+    "output_tokens": 15059,
+    "reasoning_tokens": 12241,
+    "cost": 0.00988068,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 11649
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13769,
+  "output_tokens": 15059,
+  "reasoning_tokens": 12241,
+  "cost": 0.00988068,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 11649
+ },
+ "seconds": 66.4
+}

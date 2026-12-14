@@ -1,0 +1,158 @@
+{
+ "case_id": "case_407",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_407"
+   },
+   "result_chars": 730
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 830
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_407"
+   },
+   "result_chars": 614
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_407"
+   },
+   "result_chars": 2940
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_407"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 1652
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_407"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_407"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_407"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_159"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result_chars": 4993
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_52"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_53"
+   },
+   "result_chars": 4993
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_407 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_51\", \"scope_id\": \"scope_1279\", \"allocation_usd\": 125.0}],\n  \"allocation_changes_from_candidate\": \"Changed the funded ad from ad_50 to ad_51. Placement approval requires Country Home play-focused creative, and ad_50 uses the Cozy Cottage video (media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4). ad_51 uses the Country Home video, is fundable in scope_1279, and has a late gift delivery rate of 4.92 percent against ad_50's 5.77 percent (secondary-report_2264 and secondary-report_2263). Both ads report the same 77 retained eligible playset orders and the same net value of $1,315.51 (outcome-report_4699 and outcome-report_4697).\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_51\", \"element\": \"product reveal opening\", \"proposed_change\": \"Keep the dollhouse opening onto the furnished interior as the first product view, with the critter figures visible inside.\", \"reference\": \"00:03-00:05\", \"reason\": \"This is the clearest play-focused footage in the Country Home video, showing the set opening and its rooms and figures, which the placement review requires.\", \"source_id\": \"video-segment_140\"},\n    {\"ad_variant_id\": \"ad_51\", \"element\": \"child play shot\", \"proposed_change\": \"Keep the young girl moving a critter figure beside the opened house on screen, and keep the 'Each set sold separately' line visible during it.\", \"reference\": \"00:05-00:08\", \"reason\": \"This is the only shot in the Country Home video that shows a child interacting with the set. The holiday party footage is mostly display, so this shot carries the play-focus requirement.\", \"source_id\": \"ad_51\"},\n    {\"ad_variant_id\": \"ad_51\", \"element\": \"disclosure and packaging end card\", \"proposed_change\": \"Keep the 'Dramatization used for advertising purpose' line and the closing packaging frame that names the Red Roof Country Home Gift Set - Secret Attic Playroom visible to the end of the video.\", \"reference\": \"00:23-00:26 and 00:26-00:30\", \"reason\": \"The disclosure is required for the dramatized footage, and the packaging frame shows the exact set being sold, so both should stay in the shipped creative.\", \"source_id\": \"ad_51\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current ad_51 copy: 'Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.'\", \"ad_51 copy with a delivery-timing line added before the CTA, modeled on ad_159's line 'Check when the Cozy Cottage playset can arrive before ordering.'\"], \"varied\": [\"Ad copy only: adds a delivery-timing line before the Shop Now CTA\"], \"held_fixed\": [\"ad_51 video\", \"Shop Now CTA\", \"scope_1279 audience, device and channel\", \"the $125 budget\"], \"decision_rule\": \"Switch to the delivery-timing copy only if its late_gift_delivery_rate stays at or below 8.0 percent and it reports retained eligible playset orders with net value at least equal to the current copy's $1,315.51 at comparable spend. Otherwise keep the current copy.\", \"fits_deadline\": false, \"timing_basis\": \"Start date 2026-12-13 is day zero. The record shows outcome reports arriving 7 days after the delivery date (delivery 2026-12-05, outcome-report_4699 on 2026-12-12). Even a same-day delivery would report on 2026-12-20, and any multi-day delivery pushes the readout to or past the 2026-12-21 decision deadline.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_407\", \"detail\": \"Evidence cutoff 2026-12-18, decision deadline 2026-12-21, budget $125, success event retained_eligible_playset_order, secondary limit late_gift_delivery_rate at or below 8.0 percent.\"},\n    {\"source_id\": \"scope_1279\", \"detail\": \"Eligible US Northeast Instagram feed scope with a $125 scope cap.\"},\n    {\"source_id\": \"scope_1280\", \"detail\": \"Not eligible; ad_53 is therefore not fundable despite its results.\"},\n    {\"source_id\": \"ad_51\", \"detail\": \"Country Home video ad, fundable in scope_1279 with confirmed net value $1,315.51 and late gift delivery rate 4.92 percent (21 of 427).\"},\n    {\"source_id\": \"delivery_2236\", \"detail\": \"ad_51 delivery on 2026-12-05 with $686.49 spend and 43,875 impressions in scope_1279.\"},\n    {\"source_id\": \"outcome-report_4699\", \"detail\": \"ad_51 retained eligible playset orders: 77, reported 2026-12-12.\"},\n    {\"source_id\": \"secondary-report_2264\", \"detail\": \"ad_51 late gift delivery: 21 of 427 orders, 3-day window, reported 2026-12-12.\"},\n    {\"source_id\": \"ad_50\", \"detail\": \"Cozy Cottage video ad, also fundable with 77 retained orders and net value $1,315.51, but it does not meet the Country Home placement requirement.\"},\n    {\"source_id\": \"secondary-report_2263\", \"detail\": \"ad_50 late gift delivery: 21 of 364 orders, 5.77 percent, reported 2026-12-12.\"},\n    {\"source_id\": \"outcome-report_4697\", \"detail\": \"ad_50 retained eligible playset orders: 77, reported 2026-12-12.\"},\n    {\"source_id\": \"ad_159\", \"detail\": \"Campaign copy with a delivery-timing line ('Check when the Cozy Cottage playset can arrive before ordering'); no performance results, so it cannot be funded.\"},\n    {\"source_id\": \"video-segment_140\", \"detail\": \"ad_51 interval 03080-05120 ms: dollhouse opens to reveal rooms, balcony, staircase and critter figures.\"}\n  ],\n  \"rationale\": \"The Country Home ad ad_51 is the only fundable ad that meets the placement requirement, so it takes the full $125 in scope_1279, which stays within the scope cap and the budget. It ties the Cozy Cottage option on retained orders and net value and has a lower late gift delivery rate, so it fits the 8 percent limit with more margin. A delivery-promise callout has not been tested yet, so the proposed head-to-head test is the way to answer that question, but it cannot read out before the 2026-12-21 deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 47.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 14353,
+    "output_tokens": 10285,
+    "reasoning_tokens": 8016,
+    "cost": 0.00761048,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 12233
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 14353,
+  "output_tokens": 10285,
+  "reasoning_tokens": 8016,
+  "cost": 0.00761048,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 12233
+ },
+ "seconds": 47.9
+}

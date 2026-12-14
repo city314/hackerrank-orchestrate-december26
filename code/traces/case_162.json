@@ -1,0 +1,184 @@
+{
+ "case_id": "case_162",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_162"
+   },
+   "result_chars": 694
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result_chars": 681
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_162"
+   },
+   "result_chars": 626
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_162"
+   },
+   "result_chars": 2953
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_162"
+   },
+   "result_chars": 1579
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result_chars": 2338
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_162"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_162"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result_chars": 3772
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_162"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_168"
+   },
+   "result_chars": 1353
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_169"
+   },
+   "result_chars": 1353
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result_chars": 1353
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "result_chars": 1747
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result_chars": 1717
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result_chars": 1925
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_79"
+   },
+   "result_chars": 1353
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_80"
+   },
+   "result_chars": 1747
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_162 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_75\", \"scope_id\": \"scope_1146\", \"allocation_usd\": 155}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_75\", \"element\": \"image headline\", \"proposed_change\": \"Replace the generic KANGOO VAN headline and model badge with the featured E-Tech trim name, or get written confirmation from the placement owner that the current image is accepted for this consideration slot.\", \"reference\": \"KANGOO VAN headline at 19% vertical position; KANGOO VAN model badge at 44%\", \"reason\": \"Consideration credit is tied to the featured electric trim, and the placement note warns that the picture may carry the generic Kangoo Van title. The current image has no E-Tech or electric wording.\", \"source_id\": \"ad-limit_686\"},\n    {\"ad_variant_id\": \"ad_75\", \"element\": \"caption and button\", \"proposed_change\": \"Keep the caption line 'Could the Kangoo E-Tech electric work for your next route?' and keep the button as Learn More. Do not change the button to Book Now or See Details, and do not run this unit in the direct dealer-calendar placement.\", \"reference\": \"Caption line 1 and CTA 'Learn More'\", \"reason\": \"The consideration page requires a Learn More button and a caption asking how the exact electric trim fits a route. Direct dealer-calendar bookings are a separate placement with different conditions.\", \"source_id\": \"ad-limit_686\"}\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_162\", \"detail\": \"Greater London consideration slot; success event is attended eligible Kangoo E-Tech test drive; secondary limit is dealer no-show rate at or below 18%; reporting cutoff 2026-04-24; decision deadline 2026-04-28\"},\n    {\"source_id\": \"scope_1146\", \"detail\": \"Greater London, eligible, scope cap $155.00; the only eligible scope in the evidence\"},\n    {\"source_id\": \"scope_1147\", \"detail\": \"West Midlands, not eligible (eligible 0); ad_169 there is not fundable\"},\n    {\"source_id\": \"ad_75\", \"detail\": \"Renault Learn More unit; caption 'Could the Kangoo E-Tech electric work for your next route?'; spend $455.64, 72 qualifying outcomes, $6.33 per outcome, confirmed; fundable\"},\n    {\"source_id\": \"ad_76\", \"detail\": \"Renault Book Now unit at scope_1146; also fundable at $6.33 per outcome with 14.29% no-show, but its CTA and booking-led caption do not match the Learn More consideration requirement\"},\n    {\"source_id\": \"delivery_2051\", \"detail\": \"ad_75 delivery dated 2026-02-25; 62,786 impressions, 1,353 clicks, $455.64 spend\"},\n    {\"source_id\": \"outcome-report_4310\", \"detail\": \"attended_eligible_kangoo_e_tech_test_drive count 72 for ad_75, reported 2026-03-03, stage outcome\"},\n    {\"source_id\": \"outcome-report_4309\", \"detail\": \"test_drive_booked funnel count 300 for ad_75, reported 2026-02-26\"},\n    {\"source_id\": \"secondary-report_2107\", \"detail\": \"dealer_no_show_rate for ad_75: 42 of 300 (14.0%), 3-day window, reported 2026-03-02; meets the 18% limit\"},\n    {\"source_id\": \"ad-limit_685\", \"detail\": \"ad_75 limit $155.00 effective 2026-04-20, in force at cutoff; superseded by ad-limit_686 for the consideration page\"},\n    {\"source_id\": \"ad-limit_686\", \"detail\": \"ad_75 limit $155.00 effective 2026-04-23, in force at cutoff; consideration page requires Learn More and a caption asking how the exact electric trim fits a route; generic Kangoo Van title possible; direct dealer-calendar bookings are a separate placement\"},\n    {\"source_id\": \"ad-limit_689\", \"detail\": \"ad_76 limit $155.00 effective 2026-04-23, in force at cutoff; ad_76 must be cross-checked against the same placement sign-off\"},\n    {\"source_id\": \"creatives ad_75\", \"detail\": \"Image shows white Renault Kangoo Van studio render; headline 'RENAULT' at 18% and 'KANGOO VAN' at 19%; no E-Tech, price or CTA visible\"}\n  ],\n  \"rationale\": \"Reserve the full $155 on ad_75 in Greater London, which has a confirmed $6.33 cost per attended eligible Kangoo E-Tech test drive across 72 outcomes and a 14.0% dealer no-show rate within the 18% limit. The 23 April placement note requires the Learn More button and a caption asking how the exact electric trim fits a route, so ad_76's Book Now button and booking-led caption are not reserved even though its cost is the same. The West Midlands scope is not eligible, and the generic KANGOO VAN image headline should be replaced or cleared with the placement owner before the 28 April deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 26.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 13772,
+    "output_tokens": 5672,
+    "reasoning_tokens": 3902,
+    "cost": 0.0051877799999999995,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 11652
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref creatives ad_75: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13772,
+  "output_tokens": 5672,
+  "reasoning_tokens": 3902,
+  "cost": 0.0051877799999999995,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 11652
+ },
+ "seconds": 26.2
+}

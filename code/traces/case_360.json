@@ -1,0 +1,158 @@
+{
+ "case_id": "case_360",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_360"
+   },
+   "result_chars": 629
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result_chars": 658
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_360"
+   },
+   "result_chars": 609
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_360"
+   },
+   "result_chars": 3039
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_360"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result_chars": 1488
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_360"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_360"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_360"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_166"
+   },
+   "result_chars": 2153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_67"
+   },
+   "result_chars": 2153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_68"
+   },
+   "result_chars": 2670
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_69"
+   },
+   "result_chars": 2153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_70"
+   },
+   "result_chars": 2670
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_360 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_68\", \"scope_id\": \"scope_511\", \"allocation_usd\": 145.0}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"scope_511\", \"detail\": \"Greater London YouTube in-feed mobile iOS scope, eligible, no scope-level cap, so the $145 is limited only by the ad and the budget\"},\n    {\"source_id\": \"scope_512\", \"detail\": \"West Midlands scope is not eligible, so the ad_67 result there cannot be funded\"},\n    {\"source_id\": \"ad_68\", \"detail\": \"Client ad with copy 'Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.' and 'Learn more' CTA; $3.19 cost per fulfilled featured multipack order in scope_511 on $786.76 spend\"},\n    {\"source_id\": \"delivery_1093\", \"detail\": \"ad_68 in scope_511 delivered 2026-12-02 with 59,545 impressions and 11,219 video starts\"},\n    {\"source_id\": \"outcome-report_2272\", \"detail\": \"fulfilled_featured_multipack_order count of 247 for ad_68 in scope_511, reported 2026-12-07, before the cutoff\"},\n    {\"source_id\": \"secondary-report_1162\", \"detail\": \"stock_related_cancellation_rate of 6.0% (39 of 650) for ad_68 in scope_511 over 3 days, reported 2026-12-08, within the 8% limit\"},\n    {\"source_id\": \"ad_67\", \"detail\": \"ad_67 in scope_511 has the lowest cost per fulfilled order at $2.52 but a stock-related cancellation rate of 9.0% (72 of 800), above the 8% limit, so it cannot be funded\"},\n    {\"source_id\": \"delivery_1092\", \"detail\": \"ad_67 in scope_511 delivered 2026-12-02 with $786.76 spend, giving 312 fulfilled featured multipack orders\"},\n    {\"source_id\": \"outcome-report_2270\", \"detail\": \"fulfilled_featured_multipack_order count of 312 for ad_67 in scope_511, reported 2026-12-07\"},\n    {\"source_id\": \"secondary-report_1161\", \"detail\": \"stock_related_cancellation_rate of 9.0% (72 of 800) for ad_67 in scope_511, reported 2026-12-06\"}\n  ],\n  \"rationale\": \"Ad_68 in the Greater London scope is the only pairing that meets the client's requirements: it has a confirmed cost of $3.19 per fulfilled featured multipack order and a stock-related cancellation rate of 6.0%, inside the 8% limit. The full $145 goes to that pairing, since no ad limit or scope cap restricts it. Ad_67 in the same scope has a lower cost per order but breaches the cancellation limit, and the West Midlands scope is not eligible, so neither can receive this budget.\"\n}\n```",
+   "error": null,
+   "seconds": 16.0,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 11259,
+    "output_tokens": 3009,
+    "reasoning_tokens": 1962,
+    "cost": 0.00335368,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 9139
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11259,
+  "output_tokens": 3009,
+  "reasoning_tokens": 1962,
+  "cost": 0.00335368,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 9139
+ },
+ "seconds": 16.0
+}

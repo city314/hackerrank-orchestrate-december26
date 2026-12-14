@@ -1,0 +1,182 @@
+{
+ "case_id": "case_101",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_101"
+   },
+   "result_chars": 704
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result_chars": 697
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_101"
+   },
+   "result_chars": 625
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_101"
+   },
+   "result_chars": 3026
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_101"
+   },
+   "result_chars": 1545
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result_chars": 2701
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_101"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_101"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result_chars": 1529
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_101"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result_chars": 2065
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result_chars": 2072
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_103"
+   },
+   "result_chars": 6440
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_104"
+   },
+   "result_chars": 6440
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result_chars": 1453
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_106"
+   },
+   "result_chars": 5459
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_175"
+   },
+   "result_chars": 2072
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_176"
+   },
+   "result_chars": 2072
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_101 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_102\", \"scope_id\": \"scope_1113\", \"allocation_usd\": 135.0}],\n  \"allocation_changes_from_candidate\": \"Moved the full $135 from ad_101 to ad_102 in scope_1113. ad-limit_653, effective 2026-07-23, is the placement sign-off for ad_101 and says two served drinks or any matcha hero are outside the placement. ad_101 shows two matcha cups, so it cannot run in this placement. ad-limit_652 was the earlier matcha comparison card request, and the 2026-07-23 sign-off governs. ad_102 meets that sign-off with a single served Da Hong Pao cup with cap.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_102\", \"element\": \"hero cup\", \"proposed_change\": \"Keep the single served Da Hong Pao cup with cocoa-dusted cap as the hero in the placement and carry this visual into the refresh.\", \"reference\": \"image 01: iced cup with cocoa-dusted cap, centre of the polaroid frame\", \"reason\": \"The 2026-07-23 sign-off allows a single served cocoa-topped Da Hong Pao cup. This is the visual that matches it.\", \"source_id\": \"ad-limit_650\"},\n    {\"ad_variant_id\": \"ad_102\", \"element\": \"ingredient inset\", \"proposed_change\": \"Keep the amber tea close-up as the only secondary image.\", \"reference\": \"inset photo beside the cup, annotation 'Da Hong Pao tea' at 69% from top\", \"reason\": \"The sign-off states that an ingredient inset is fine. The inset must not show a second served drink.\", \"source_id\": \"ad-limit_650\"},\n    {\"ad_variant_id\": \"ad_102\", \"element\": \"headline and annotation spelling\", \"proposed_change\": \"Align the product name before the refresh. The headline reads 'tea'ramisu' and the annotation reads 'tiramisu Base'.\", \"reference\": \"headline 'tea'ramisu Da Hong Pao Milk tea with Cap' at 88% from top; annotation 'tiramisu Base' at 77% from top\", \"reason\": \"The on-image spelling is inconsistent, which could create claim or product-naming problems.\", \"source_id\": \"ad_102\"},\n    {\"ad_variant_id\": \"ad_102\", \"element\": \"taste annotations\", \"proposed_change\": \"Remove or substantiate the subjective taste claims before the refresh.\", \"reference\": \"annotations 'layered, creamy, indulgent' at 20% and 'silky cap & cocoa dusting' at 28% from top\", \"reason\": \"Sensory claims may need substantiation depending on platform rules. The cap annotation is safe to keep because it describes the visual.\", \"source_id\": \"ad_102\"},\n    {\"ad_variant_id\": \"ad_102\", \"element\": \"ad copy\", \"proposed_change\": \"Confirm that naming matcha in the copy is acceptable under the sign-off. If it is not, limit the copy to Da Hong Pao.\", \"reference\": \"copy line: 'Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.'\", \"reason\": \"The sign-off excludes any matcha hero. The image shows only Da Hong Pao, but the copy names matcha as an option.\", \"source_id\": \"ad-limit_650\"}\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_101\", \"detail\": \"Question as of 2026-07-24, decision deadline 2026-07-26, budget $135, success event fulfilled paid featured tiramisu drink order, secondary limit 8.0% or lower\"},\n    {\"source_id\": \"scope_1113\", \"detail\": \"Los Angeles, Facebook feed, eligible, scope cap $135\"},\n    {\"source_id\": \"scope_1114\", \"detail\": \"Orange County is not eligible, so ad_106 is not fundable\"},\n    {\"source_id\": \"ad_102\", \"detail\": \"Da Hong Pao cup with cap in image 01; fundable in scope_1113 at $4.40 cost per outcome\"},\n    {\"source_id\": \"delivery_2005\", \"detail\": \"ad_102 delivery on 2026-07-09 with $709.17 spend and 1,928 clicks\"},\n    {\"source_id\": \"outcome-report_4213\", \"detail\": \"161 fulfilled paid featured tiramisu drink orders for ad_102, reported 2026-07-12, before the cutoff\"},\n    {\"source_id\": \"secondary-report_2068\", \"detail\": \"ad_102 paid pickup cancellation 21 of 357, 5.88%, within the 8.0% limit, reported 2026-07-12\"},\n    {\"source_id\": \"ad-limit_650\", \"detail\": \"Effective 2026-07-23 placement sign-off: single served cocoa-topped Da Hong Pao cup with cap; ingredient inset allowed; two served drinks or any matcha hero excluded\"},\n    {\"source_id\": \"ad-limit_653\", \"detail\": \"Effective 2026-07-23 cross-check for ad_101 against the same sign-off; excludes its two-matcha-cup image from the placement\"},\n    {\"source_id\": \"ad-limit_652\", \"detail\": \"Effective 2026-07-20 earlier matcha comparison card request for ad_101\"},\n    {\"source_id\": \"ad-limit_649\", \"detail\": \"Effective 2026-07-20 earlier matcha comparison card request for ad_102; superseded for the placement by the 2026-07-23 sign-off\"},\n    {\"source_id\": \"delivery_2006\", \"detail\": \"ad_101 delivery on 2026-07-09 with $709.17 spend; its cost per outcome is also $4.40 but its image is excluded by the sign-off\"},\n    {\"source_id\": \"outcome-report_4215\", \"detail\": \"161 fulfilled paid featured tiramisu drink orders for ad_101, reported 2026-07-12; not used for funding because ad_101 is outside the placement sign-off\"}\n  ],\n  \"rationale\": \"Los Angeles is the only eligible market and its $135 cap matches the budget, so the full amount goes to ad_102, the single Da Hong Pao cup with cap. That ad has a confirmed $4.40 cost per fulfilled featured-drink order and 5.88% paid pickup cancellation, within the 8.0% limit, and it matches the 23 July placement sign-off. Ad_101 has the same cost but shows two matcha cups, which the sign-off excludes, so the single cocoa-topped cup in ad_102 is the element to carry into the refresh.\"\n}\n```",
+   "error": null,
+   "seconds": 35.7,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 20252,
+    "output_tokens": 7978,
+    "reasoning_tokens": 5743,
+    "cost": 0.00763678,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 18132
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 20252,
+  "output_tokens": 7978,
+  "reasoning_tokens": 5743,
+  "cost": 0.00763678,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 18132
+ },
+ "seconds": 35.7
+}

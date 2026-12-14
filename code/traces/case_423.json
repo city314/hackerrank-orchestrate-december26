@@ -1,0 +1,168 @@
+{
+ "case_id": "case_423",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_423"
+   },
+   "result_chars": 601
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result_chars": 687
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_423"
+   },
+   "result_chars": 633
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_423"
+   },
+   "result_chars": 2374
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_423"
+   },
+   "result_chars": 1221
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result_chars": 1847
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_423"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_423"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_423"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_164"
+   },
+   "result_chars": 2516
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_165"
+   },
+   "result_chars": 2516
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_63"
+   },
+   "result_chars": 2516
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_64"
+   },
+   "result_chars": 3887
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_65"
+   },
+   "result_chars": 3887
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_66"
+   },
+   "result_chars": 2516
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_423 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_64\", \"scope_id\": \"scope_909\", \"allocation_usd\": 70}],\n  \"allocation_changes_from_candidate\": \"None. ad_64 in scope_909 is capped at $70 by ad-limit_337, which was effective on 2026-09-15 and is in force at the cutoff, so the $70 allocation stands. ad_63 in scope_908 remains unfunded because ad-limit_335 (effective 2026-09-15, in force) sets its cap at $0 and its remaining capacity is 0. ad-limit_336, which would raise that cap to $140, takes effect on 2026-09-19, after both the cutoff and the 2026-09-18 decision deadline, so it cannot support funding. Capacity in scope_908 cannot be moved to scope_909 under the terms of ad-limit_335.\",\n  \"creative_recommendations\": [{\"ad_variant_id\": \"ad_64\", \"element\": \"headline claim and disclosure\", \"proposed_change\": \"Check the '$50,000 / WITH ONE $3 LINEUP' headline against its asterisked footnote before spend continues, and either qualify the headline as a single winning result or add the typical result alongside it.\", \"reference\": \"THIS PLAYER WON / $50,000 / WITH ONE $3 LINEUP (headline block, with the asterisked footnote in the legal area)\", \"reason\": \"The headline presents one winning lineup as the prize opportunity, while the footnote is the only disclosure of typical results. Clarifying this reduces compliance risk for the one ad that is funded in this plan.\", \"source_id\": \"ad_64\"}],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_423\", \"detail\": \"Question asks for spend usable for eligible attributed first app opens before the 2026-09-18 deadline, as of the 2026-09-16 cutoff; budget USD 140; secondary limit install_eligibility_rejection_rate <= 5.0%.\"},\n    {\"source_id\": \"campaign_14\", \"detail\": \"Campaign brief: cost per eligible first app open is the primary metric; qualifying outcome is one attributed first app open after an eligible new install.\"},\n    {\"source_id\": \"scope_909\", \"detail\": \"Eligible US designated area B, Facebook feed, Android, scope cap USD 140.\"},\n    {\"source_id\": \"scope_908\", \"detail\": \"Eligible US designated area A, Facebook feed, iOS; ad_63 blocked here by ad-limit_335.\"},\n    {\"source_id\": \"ad-limit_337\", \"detail\": \"scope_909 / ad_64 capped at USD 70, effective 2026-09-15, in force at cutoff (approved local backup capacity).\"},\n    {\"source_id\": \"ad-limit_335\", \"detail\": \"scope_908 / ad_63 capped at USD 0, remaining capacity 0, effective 2026-09-15, in force; availability cannot be transferred.\"},\n    {\"source_id\": \"ad-limit_336\", \"detail\": \"scope_908 / ad_63 limit of USD 140, effective 2026-09-19, not in force at cutoff and after the decision deadline.\"},\n    {\"source_id\": \"ad-limit_334\", \"detail\": \"Earlier provisional USD 140 limit for scope_908 / ad_63, effective 2026-09-10, superseded by ad-limit_335.\"},\n    {\"source_id\": \"ad_64\", \"detail\": \"Fundable in scope_909: USD 486 spend, 90 eligible attributed first app opens, USD 5.40 cost per outcome, confirmed by outcome-report_3586 on 2026-09-06.\"},\n    {\"source_id\": \"ad_63\", \"detail\": \"Strongest raw cost per outcome (USD 3.86 on 126 outcomes in scope_908) but not fundable at the cutoff due to ad-limit_335.\"},\n    {\"source_id\": \"delivery_1706\", \"detail\": \"ad_64 delivery in scope_909 on 2026-09-03: USD 486 spend, 44,432 impressions.\"},\n    {\"source_id\": \"delivery_1705\", \"detail\": \"ad_63 delivery in scope_908 on 2026-09-03: USD 486 spend, 45,710 impressions.\"},\n    {\"source_id\": \"outcome-report_3585\", \"detail\": \"ad_64 funnel report: 624 eligible app installs, reported 2026-09-04.\"},\n    {\"source_id\": \"outcome-report_3586\", \"detail\": \"ad_64 outcome report: 90 eligible attributed first app opens, reported 2026-09-06.\"},\n    {\"source_id\": \"secondary-report_1775\", \"detail\": \"ad_64 install eligibility rejection rate 1.92% (12 of 624), meets the <= 5.0% limit, reported 2026-09-06.\"},\n    {\"source_id\": \"outcome-report_3584\", \"detail\": \"ad_63 outcome report: 126 eligible attributed first app opens, reported 2026-09-06 (not fundable at cutoff).\"},\n    {\"source_id\": \"secondary-report_1774\", \"detail\": \"ad_63 install eligibility rejection rate 2.54% (18 of 708), meets the limit, reported 2026-09-08.\"}\n  ],\n  \"rationale\": \"Only ad_64 in the Android area can be funded before the 2026-09-18 deadline, and its USD 70 ceiling is set by the in-force local backup limit, so we are committing $70 to it at a confirmed USD 5.40 per eligible first app open with a 1.92% rejection rate, well inside the 5.0% secondary limit. The iOS area's ad_63 has a lower cost per outcome, but its capacity is set to zero by the limit effective 2026-09-15, and the next release does not take effect until 2026-09-19, after the deadline. The rest of the $140 budget cannot be used before the deadline, so we are leaving it unallocated and recommend checking the ad_64 headline claim against its disclosure before spend continues.\"\n}\n```",
+   "error": null,
+   "seconds": 22.5,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 13492,
+    "output_tokens": 4619,
+    "reasoning_tokens": 2613,
+    "cost": 0.00460528,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 11372
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_14: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13492,
+  "output_tokens": 4619,
+  "reasoning_tokens": 2613,
+  "cost": 0.00460528,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 11372
+ },
+ "seconds": 22.6
+}

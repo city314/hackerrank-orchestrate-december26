@@ -1,0 +1,174 @@
+{
+ "case_id": "case_466",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_466"
+   },
+   "result_chars": 666
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 924
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_466"
+   },
+   "result_chars": 614
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_466"
+   },
+   "result_chars": 3033
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_466"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 2156
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_466"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_466"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 3082
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_466"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_06"
+   },
+   "result_chars": 1358
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_07"
+   },
+   "result_chars": 1398
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_08"
+   },
+   "result_chars": 1358
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result_chars": 2063
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_10"
+   },
+   "result_chars": 1535
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "result_chars": 1325
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_145"
+   },
+   "result_chars": 2063
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_466 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_11\", \"scope_id\": \"scope_562\", \"allocation_usd\": 125.0}],\n  \"allocation_changes_from_candidate\": \"None. The full $125 goes to ad_11 in scope_562, the only eligible pair with a confirmed net fulfilled featured Apple unit result and a late gift fulfillment rate under the 6% limit as of 2026-12-20.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_466\", \"detail\": \"Question asks which creative earns the next $125 on net fulfilled featured Apple units, with late gift fulfillment rate capped at 6%, as of 2026-12-20.\"},\n    {\"source_id\": \"scope_562\", \"detail\": \"Only eligible scope (Twin Cities, Google Ads, google_display, mobile, iOS); no scope-level cap; no ad limits in force.\"},\n    {\"source_id\": \"scope_563\", \"detail\": \"Chicago Android scope is not eligible, so ad_09 there cannot be funded.\"},\n    {\"source_id\": \"outcome-report_2445\", \"detail\": \"ad_11 in scope_562: net_fulfilled_featured_apple_unit confirmed at 153, reported 2026-12-14, before cutoff.\"},\n    {\"source_id\": \"secondary-report_1239\", \"detail\": \"ad_11 in scope_562: late_gift_fulfillment_rate 30 of 750 (4.0%), reported 2026-12-13, within the 6% limit.\"},\n    {\"source_id\": \"delivery_1170\", \"detail\": \"ad_11 in scope_562 delivered 2026-12-09 for $809.28 spend, with 83,873 impressions.\"},\n    {\"source_id\": \"secondary-report_1238\", \"detail\": \"ad_09 in scope_562 late gift fulfillment rate 49 of 700 (7.0%), above the 6% limit, so ad_09 is not fundable there.\"},\n    {\"source_id\": \"ad_11\", \"detail\": \"Target AirPods Max 2 campaign ad: 'Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card.'\"}\n  ],\n  \"rationale\": \"Ad_11 in the Twin Cities Google display scope is the only option that delivered confirmed net fulfilled featured Apple units (153) while staying within the 6% late gift fulfillment limit at 4.0%. Putting the full $125 there keeps the spend inside the campaign's optimization goal and the secondary limit. The other Apple creative in that scope, ad_09, missed the limit at 7.0%, and the Chicago scope is not eligible for funding.\"\n}\n```",
+   "error": null,
+   "seconds": 11.7,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12063,
+    "output_tokens": 2080,
+    "reasoning_tokens": 1163,
+    "cost": 0.00304998,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 9943
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12063,
+  "output_tokens": 2080,
+  "reasoning_tokens": 1163,
+  "cost": 0.00304998,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 9943
+ },
+ "seconds": 11.7
+}

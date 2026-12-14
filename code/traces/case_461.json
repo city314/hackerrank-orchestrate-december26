@@ -1,0 +1,158 @@
+{
+ "case_id": "case_461",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_461"
+   },
+   "result_chars": 639
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result_chars": 702
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_461"
+   },
+   "result_chars": 607
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_461"
+   },
+   "result_chars": 2987
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_461"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result_chars": 1353
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_461"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_461"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_461"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_100"
+   },
+   "result_chars": 1657
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_174"
+   },
+   "result_chars": 1657
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result_chars": 1657
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_98"
+   },
+   "result_chars": 1540
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_99"
+   },
+   "result_chars": 1540
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_461 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_97\", \"scope_id\": \"scope_560\", \"allocation_usd\": 130}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_461\", \"detail\": \"Question sets a $130 budget, optimizes for fulfilled first app orders from new installs, and caps the seven-day uninstall rate at 10%, with an as-of date of 2026-10-18.\"},\n    {\"source_id\": \"scope_560\", \"detail\": \"Colorado, US, Google Display, mobile iOS, eligible for funding, no scope-level cap.\"},\n    {\"source_id\": \"scope_561\", \"detail\": \"Texas, US, Google Display, mobile Android, not eligible for funding.\"},\n    {\"source_id\": \"ad_97\", \"detail\": \"Campaign ad copy: 'Looking for early-access drops? Check what's available in the PUMA app before placing your first order.'\"},\n    {\"source_id\": \"delivery_1166\", \"detail\": \"ad_97 in scope_560 delivered on 2026-06-23 with $775.4 spend and 73,501 impressions.\"},\n    {\"source_id\": \"outcome-report_2436\", \"detail\": \"ad_97 in scope_560: 678 attributed new app installs, reported 2026-06-26.\"},\n    {\"source_id\": \"outcome-report_2437\", \"detail\": \"ad_97 in scope_560: 210 fulfilled first app orders from new installs, reported 2026-06-27, before the cutoff.\"},\n    {\"source_id\": \"secondary-report_1235\", \"detail\": \"ad_97 in scope_560: seven-day uninstall rate of 10.0% (67 of 670), reported 2026-06-30, meets the 10% limit.\"},\n    {\"source_id\": \"ad_98\", \"detail\": \"Runner-up in scope_560 at $4.85 cost per fulfilled first order, 8.0% seven-day uninstall rate (outcome-report_2439, secondary-report_1236), also fundable but less efficient.\"},\n    {\"source_id\": \"delivery_1168\", \"detail\": \"ad_97 in scope_561 (Texas, Android) spent $969.2 but is excluded because the scope is not eligible.\"}\n  ],\n  \"rationale\": \"Putting the full $130 behind the 'Looking for early-access drops?' ad in the Colorado iOS mobile display scope gives the lowest cost per fulfilled first app order among the eligible options, at $3.69 per order. Its seven-day uninstall rate is 10.0%, which meets your 10% limit, though with no margin, so it is worth watching as later results settle. The Texas Android placement is not eligible for funding, so no budget goes there.\"\n}\n```",
+   "error": null,
+   "seconds": 14.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 8924,
+    "output_tokens": 2574,
+    "reasoning_tokens": 1640,
+    "cost": 0.00266918,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 6804
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8924,
+  "output_tokens": 2574,
+  "reasoning_tokens": 1640,
+  "cost": 0.00266918,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 6804
+ },
+ "seconds": 14.2
+}

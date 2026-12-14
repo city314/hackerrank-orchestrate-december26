@@ -1,0 +1,166 @@
+{
+ "case_id": "case_298",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_298"
+   },
+   "result_chars": 703
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 701
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_298"
+   },
+   "result_chars": 297
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_298"
+   },
+   "result_chars": 2428
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_298"
+   },
+   "result_chars": 273
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 3315
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_298"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_298"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_298"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_153"
+   },
+   "result_chars": 7915
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_32"
+   },
+   "result_chars": 4873
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_33"
+   },
+   "result_chars": 7915
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_34"
+   },
+   "result_chars": 1400
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_35"
+   },
+   "result_chars": 4873
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_36"
+   },
+   "result_chars": 7915
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_298 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_34\", \"scope_id\": \"scope_477\", \"allocation_usd\": 75}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [{\"ad_variant_id\": \"ad_34\", \"element\": \"image compatibility line\", \"proposed_change\": \"Add a short line naming the iPhone models the Stack Leatherette case fits, and state the colour options, so the copy's promise to check the shopper's phone model is met on the image itself.\", \"reference\": \"stack-leatherette-fit-and-finish-2566306807184176-03.jpg\", \"reason\": \"The copy asks shoppers to find the case for their phone model, but the image shows no model compatibility, price, offer or call to action, and the case is not labelled as compatible with the phone shown. The brief covers only compatible cases, so this gap matters for the eligible orders this campaign is paid to produce.\", \"source_id\": \"ad_34\"}],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_298\", \"detail\": \"Evidence cutoff 2026-05-13; decision deadline 2026-05-15; $150 budget; success event is a retained eligible Stack Leatherette order with a secondary return-rate limit of 10% or less.\"},\n    {\"source_id\": \"scope_477\", \"detail\": \"Eligible Mumbai, Instagram feed scope for iPhone owners comparing case sizes; no scope-level spend cap.\"},\n    {\"source_id\": \"outcome-report_2151\", \"detail\": \"Retained eligible Stack Leatherette orders for ad_34: 13, reported 2026-05-09, confirmed and visible at the cutoff.\"},\n    {\"source_id\": \"outcome-report_2152\", \"detail\": \"Retained eligible Stack Leatherette orders for ad_33: pending, settles 2026-05-16, after the cutoff and the decision deadline, so it cannot support funding.\"},\n    {\"source_id\": \"outcome-report_2150\", \"detail\": \"Case orders placed for ad_34: 100, reported 2026-05-05.\"},\n    {\"source_id\": \"secondary-report_1110\", \"detail\": \"Eligible case return rate for ad_34: 8.0% (8 of 100), 7-day window, reported 2026-05-12, within the 10% limit.\"},\n    {\"source_id\": \"delivery_1041\", \"detail\": \"ad_34 delivery on 2026-05-02 with $115.66 spent and 21,726 impressions.\"},\n    {\"source_id\": \"ad-limit_101\", \"detail\": \"Ad-specific cap of $75 on ad_34 in scope_477, effective 2026-05-12 and in force at the cutoff.\"},\n    {\"source_id\": \"ad_34\", \"detail\": \"Image ad with copy 'Find the Stack Leatherette case for your phone model and pick the colour that suits you.' and no call to action.\"}\n  ],\n  \"rationale\": \"We recommend committing $75 today to ad_34 in the Mumbai Instagram feed scope, which has 13 confirmed retained eligible orders (above the 11-order threshold) at $8.90 per order and an 8.0% return rate within the 10% limit. That $75 is the most this ad can receive under its current approved ceiling, so the remaining $75 should stay unallocated, because the only other option, ad_33, has a pending outcome result that settles on 2026-05-16, after the 2026-05-15 deadline. Adding a compatibility line to the ad_34 image would help the funded ad match the eligible-case promise in its copy.\"\n}\n```",
+   "error": null,
+   "seconds": 21.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 21192,
+    "output_tokens": 4125,
+    "reasoning_tokens": 2935,
+    "cost": 0.0058982800000000005,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 19072
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 21192,
+  "output_tokens": 4125,
+  "reasoning_tokens": 2935,
+  "cost": 0.0058982800000000005,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 19072
+ },
+ "seconds": 21.4
+}

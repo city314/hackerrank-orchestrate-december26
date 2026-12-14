@@ -1,0 +1,184 @@
+{
+ "case_id": "case_241",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_241"
+   },
+   "result_chars": 1084
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 1025
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_241"
+   },
+   "result_chars": 612
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_241"
+   },
+   "result_chars": 3671
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_241"
+   },
+   "result_chars": 2036
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 2509
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_241"
+   },
+   "result_chars": 2479
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_241"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_241"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_149"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_150"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_210"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_211"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_26"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_27"
+   },
+   "result_chars": 2267
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_241 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_211\", \"scope_id\": \"scope_1186\", \"allocation_usd\": 140}],\n  \"allocation_changes_from_candidate\": \"Moved the full $140 from ad_210 to ad_211 in scope_1186. ad_210 serves the financial-services brochure, which conflicts with the signed trafficking handoff ad-limit_880 (effective 2026-02-19). That handoff requires the general engineering PDF with no 'for Financial Services' label for this flight, and it replaces the preliminary slot spec in ad-limit_877 (2026-02-17) that cleared the financial-services PDF. ad_211 uses the general engineering cover, is covered by ad-limit_879, and has a confirmed result of $8.21 per unique confirmed intended guide download with a 5.56% failed guide delivery rate, within the 8% limit.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_210\", \"element\": \"advertised cover and edition\", \"proposed_change\": \"Do not serve this flight. Pull the financial-services brochure and run ad_211 with the general engineering cover in its place.\", \"reference\": \"Cover title 'Platform Engineering for Financial Services: From API Sprawl to Governed by Default'\", \"reason\": \"ad-limit_880 allows only the general engineering PDF this flight, with no 'for Financial Services' label on the visible cover, and ad_210 uses the financial-services brochure.\", \"source_id\": \"ad-limit_880\"},\n    {\"ad_variant_id\": \"ad_211\", \"element\": \"headline\", \"proposed_change\": \"Test the headline 'Find out who owns each API before your next platform review.' against the current speed headline, with everything else held fixed.\", \"reference\": \"Headline 'A faster way to tame API sprawl.' at about 29% from the top of the image\", \"reason\": \"The speed claim has no stated basis in the ad. The ownership line already runs in another campaign ad and gives the audience a non-speed reason to download.\", \"source_id\": \"ad_211\"},\n    {\"ad_variant_id\": \"ad_211\", \"element\": \"cover and CTA as served\", \"proposed_change\": \"Keep the general cover and the delivered 'Download' CTA unchanged, and confirm the served cover carries no financial-services label.\", \"reference\": \"Cover title 'API Platform Engineering: From API Sprawl to Governed by Default'; ad CTA 'Download'\", \"reason\": \"The approved package uses the delivered ad's asset, caption and CTA. The image button reads 'Read the guide', so the delivered CTA field should be the one that is served and checked.\", \"source_id\": \"ad-limit_879\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"analyzed\", \"comparison_id\": \"ab-test_241\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Advertised PDF edition and destination: arm_01 used the general engineering guide (ad_211, delivery_2107), while arm_02 used the financial-services guide (ad_210, delivery_2108)\"], \"held_fixed\": [\"Eligible randomized US audience in scope_1186\", \"LinkedIn mobile feed placement\", \"Delivery dates (both 2025-11-21)\", \"Qualifying cohort and the intended-download outcome rule\"], \"finding\": \"The financial-services arm produced 92 confirmed intended downloads at $6.07 per download, with a 5.88% failed guide delivery rate (17 of 289). The general arm produced 68 at $8.21, with a 5.56% failed rate (20 of 360). Both arms met the 8% limit. Edition and destination changed together, so the gap reflects the full edition package and cannot be credited to the cover alone. The financial-services arm cannot run this flight under ad-limit_880, so the general arm is the one to fund.\"},\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"Current general-edition headline: 'A faster way to tame API sprawl.'\", \"General-edition headline: 'Find out who owns each API before your next platform review.'\"], \"varied\": [\"On-image headline text only, in the same position on the general engineering artwork\"], \"held_fixed\": [\"General engineering PDF and cover with no financial-services label\", \"Ad copy 'Download the assigned Postman guide to managing API sprawl.'\", \"CTA 'Download'\", \"Guide offer and destination\", \"US engineering audience, LinkedIn mobile feed placement in scope_1186\"], \"decision_rule\": \"Switch to the ownership headline only if its cost per unique confirmed intended guide download is lower than the current headline's and both arms keep failed_guide_delivery_rate at or below 8%. Otherwise keep the current headline.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_241\", \"detail\": \"Question on campaign_05 with evidence cutoff 2026-02-20, decision deadline 2026-02-23, budget $140, cost per unique confirmed intended guide download, failed guide delivery rate at or below 8%.\"},\n    {\"source_id\": \"campaign_05\", \"detail\": \"Brief sets the primary metric as cost per unique confirmed guide download and the qualifying outcome as a confirmed intended download within 48 hours, counting the first per person.\"},\n    {\"source_id\": \"scope_1186\", \"detail\": \"Eligible US engineering-manager scope on LinkedIn mobile feed (iOS), with a $140 scope cap.\"},\n    {\"source_id\": \"scope_1187\", \"detail\": \"Canada scope marked not eligible, so ad_26 there is not fundable.\"},\n    {\"source_id\": \"outcome-report_5254\", \"detail\": \"Final attributed outcome for ad_211: 68 unique confirmed intended downloads, reported 2026-02-20.\"},\n    {\"source_id\": \"outcome-report_5255\", \"detail\": \"Final attributed outcome for ad_210: 92 unique confirmed intended downloads, reported 2026-02-20.\"},\n    {\"source_id\": \"secondary-report_2155\", \"detail\": \"Failed guide delivery rate for ad_211: 20 of 360 (5.56%), within the 8% limit.\"},\n    {\"source_id\": \"secondary-report_2156\", \"detail\": \"Failed guide delivery rate for ad_210: 17 of 289 (5.88%), within the 8% limit.\"},\n    {\"source_id\": \"ad-limit_880\", \"detail\": \"Signed trafficking handoff effective 2026-02-19, in force: general engineering PDF only, no 'for Financial Services' label; applies to ad_210.\"},\n    {\"source_id\": \"ad-limit_879\", \"detail\": \"Same signed handoff effective 2026-02-19, in force: applies to ad_211 and requires the general cover as served.\"},\n    {\"source_id\": \"ad-limit_877\", \"detail\": \"Preliminary slot spec of 2026-02-17 that cleared the financial-services PDF; superseded by ad-limit_880 and not used for the decision.\"},\n    {\"source_id\": \"ad-limit_875\", \"detail\": \"Preliminary slot spec of 2026-02-17 for ad_211; superseded by ad-limit_879 and not used for the decision.\"},\n    {\"source_id\": \"delivery_2107\", \"detail\": \"ad_211 delivery on 2025-11-21 with $558.46 spend and 31,402 impressions.\"},\n    {\"source_id\": \"delivery_2108\", \"detail\": \"ad_210 delivery on 2025-11-21 with $558.46 spend and 25,901 impressions.\"},\n    {\"source_id\": \"ad_211\", \"detail\": \"General engineering guide ad: copy 'Download the assigned Postman guide to managing API sprawl.', CTA 'Download', general cover without a financial-services label.\"},\n    {\"source_id\": \"ad_210\", \"detail\": \"Financial-services brochure ad with the same copy and CTA; its cover reads 'Platform Engineering for Financial Services', which the in-force handoff does not allow.\"},\n    {\"source_id\": \"ab-test_241\", \"detail\": \"Completed comparison of general (arm_01, ad_211) and financial-services (arm_02, ad_210) editions: $8.21 vs $6.07 per confirmed download, both within the failed-delivery limit, with edition and destination changed together.\"}\n  ],\n  \"rationale\": \"Postman should run ad_211, the general engineering guide, in the US engineering scope for the full $140 today. It is the only one of the two ads that matches the signed handoff ad-limit_880 for this flight, and it meets the 8% failed-delivery limit at $8.21 per confirmed intended download. The financial-services edition's lower $6.07 result came from a test that changed both cover and destination, and it cannot run under the current handoff, so it does not justify funding. The proposed follow-up tests only the headline on the general artwork, to see whether an ownership message outperforms the speed claim.\"\n}\n```",
+   "error": null,
+   "seconds": 62.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 15361,
+    "output_tokens": 14477,
+    "reasoning_tokens": 11512,
+    "cost": 0.00990808,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 13241
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_05: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 15361,
+  "output_tokens": 14477,
+  "reasoning_tokens": 11512,
+  "cost": 0.00990808,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 13241
+ },
+ "seconds": 62.3
+}

@@ -1,0 +1,158 @@
+{
+ "case_id": "case_311",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_311"
+   },
+   "result_chars": 729
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result_chars": 698
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_311"
+   },
+   "result_chars": 293
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_311"
+   },
+   "result_chars": 2502
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_311"
+   },
+   "result_chars": 274
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result_chars": 1473
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_311"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_311"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_311"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result_chars": 1200
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_132"
+   },
+   "result_chars": 1640
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_133"
+   },
+   "result_chars": 1200
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_134"
+   },
+   "result_chars": 1640
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_184"
+   },
+   "result_chars": 1200
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_311 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_132\", \"scope_id\": \"scope_486\", \"allocation_usd\": 60}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_311\", \"detail\": \"Question asks whether the last $120 can be committed today, with a 2026-08-28 decision deadline and a requirement of at least 8 confirmed outcomes before funding an unproven option.\"},\n    {\"source_id\": \"scope_486\", \"detail\": \"Texas, agency buyers with a first Campaign Manager draft, eligible, scope cap $120.\"},\n    {\"source_id\": \"outcome-report_2182\", \"detail\": \"ad_132: 10 verified first sandbox campaigns published, reported 2026-08-18.\"},\n    {\"source_id\": \"outcome-report_2181\", \"detail\": \"ad_132: 86 sandbox campaign drafts created, reported 2026-08-16.\"},\n    {\"source_id\": \"secondary-report_1124\", \"detail\": \"ad_132: first sandbox publish failure rate 8.14% (7 of 86), 3-day window, reported 2026-08-21, within the 10% limit.\"},\n    {\"source_id\": \"delivery_1055\", \"detail\": \"ad_132 delivery on 2026-08-14 with $104.7 spend, 8,023 impressions and 293 clicks.\"},\n    {\"source_id\": \"ad-limit_102\", \"detail\": \"ad_132 in scope_486 capped at $60, effective 2026-08-24 and in force at the cutoff.\"},\n    {\"source_id\": \"outcome-report_2183\", \"detail\": \"ad_131: verified publish outcome still pending, settles 2026-08-29, after the decision deadline; ad_131 is not fundable.\"},\n    {\"source_id\": \"ad_132\", \"detail\": \"Campaign ad with copy 'Cut the bull$pend' style headline and CTA 'Try the campaign exercise'; qualifying result of $10.47 per verified publish.\"}\n  ],\n  \"rationale\": \"We recommend committing $60 to ad_132 in scope_486, which has 10 confirmed verified first sandbox campaign publishes at $10.47 each and a 8.14% first-publish failure rate within the 10% limit. The $60 matches the approved ceiling for this delivery line, so the remaining $60 of today's $120 is not supported by confirmed results and stays uncommitted. ad_131 cannot be funded now because its publish outcome is still pending until 2026-08-29, after the 2026-08-28 deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 13.7,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 8456,
+    "output_tokens": 2641,
+    "reasoning_tokens": 1758,
+    "cost": 0.0026090799999999997,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 6336
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8456,
+  "output_tokens": 2641,
+  "reasoning_tokens": 1758,
+  "cost": 0.0026090799999999997,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 6336
+ },
+ "seconds": 13.7
+}

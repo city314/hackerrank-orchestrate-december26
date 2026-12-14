@@ -1,0 +1,184 @@
+{
+ "case_id": "case_59",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_59"
+   },
+   "result_chars": 1230
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result_chars": 697
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_59"
+   },
+   "result_chars": 638
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_59"
+   },
+   "result_chars": 3030
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_59"
+   },
+   "result_chars": 892
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result_chars": 2701
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_59"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_59"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result_chars": 1522
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_59"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result_chars": 2065
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result_chars": 2072
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_103"
+   },
+   "result_chars": 6440
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_104"
+   },
+   "result_chars": 6440
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result_chars": 1453
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_106"
+   },
+   "result_chars": 5459
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_175"
+   },
+   "result_chars": 2072
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_176"
+   },
+   "result_chars": 2072
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_59 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_101\", \"scope_id\": \"scope_340\", \"allocation_usd\": 135.0}],\n  \"allocation_changes_from_candidate\": \"none. Ad_101 in scope_340 is the stronger full-budget booking. Its signed contribution of $9.20 per qualifying order (ad-limit_737) projects 21 whole outcomes from its 160 historical outcomes on $1,024.20 of spend (outcome-report_1668), giving net value of about $46.65 after the $0.55 incentive and the $135 price. Ad_102 at $6.30 per order (ad-limit_739) projects 28 outcomes and about $26.00 net. Both pass the 8% cancellation ceiling, but ad_101 has the higher net value.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_59\", \"detail\": \"Full-budget reservation question for campaign_22, with a $135 budget, $0.55 incentive per order, and a 8.0% maximum paid pickup cancellation rate.\"},\n    {\"source_id\": \"scope_340\", \"detail\": \"Los Angeles pickup scope, eligible, with a $135 scope cap.\"},\n    {\"source_id\": \"ad-limit_737\", \"detail\": \"Signed finance terms for the $135 ad_101 booking: $9.20 contribution per qualifying order before incentives, in force at the cutoff.\"},\n    {\"source_id\": \"ad-limit_739\", \"detail\": \"Signed finance terms for the $135 ad_102 booking: $6.30 contribution per qualifying order before incentives, in force at the cutoff.\"},\n    {\"source_id\": \"ad_101\", \"detail\": \"Client ad with 160 fulfilled paid featured tiramisu drink orders on $1,024.20 of spend in scope_340.\"},\n    {\"source_id\": \"ad_102\", \"detail\": \"Client ad with 220 fulfilled paid featured tiramisu drink orders on $1,024.20 of spend in scope_340, counted from outcome-report_1666 as visible at the cutoff.\"},\n    {\"source_id\": \"outcome-report_1668\", \"detail\": \"Ad_101 fulfilled paid featured tiramisu drink orders in scope_340: 160, reported 2026-07-16.\"},\n    {\"source_id\": \"outcome-report_1666\", \"detail\": \"Ad_102 fulfilled paid featured tiramisu drink orders in scope_340: 220, reported 2026-07-16.\"},\n    {\"source_id\": \"outcome-report_1669\", \"detail\": \"Ad_102 outcome report published after the 2026-07-24 cutoff, so it was not used.\"},\n    {\"source_id\": \"secondary-report_901\", \"detail\": \"Ad_101 paid pickup cancellation rate in scope_340: 6.19% (60 of 970), reported 2026-07-16, within the 8.0% limit.\"},\n    {\"source_id\": \"secondary-report_900\", \"detail\": \"Ad_102 paid pickup cancellation rate in scope_340: 5.88% (47 of 799), reported 2026-07-16, within the 8.0% limit.\"},\n    {\"source_id\": \"delivery_832\", \"detail\": \"Ad_101 scope_340 delivery on 2026-07-10 with $1,024.20 spend and 71,155 impressions.\"},\n    {\"source_id\": \"delivery_831\", \"detail\": \"Ad_102 scope_340 delivery on 2026-07-10 with $1,024.20 spend and 88,982 impressions.\"}\n  ],\n  \"rationale\": \"The better booking is ad_101 in Los Angeles at the full $135, which projects a net value of about $46.65 after its $9.20 contribution, the $0.55 incentive per order and the reservation price, compared with about $26.00 for ad_102 at $6.30 per order. Ad_101's paid pickup cancellation rate of 6.19% is within the 8.0% ceiling, and the plan uses the full $135 budget with nothing left unallocated. Because the reservation is for the whole budget, ad_102's later outcome report published after the cutoff was not counted.\"\n}\n```",
+   "error": null,
+   "seconds": 22.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 20100,
+    "output_tokens": 4457,
+    "reasoning_tokens": 3067,
+    "cost": 0.00584588,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 17980
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref outcome-report_1669: after cutoff"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 20100,
+  "output_tokens": 4457,
+  "reasoning_tokens": 3067,
+  "cost": 0.00584588,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 17980
+ },
+ "seconds": 22.2
+}

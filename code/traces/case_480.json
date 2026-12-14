@@ -1,0 +1,118 @@
+{
+ "case_id": "case_480",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_480"
+   },
+   "result_chars": 623
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result_chars": 723
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_480"
+   },
+   "result_chars": 648
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_480"
+   },
+   "result_chars": 2372
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_480"
+   },
+   "result_chars": 1241
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result_chars": 1435
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_480"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_480"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_480"
+   },
+   "result_chars": 366
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_480 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_58\", \"scope_id\": \"scope_955\", \"allocation_usd\": 135}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_480\", \"detail\": \"Question asks which spend can fund first verified two-channel cross-posts before the April 11, 2026 decision deadline; budget $135; objective cost per outcome; secondary limit failure rate at or below 12%.\"},\n    {\"source_id\": \"scope_955\", \"detail\": \"US Eastern, eligible, scope cap $135.\"},\n    {\"source_id\": \"scope_956\", \"detail\": \"US Pacific, eligible, scope cap $135; ad_61 is the only fundable pair there.\"},\n    {\"source_id\": \"ad_58\", \"detail\": \"Client ad in scope_955; cost per outcome $5.17 confirmed; 76 confirmed two-channel cross-posts; failure rate 8.75% (28 of 320), within the 12% limit.\"},\n    {\"source_id\": \"outcome-report_3725\", \"detail\": \"announcement_scheduled count of 320 for ad_58 in scope_955, reported 2025-08-03, before the cutoff.\"},\n    {\"source_id\": \"outcome-report_3726\", \"detail\": \"first_confirmed_two_channel_cross_post count of 76 for ad_58 in scope_955, reported 2025-08-03; matches the success event.\"},\n    {\"source_id\": \"secondary-report_1842\", \"detail\": \"Two-channel publication failure rate for ad_58 in scope_955: 28 of 320 (8.75%), 3-day window, reported 2025-08-05.\"},\n    {\"source_id\": \"delivery_1773\", \"detail\": \"ad_58 delivery in scope_955 dated 2025-07-31 with $392.72 spend and 32,536 impressions.\"},\n    {\"source_id\": \"ad-limit_379\", \"detail\": \"Operations approval limit for ad_58 in scope_955: $135, effective 2026-04-07, in force at the cutoff; availability is local and cannot be transferred.\"},\n    {\"source_id\": \"ad-limit_378\", \"detail\": \"Earlier provisional $135 limit for ad_58 in scope_955, effective 2026-04-02; superseded by the updated approval in ad-limit_379.\"},\n    {\"source_id\": \"ad-limit_380\", \"detail\": \"Next release for ad_58 in scope_955, $135, effective 2026-04-12, not in force at the cutoff and after the April 11 decision deadline; not used.\"},\n    {\"source_id\": \"ad_61\", \"detail\": \"Client ad in scope_956: cost per outcome $7.55; 52 confirmed cross-posts; failure rate 9.21% (28 of 304), within the 12% limit.\"},\n    {\"source_id\": \"outcome-report_3728\", \"detail\": \"first_confirmed_two_channel_cross_post count of 52 for ad_61 in scope_956, reported 2025-08-03.\"},\n    {\"source_id\": \"secondary-report_1843\", \"detail\": \"Two-channel publication failure rate for ad_61 in scope_956: 28 of 304 (9.21%), 3-day window, reported 2025-08-06.\"},\n    {\"source_id\": \"ad-limit_381\", \"detail\": \"Approved local backup capacity for ad_61 in scope_956: $67, effective 2026-04-07, in force at the cutoff.\"}\n  ],\n  \"rationale\": \"The full $135 goes to ad_58 in the US Eastern scope, which had the lowest confirmed cost per first two-channel cross-post at $5.17, 76 confirmed outcomes, and a publication failure rate of 8.75%, within the 12% limit. Its $135 limit has been in force since April 7 and covers the whole amount, while the next limit change takes effect April 12, after the April 11 decision deadline, so it is not relied on. The US Pacific ad_61 also meets the secondary limit, but it would receive nothing once the budget is committed, and its $67 local capacity cannot be moved to the Eastern scope.\"\n}\n```",
+   "error": null,
+   "seconds": 18.6,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 6326,
+    "output_tokens": 3773,
+    "reasoning_tokens": 2387,
+    "cost": 0.0027490799999999997,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 4206
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6326,
+  "output_tokens": 3773,
+  "reasoning_tokens": 2387,
+  "cost": 0.0027490799999999997,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 4206
+ },
+ "seconds": 18.6
+}

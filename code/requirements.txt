@@ -1,0 +1,2 @@
+# Standard library only (Python 3.11+). Nothing to install.
+# External CLIs for new model calls: Claude Code CLI (`claude`), optionally OpenCode (`opencode`).

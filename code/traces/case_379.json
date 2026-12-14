@@ -1,0 +1,182 @@
+{
+ "case_id": "case_379",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_379"
+   },
+   "result_chars": 1102
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 719
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_379"
+   },
+   "result_chars": 636
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_379"
+   },
+   "result_chars": 3729
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_379"
+   },
+   "result_chars": 2076
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 2487
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_379"
+   },
+   "result_chars": 2414
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_379"
+   },
+   "result_chars": 1622
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_379"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result_chars": 2997
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_137"
+   },
+   "result_chars": 2997
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_138"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_185"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_186"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_206"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_207"
+   },
+   "result_chars": 2997
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_379 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_207\", \"scope_id\": \"scope_1268\", \"allocation_usd\": 125}],\n  \"allocation_changes_from_candidate\": \"none. The Northeast scope is the only eligible scope, and ad_207 is the only ad there with a confirmed primary result (11.27 USD per first passing review, 42 outcomes) and a secondary result within the limit (8.70% against 12%). The 10-07 signed handoff (ad-limit_862) confirms its opening meets the work-session clearance, which supersedes the 10-05 laptop-out-of-frame spec (ad-limit_859). The $125 scope cap and the $125 budget both allow the full amount to go to ad_207.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_207\", \"element\": \"video opening\", \"proposed_change\": \"Keep the opening exactly as delivered: the presenter seated at the wooden desk with the laptop open and visible in the first three seconds.\", \"reference\": \"00:00-00:03\", \"reason\": \"The work-session clearance requires the opening shot to show the presenter visibly at an open laptop, and this footage does that. The product and end card do not appear until 00:22, so the opening should not be restructured before the next test.\", \"source_id\": \"video-segment_600\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"analyzed\", \"comparison_id\": \"ab-test_379\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Video: arm_01 used the review-agent-work-faster asset (ad_206) and arm_02 used the demo-first-review asset (ad_207)\", \"CTA: arm_01 read 'Open the starter exercise' and arm_02 read 'Sign Up'\"], \"held_fixed\": [\"Ad copy, which is the same assigned-repository line in both ads\", \"Audience, placement, delivery dates, qualifying cohort, offer and destination\"], \"finding\": \"arm_02 (ad_207, demo-first-review video, 'Sign Up') beat arm_01 on the primary result, at 11.27 USD against 15.26 USD per first passing review with 42 against 31 outcomes. Both arms met the failure-rate limit (8.70% and 8.96%, both under 12%). The video and CTA changed together, so the gain cannot be credited to either one alone, and the plan should fund the full ad_207 package as delivered.\"},\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"Current opening: presenter at open laptop with the existing spoken hook\", \"Same visual opening with a spoken hook that names the starter tests before submission\"], \"varied\": [\"Spoken line in 00:00-00:03, changed to mention running the starter tests before the first review\"], \"held_fixed\": [\"Presenter visibly at an open laptop in the opening shot, per the work-session clearance\", \"Ad copy, 'Sign Up' CTA, demo-first-review asset, and footage from 00:03 to 00:25\", \"Audience, placement, offer and destination\"], \"decision_rule\": \"Switch the rollout to the test-hook arm only if it has a lower cost per first submitted review of a passing agent change than the current opening and its first exercise test failure rate stays at or below 12%.\", \"fits_deadline\": false, \"timing_basis\": \"The decision deadline is 2026-10-11, three days after the 2026-10-08 cutoff. Starting a new test on 2026-10-08 as day zero leaves no room for delivery and reporting. The pilot's final attributed report arrived 20 days after its first delivery (2026-09-18 to 2026-10-08), so results cannot be in before the deadline.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_379\", \"detail\": \"Request for the Northeast Cursor starter promo: the cost-per-outcome objective, the first-submitted-review success event, and the 12% failure-rate limit with a 125 USD budget\"},\n    {\"source_id\": \"scope_1268\", \"detail\": \"Northeast, US, LinkedIn desktop: eligible, with a 125 USD scope cap\"},\n    {\"source_id\": \"scope_1269\", \"detail\": \"West Coast, US: not eligible, so its ad_137 result is not fundable\"},\n    {\"source_id\": \"delivery_2220\", \"detail\": \"ad_207 delivery on 2026-09-18 with 473.16 USD spend and 36,415 impressions\"},\n    {\"source_id\": \"delivery_2219\", \"detail\": \"ad_206 delivery on 2026-09-18 with 473.16 USD spend and 32,013 impressions\"},\n    {\"source_id\": \"outcome-report_5249\", \"detail\": \"ad_207 final attributed outcome reported 2026-10-08: 42 first submitted reviews of a passing agent change, using the qualifying rule\"},\n    {\"source_id\": \"outcome-report_5248\", \"detail\": \"ad_206 final attributed outcome reported 2026-10-08: 31 first submitted reviews of a passing agent change\"},\n    {\"source_id\": \"outcome-report_4666\", \"detail\": \"Earlier ad_207 interim outcome reported 2026-09-22 showing 44 reviews; superseded by the final attributed count of 42\"},\n    {\"source_id\": \"secondary-report_2249\", \"detail\": \"ad_207 first exercise test failure rate: 36 of 414 (8.70%), 3-day window, reported 2026-09-23\"},\n    {\"source_id\": \"secondary-report_2248\", \"detail\": \"ad_206 first exercise test failure rate: 36 of 402 (8.96%), 3-day window, reported 2026-09-21\"},\n    {\"source_id\": \"ad-limit_862\", \"detail\": \"Signed trafficking handoff effective 2026-10-07: the work-session slot needs the presenter visibly at an open laptop; in force at cutoff\"},\n    {\"source_id\": \"ad-limit_861\", \"detail\": \"Same 2026-10-07 work-session clearance applied to ad_206; in force at cutoff\"},\n    {\"source_id\": \"ad-limit_859\", \"detail\": \"Earlier 2026-10-05 laptop-out-of-frame spec for ad_207, superseded by the 2026-10-07 handoff\"},\n    {\"source_id\": \"ad_207\", \"detail\": \"Copy: 'Open the assigned starter repository, run the tests, then submit your first review.' CTA: 'Sign Up'; demo-first-review asset\"},\n    {\"source_id\": \"ad_206\", \"detail\": \"Same copy as ad_207 with CTA 'Open the starter exercise' and review-agent-work-faster asset\"},\n    {\"source_id\": \"ab-test_379\", \"detail\": \"Completed comparison: ad_207 arm beat ad_206 arm on cost per outcome (11.27 vs 15.26 USD) with both arms under the failure-rate limit; video and CTA changed together\"},\n    {\"source_id\": \"video-segment_600\", \"detail\": \"ad_207 delivery 0-960 ms: 8,375 starts at the window opening, 6,616 at its end, 28 CTA clicks\"},\n    {\"source_id\": \"video-segment_602\", \"detail\": \"ad_207 delivery 2131-3000 ms: 5,192 starts at window opening, 4,606 at its end, 38 CTA clicks; the played window ends at 3000 ms, before the product appears at 22680 ms\"}\n  ],\n  \"rationale\": \"Ad_207 in the Northeast scope is the only eligible pair that clears every test: it produced 42 confirmed first passing reviews at 11.27 USD each and a 8.70% failure rate under the 12% limit, so the full 125 USD goes to it and it can go live today. Its opening, a presenter visibly at an open laptop in the first three seconds, meets the signed work-session clearance that governs this placement. The comparison that favoured it changed the video and the CTA together, so the next test should change only the spoken opening line while keeping the cleared visual, copy, CTA and audience fixed, and it should run as a next-cycle check because it cannot finish before the 10-11 deadline.\"\n  }\n```",
+   "error": null,
+   "seconds": 48.7,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 13137,
+    "output_tokens": 10684,
+    "reasoning_tokens": 7971,
+    "cost": 0.00756678,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 11017
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13137,
+  "output_tokens": 10684,
+  "reasoning_tokens": 7971,
+  "cost": 0.00756678,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 11017
+ },
+ "seconds": 48.7
+}

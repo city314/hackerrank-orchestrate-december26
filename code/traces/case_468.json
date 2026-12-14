@@ -1,0 +1,158 @@
+{
+ "case_id": "case_468",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_468"
+   },
+   "result_chars": 638
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 727
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_468"
+   },
+   "result_chars": 649
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_468"
+   },
+   "result_chars": 2343
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_468"
+   },
+   "result_chars": 1224
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 1475
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_468"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_468"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_468"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result_chars": 1429
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_125"
+   },
+   "result_chars": 1429
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_126"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_182"
+   },
+   "result_chars": 1429
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_468 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_123\", \"scope_id\": \"scope_947\", \"allocation_usd\": 155.0}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_468\", \"detail\": \"Question asks for spend usable for net contribution from retained, eligible Coastal Collection orders by the 2026-06-21 deadline; evidence cutoff 2026-06-18; budget USD 155; secondary limit return rate <= 8.0%.\"},\n    {\"source_id\": \"scope_947\", \"detail\": \"New York, eligible, scope cap USD 155.00, Instagram Stories.\"},\n    {\"source_id\": \"scope_948\", \"detail\": \"Massachusetts, eligible, scope cap USD 125.00, Instagram Stories.\"},\n    {\"source_id\": \"ad-limit_365\", \"detail\": \"Ad_123 limit USD 155.00, effective 2026-06-17, updated operations approval, in force at cutoff; availability is local and cannot be transferred. Supersedes the provisional limit ad-limit_364 (also USD 155).\"},\n    {\"source_id\": \"ad-limit_366\", \"detail\": \"Ad_123 next release effective 2026-06-22, not in force at cutoff; not used.\"},\n    {\"source_id\": \"ad-limit_367\", \"detail\": \"Ad_124 limit USD 77.00 in scope_948, effective 2026-06-17, in force at cutoff; no budget remains for it.\"},\n    {\"source_id\": \"delivery_1764\", \"detail\": \"Ad_123 in scope_947, delivered 2026-06-02, 53,763 impressions, USD 804.10 spend.\"},\n    {\"source_id\": \"delivery_1765\", \"detail\": \"Ad_124 in scope_948, delivered 2026-06-02, 53,715 impressions, USD 804.10 spend.\"},\n    {\"source_id\": \"outcome-report_3707\", \"detail\": \"Ad_123 in scope_947: 253 retained eligible Coastal Collection orders, reported 2026-06-10, before cutoff.\"},\n    {\"source_id\": \"outcome-report_3709\", \"detail\": \"Ad_124 in scope_948: 187 retained eligible Coastal Collection orders, reported 2026-06-10, before cutoff.\"},\n    {\"source_id\": \"secondary-report_1833\", \"detail\": \"Ad_123 in scope_947: Coastal Collection return rate 16 of 336 orders, 4.76%, 7-day window, reported 2026-06-10; meets the <= 8.0% limit.\"},\n    {\"source_id\": \"secondary-report_1834\", \"detail\": \"Ad_124 in scope_948: Coastal Collection return rate 11 of 253 orders, 4.35%, 7-day window, reported 2026-06-10; meets the <= 8.0% limit.\"},\n    {\"source_id\": \"ad_123\", \"detail\": \"Campaign ad 'Check availability for Bose Sport Open Earbuds in the Coastal Collection', CTA 'Shop Now'.\"}\n  ],\n  \"rationale\": \"We recommend placing the full USD 155 in ad_123 in New York (scope_947). It has a confirmed primary result of USD 9,821.90 net value from 253 retained eligible Coastal Collection orders, and its 4.76% return rate is within the 8.0% limit. The spend sits within the scope cap of USD 155 and the in-force ad limit of USD 155, and it uses the entire budget, so no additional spend is unallocated. Ad_124 in Massachusetts is also fundable, but the budget is fully used by this allocation, so it can only be funded if the budget is increased.\"\n}\n```",
+   "error": null,
+   "seconds": 17.7,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 8061,
+    "output_tokens": 3519,
+    "reasoning_tokens": 2261,
+    "cost": 0.00296908,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 5941
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8061,
+  "output_tokens": 3519,
+  "reasoning_tokens": 2261,
+  "cost": 0.00296908,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 5941
+ },
+ "seconds": 17.7
+}

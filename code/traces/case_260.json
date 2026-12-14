@@ -1,0 +1,168 @@
+{
+ "case_id": "case_260",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_260"
+   },
+   "result_chars": 807
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result_chars": 708
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_260"
+   },
+   "result_chars": 612
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_260"
+   },
+   "result_chars": 3348
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_260"
+   },
+   "result_chars": 272
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result_chars": 1869
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_260"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_260"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_260"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_157"
+   },
+   "result_chars": 1266
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_158"
+   },
+   "result_chars": 1266
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result_chars": 1266
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "result_chars": 1310
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_48"
+   },
+   "result_chars": 1310
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_49"
+   },
+   "result_chars": 1266
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_260 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_47\", \"scope_id\": \"scope_457\", \"allocation_usd\": 60}],\n  \"allocation_changes_from_candidate\": \"none. The only fundable pair is ad_47 in scope_457, and its approved ad limit of 60 applies, so the allocation stays at 60. The rest of the budget stays unallocated because no other pair is supported by a confirmed primary result.\",\n  \"creative_recommendations\": [{\"ad_variant_id\": \"ad_47\", \"element\": \"ad copy and CTA on the ROI image\", \"proposed_change\": \"Keep the copy 'Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.' and the 'Download' CTA unchanged while the test runs. Do not change the image until the proposed comparison is read.\", \"reference\": \"Copy line: 'Sizing your next AI deployment? Download the NVIDIA DGX guide...'\", \"reason\": \"This is the only ad in the eligible scope with a confirmed download result, and its copy and CTA match the guide download event being measured.\", \"source_id\": \"ad_47\"}],\n  \"comparisons\": [\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"ad_47 copy and Download CTA on the ROI image (current)\", \"ad_47 copy and Download CTA on the build image showing a woman at a data center rack\"], \"varied\": [\"image\"], \"held_fixed\": [\"ad copy\", \"CTA\", \"scope_457 targeting and placement\", \"primary and secondary measurement window\"], \"decision_rule\": \"Move funding to the build-image arm only if it shows a confirmed cost_per_outcome lower than the current arm's 5.29 and a failed_guide_delivery_rate at or below 8.0%. Otherwise keep the current image.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_260\", \"detail\": \"Decision deadline 2026-08-22, as-of 2026-08-19, budget 120 USD, primary metric cost per unique confirmed guide download, secondary failed_guide_delivery_rate at or below 8.0%.\"},\n    {\"source_id\": \"scope_457\", \"detail\": \"Northeast, Facebook feed, mobile iOS, eligible, scope cap 120 USD.\"},\n    {\"source_id\": \"scope_458\", \"detail\": \"West Coast, Android, not eligible, so no spend can be allocated there.\"},\n    {\"source_id\": \"ad-limit_98\", \"detail\": \"ad_47 in scope_457 capped at 60 USD, effective 2026-08-18, in force at the cutoff.\"},\n    {\"source_id\": \"outcome-report_2081\", \"detail\": \"ad_47 unique confirmed guide downloads: 36, reported 2026-08-11.\"},\n    {\"source_id\": \"secondary-report_1080\", \"detail\": \"ad_47 failed_guide_delivery_rate 12 of 226 (5.31%), reported 2026-08-11, within the 8.0% limit.\"},\n    {\"source_id\": \"delivery_1011\", \"detail\": \"ad_47 delivery in scope_457 on 2026-08-06, 190.41 USD spend, 547 clicks.\"},\n    {\"source_id\": \"outcome-report_2082\", \"detail\": \"ad_46 in scope_457 unique confirmed download report still pending, settles 2026-08-23, after the decision deadline.\"},\n    {\"source_id\": \"delivery_1010\", \"detail\": \"ad_46 in scope_457 delivery on 2026-08-06, 160.35 USD spend, 821 clicks; not fundable while its primary result is pending.\"},\n    {\"source_id\": \"outcome-report_2086\", \"detail\": \"Dashboard placeholder count of 0 is not the signed qualifying outcome and was not used for any decision.\"},\n    {\"source_id\": \"outcome-report_2083\", \"detail\": \"Published after the cutoff, not used for any decision.\"}\n  ],\n  \"rationale\": \"We commit 60 USD to ad_47 in the Northeast scope, its approved ceiling, because it has 36 confirmed unique guide downloads at 5.29 USD each and a 5.31% failed delivery rate, which is inside the 8% limit. We are not funding ad_46 because its confirmed download count does not settle until 2026-08-23, after the 2026-08-22 decision date, so there is no settled zero count that would justify a follow-up ad_46 creative test. The West Coast scope is not eligible, so the remaining budget stays unallocated until a comparison shows a better image for ad_47.\"\n}\n```",
+   "error": null,
+   "seconds": 22.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 9282,
+    "output_tokens": 4597,
+    "reasoning_tokens": 3061,
+    "cost": 0.00375228,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 7162
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref outcome-report_2083: after cutoff"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9282,
+  "output_tokens": 4597,
+  "reasoning_tokens": 3061,
+  "cost": 0.00375228,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 7162
+ },
+ "seconds": 22.9
+}

@@ -1,0 +1,166 @@
+{
+ "case_id": "case_103",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_103"
+   },
+   "result_chars": 707
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result_chars": 753
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_103"
+   },
+   "result_chars": 638
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_103"
+   },
+   "result_chars": 2955
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_103"
+   },
+   "result_chars": 1477
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result_chars": 1974
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_103"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_103"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_103"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_160"
+   },
+   "result_chars": 2246
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_161"
+   },
+   "result_chars": 2246
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result_chars": 2246
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "result_chars": 2647
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_56"
+   },
+   "result_chars": 2246
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_57"
+   },
+   "result_chars": 2647
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_103 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_55\", \"scope_id\": \"scope_1115\", \"allocation_usd\": 108}],\n  \"allocation_changes_from_candidate\": \"Moved the reserved spend from ad_54 ($130) to ad_55 ($108). The follow-up limit ad-limit_644 for ad_55 requires the artwork to name provider and model as the tracing dimensions and requires the Request a demo destination. ad_55 meets both, and its $108 cap is the lower in-force limit. ad_54 uses the Learn More CTA and ownership-awareness copy, and ad-limit_647 ties it to the same placement sign-off, so it is not eligible for this reserved follow-up slot. ad_161 sits in scope_1116, which is not eligible for funding.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_55\", \"element\": \"subhead\", \"proposed_change\": \"Keep the line \\\"Trace changes by provider and model.\\\" as the subhead, and keep the copy \\\"Give Finance a clearer view of connected AI spend across supported providers.\\\"\", \"reference\": \"Subhead at about 33% vertical position\", \"reason\": \"The follow-up sign-off requires the artwork to explicitly name provider and model as the dimensions for tracing AI spend.\", \"source_id\": \"ad-limit_644\"},\n    {\"ad_variant_id\": \"ad_55\", \"element\": \"call to action\", \"proposed_change\": \"Keep the CTA as \\\"Request a demo\\\" and keep the \\\"Explore it in a demo\\\" line in the copy.\", \"reference\": \"CTA field: Request a demo\", \"reason\": \"The reserved destination for this follow-up requires Request a demo, and ad_55 is the only supplied ad that uses it.\", \"source_id\": \"ad-limit_644\"},\n    {\"ad_variant_id\": \"ad_55\", \"element\": \"dashboard figures\", \"proposed_change\": \"Before publishing, either verify the sample figures ($1,090 Cursor spend, $106K total spend, $9.51 per million tokens, 2.46B output tokens) or relabel them clearly as sample data. Keep the headline \\\"AI spend changed. Know why.\\\" unchanged.\", \"reference\": \"UI card at about 49% to 75% vertical position\", \"reason\": \"The figures are unverified in the artwork, and the image does not say whether they are real customer data.\", \"source_id\": \"ad_55\"}\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_103\", \"detail\": \"Question asks which supplied ad is eligible for the Northeast follow-up slot before the 2026-01-19 deadline, with a cutoff of 2026-01-15 and a 130 USD budget.\"},\n    {\"source_id\": \"scope_1115\", \"detail\": \"Northeast US LinkedIn scope, eligible, scope cap 130 USD; the only eligible scope.\"},\n    {\"source_id\": \"scope_1116\", \"detail\": \"West Coast US LinkedIn scope, not eligible, so ad_161 cannot be funded here.\"},\n    {\"source_id\": \"ad-limit_644\", \"detail\": \"Effective 2026-01-14 limit on ad_55 at 108 USD; provider-monitoring follow-up requires provider and model in the artwork and a Request a demo destination.\"},\n    {\"source_id\": \"ad-limit_647\", \"detail\": \"Effective 2026-01-14 limit on ad_54 at 130 USD; cross-checked against the same placement sign-off, with the same provider and model and Request a demo requirements.\"},\n    {\"source_id\": \"ad-limit_646\", \"detail\": \"Effective 2026-01-11 limit on ad_54 at 130 USD for the ownership-awareness Learn More placement.\"},\n    {\"source_id\": \"ad-limit_643\", \"detail\": \"Effective 2026-01-11 limit on ad_55 at 130 USD for the ownership-awareness Learn More placement.\"},\n    {\"source_id\": \"delivery_2009\", \"detail\": \"ad_55 delivery in scope_1115 on 2025-07-22, 315.6 USD spend, 613 interactions.\"},\n    {\"source_id\": \"outcome-report_4221\", \"detail\": \"Attended qualified Token Spend Management demo count of 24 for ad_55, reported 2025-07-27, before the cutoff.\"},\n    {\"source_id\": \"secondary-report_2072\", \"detail\": \"Qualified demo no-show rate for ad_55 of 16.98 percent (18 of 106), 3-day window, reported 2025-07-27, within the 20 percent limit.\"},\n    {\"source_id\": \"delivery_2008\", \"detail\": \"ad_54 delivery in scope_1115 on 2025-07-22, 315.6 USD spend, 399 clicks; not selected for the follow-up slot.\"},\n    {\"source_id\": \"outcome-report_4219\", \"detail\": \"Attended qualified demo count of 24 for ad_54, reported 2025-07-27, before the cutoff.\"},\n    {\"source_id\": \"secondary-report_2071\", \"detail\": \"Qualified demo no-show rate for ad_54 of 17.74 percent (11 of 62), 3-day window, reported 2025-07-25.\"}\n  ],\n  \"rationale\": \"The Northeast follow-up slot is best served by ad_55 at 108 USD, the lowest in-force limit for that ad, because it is the only supplied ad whose artwork names provider and model and whose CTA is Request a demo. It produced 24 attended qualified demos in the Northeast scope with a no-show rate within the 20 percent limit, which supports the cost-per-outcome goal. ad_54 is not reserved because its Learn More CTA and ownership copy do not meet the follow-up sign-off, and the rest of the budget stays uncommitted.\"\n}\n```",
+   "error": null,
+   "seconds": 28.0,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12694,
+    "output_tokens": 6258,
+    "reasoning_tokens": 4322,
+    "cost": 0.0052651799999999995,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10574
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12694,
+  "output_tokens": 6258,
+  "reasoning_tokens": 4322,
+  "cost": 0.0052651799999999995,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 10574
+ },
+ "seconds": 28.0
+}

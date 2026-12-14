@@ -1,0 +1,176 @@
+{
+ "case_id": "case_36",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_36"
+   },
+   "result_chars": 947
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 924
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_36"
+   },
+   "result_chars": 299
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_36"
+   },
+   "result_chars": 2328
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_36"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 2156
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_36"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_36"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 3040
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_36"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_06"
+   },
+   "result_chars": 1358
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_07"
+   },
+   "result_chars": 1398
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_08"
+   },
+   "result_chars": 1358
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result_chars": 2063
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_10"
+   },
+   "result_chars": 1535
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "result_chars": 1325
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_145"
+   },
+   "result_chars": 2063
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_36 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_09\", \"scope_id\": \"scope_1379\", \"allocation_usd\": 125.0}],\n  \"allocation_changes_from_candidate\": \"None. Per-unit contribution alone favors ad_11 ($25 against $22), but the block's value also depends on how many qualifying units each ad produces per dollar. On the same $1,340.64 of spend, ad_09 produced 280 net fulfilled featured Apple units (outcome-report_4980) against 224 for ad_11 (outcome-report_4982), so ad_09 returns more contribution from the $125 block.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_09\", \"element\": \"headline claim\", \"proposed_change\": \"Confirm that the Apple-conducted heart-rate accuracy study supports 'The most accurate heart rate sensing in a wearable' before the $125 block runs, or soften the headline to a claim the study covers.\", \"reference\": \"Apple-conducted study of heart rate accuracy, July-Aug, 2026, using wearables commercially available as of June 2026\", \"reason\": \"The superlative claim depends on a single cited study, and the ad runs for Target, so an unsupported comparative claim creates compliance risk for a paid placement.\", \"source_id\": \"ad_09\"},\n    {\"ad_variant_id\": \"ad_09\", \"element\": \"call to action destination\", \"proposed_change\": \"Align the printed destination with the Target offer, for example Target.com/CircleCard, instead of apple.com/HRAccuracy, or make the Target destination the only action prompt.\", \"reference\": \"Visit http://apple.com/HRAccuracy\", \"reason\": \"The ad is labelled 'Shop Now' and says 'Available at Target', but its only printed action sends shoppers to an Apple page rather than the Target purchase path.\", \"source_id\": \"ad_09\"}\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_36\", \"detail\": \"Signed contribution terms effective 2026-12-15 (before the 2026-12-16 cutoff): $25 per qualifying unit for ad_11 and $22 for ad_09; no ad-specific limits are in force.\"},\n    {\"source_id\": \"campaign_02\", \"detail\": \"Net fulfilled featured Apple unit is the qualifying outcome; both funnel and outcome reports settled before the cutoff.\"},\n    {\"source_id\": \"scope_1379\", \"detail\": \"Eligible Twin Cities Instagram feed scope with a $125 cap, which matches the requested block.\"},\n    {\"source_id\": \"outcome-report_4980\", \"detail\": \"ad_09 recorded 280 net fulfilled featured Apple units, reported 2026-12-06.\"},\n    {\"source_id\": \"outcome-report_4979\", \"detail\": \"ad_09 recorded 1,162 featured units ordered, reported 2026-12-03.\"},\n    {\"source_id\": \"outcome-report_4982\", \"detail\": \"ad_11 recorded 224 net fulfilled featured Apple units, reported 2026-12-06.\"},\n    {\"source_id\": \"delivery_2372\", \"detail\": \"ad_09 delivery in scope_1379 with $1,340.64 spend on 2026-12-01.\"},\n    {\"source_id\": \"delivery_2373\", \"detail\": \"ad_11 delivery in scope_1379 with $1,340.64 spend on 2026-12-01.\"},\n    {\"source_id\": \"secondary-report_2383\", \"detail\": \"ad_09 late gift fulfillment rate of 3.61% (42 of 1,162), within the 6.0% limit.\"},\n    {\"source_id\": \"secondary-report_2384\", \"detail\": \"ad_11 late gift fulfillment rate of 3.85% (28 of 728), within the 6.0% limit.\"}\n  ],\n  \"rationale\": \"Lead the $125 block with ad_09 in scope_1379. Although ad_11 earns more per qualifying unit, ad_09 produced 280 net fulfilled featured units on the same $1,340.64 of spend against 224 for ad_11, so it delivers more contribution from this block. Both ads meet the 6.0% late-gift limit (3.61% for ad_09), and the block fits within the scope cap with no ad-specific limit in force.\"\n}\n```",
+   "error": null,
+   "seconds": 25.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 11673,
+    "output_tokens": 5177,
+    "reasoning_tokens": 3737,
+    "cost": 0.00452048,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 9553
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_02: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11673,
+  "output_tokens": 5177,
+  "reasoning_tokens": 3737,
+  "cost": 0.00452048,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 9553
+ },
+ "seconds": 25.3
+}

@@ -1,0 +1,193 @@
+{
+ "case_id": "case_164",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_164"
+   },
+   "result_chars": 992
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result_chars": 664
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_164"
+   },
+   "result_chars": 545
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_164"
+   },
+   "result_chars": 3573
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_164"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result_chars": 2567
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_164"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_164"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_164"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_02"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_03"
+   },
+   "result_chars": 1974
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_04"
+   },
+   "result_chars": 1675
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_05"
+   },
+   "result_chars": 1422
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_143"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_144"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_212"
+   },
+   "result_chars": 1422
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_213"
+   },
+   "result_chars": 1538
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_164 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_01\", \"scope_id\": \"scope_400\", \"allocation_usd\": 120}],\n  \"allocation_changes_from_candidate\": \"none. The candidate allocation stands. Its primary figure uses the 27-count from the operational dashboard export (outcome-report_5212), but that export counts repeated household submissions and pending model checks, so it does not match the signed one-per-household seven-day reconciliation. Using the signed reconciliation (outcome-report_1879, 23 confirmed requests for ad_01 in scope_400, reported 2026-01-26), ad_01 still has more confirmed requests than ad_05 (outcome-report_1881, 17) at the same spend, so the plan does not change.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_164\", \"detail\": \"Decision deadline 2026-01-29 to 2026-02-01; budget USD 120; success event confirmed_eligible_kit_request; secondary limit kit_eligibility_rejection_rate at or below 12.0%.\"},\n    {\"source_id\": \"campaign_01\", \"detail\": \"Wall-anchoring kit campaign; the brief sets one-time counting of each confirmed eligible request.\"},\n    {\"source_id\": \"scope_400\", \"detail\": \"New York City, Facebook feed, eligible, scope cap USD 120.\"},\n    {\"source_id\": \"scope_401\", \"detail\": \"Toronto, not eligible; excluded from funding.\"},\n    {\"source_id\": \"ad_01\", \"detail\": \"Client campaign ad: 'Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.', CTA Learn More.\"},\n    {\"source_id\": \"delivery_923\", \"detail\": \"ad_01 in scope_400, delivered 2026-01-18, spend USD 111.83, 11,022 impressions.\"},\n    {\"source_id\": \"outcome-report_1879\", \"detail\": \"Signed seven-day reconciliation for ad_01 in scope_400: 23 confirmed eligible kit requests, reported 2026-01-26; used as the count of record.\"},\n    {\"source_id\": \"outcome-report_5212\", \"detail\": \"Operational dashboard export for ad_01 in scope_400: 27 requests, reported 2026-01-29; includes repeated household submissions and pending model checks, so not used as the confirmed count.\"},\n    {\"source_id\": \"secondary-report_992\", \"detail\": \"ad_01 in scope_400 kit_eligibility_rejection_rate: 12 of 129, 9.3%, within the 12.0% limit.\"},\n    {\"source_id\": \"outcome-report_1878\", \"detail\": \"Funnel count of 129 kit requests started for ad_01 in scope_400, reported 2026-01-19.\"},\n    {\"source_id\": \"outcome-report_1881\", \"detail\": \"Signed seven-day reconciliation for ad_05 in scope_400: 17 confirmed eligible kit requests, reported 2026-01-26; the next-best fundable option at the same spend.\"},\n    {\"source_id\": \"secondary-report_993\", \"detail\": \"ad_05 in scope_400 kit_eligibility_rejection_rate: 10 of 104, 9.62%, within the 12.0% limit.\"},\n    {\"source_id\": \"outcome-report_1882\", \"detail\": \"Report published after the 2026-01-29 cutoff; excluded from funding decisions.\"}\n  ],\n  \"rationale\": \"Our plan places the full USD 120 in the New York City scope on the ad that has the most confirmed eligible kit requests in the signed seven-day reconciliation (23), at a 9.3% rejection rate that sits within the 12.0% limit. The dashboard count of 27 was not used because it includes repeated household submissions and pending checks, which do not match the one-per-household success event. This answers your question: ad_01 is the creative to fund, supported by the signed reconciliation count of 23 and the secondary count of 12 rejections out of 129.\"\n}\n```",
+   "error": null,
+   "seconds": 19.0,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 11910,
+    "output_tokens": 3750,
+    "reasoning_tokens": 2389,
+    "cost": 0.00385438,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 9790
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_01: unknown id",
+  "dropped evidence ref outcome-report_1882: after cutoff"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11910,
+  "output_tokens": 3750,
+  "reasoning_tokens": 2389,
+  "cost": 0.00385438,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 9790
+ },
+ "seconds": 19.0
+}

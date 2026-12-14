@@ -1,0 +1,174 @@
+{
+ "case_id": "case_365",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_365"
+   },
+   "result_chars": 640
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 708
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_365"
+   },
+   "result_chars": 601
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_365"
+   },
+   "result_chars": 2373
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_365"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 1929
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_365"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_365"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_365"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "result_chars": 2907
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_129"
+   },
+   "result_chars": 2907
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_130"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_183"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_208"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_209"
+   },
+   "result_chars": 2907
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_365 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_127\", \"scope_id\": \"scope_877\", \"allocation_usd\": 160}],\n  \"allocation_changes_from_candidate\": \"None. The full $160 goes to ad_127 in scope_877 because it has the lowest confirmed cost per retained order with a featured Creme Bar (4.79 USD) among fundable pairs. Its in-force ad limits, ad-limit_296 and ad-limit_297, both allow $160, which matches the scope cap and the budget. The ad-limit_298 release takes effect on 2026-05-11, after the decision deadline and not in force at cutoff, so it does not add funding.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_365\", \"detail\": \"Decision as of 2026-05-06 with a $160 budget, cost per retained order with a featured Creme Bar as the objective, and a featured_bar_substitution_rate limit of 10% or less.\"},\n    {\"source_id\": \"scope_877\", \"detail\": \"Eligible US Northeast scope on Instagram feed, with a $160 scope cap.\"},\n    {\"source_id\": \"scope_878\", \"detail\": \"Eligible US Midwest scope on Instagram feed, with a $160 scope cap; its ad limit is $80.\"},\n    {\"source_id\": \"ad_127\", \"detail\": \"Client ad (Affogato pickup copy, 15s video) with confirmed cost per retained order of 4.79 USD on 336 retained orders and a substitution rate of 6.38%, which meets the 10% limit.\"},\n    {\"source_id\": \"ad_128\", \"detail\": \"Client ad (6s video) with confirmed cost per retained order of 6.39 USD on 252 retained orders and a substitution rate of 7.59%, which meets the limit; not funded because the budget is used by ad_127 and its $80 local backup limit is not needed.\"},\n    {\"source_id\": \"ad-limit_296\", \"detail\": \"In-force provisional limit of $160 for ad_127 in scope_877, effective 2026-04-30.\"},\n    {\"source_id\": \"ad-limit_297\", \"detail\": \"In-force updated operations approval of $160 for ad_127 in scope_877, effective 2026-05-05; availability is local and cannot be transferred to other scopes.\"},\n    {\"source_id\": \"ad-limit_298\", \"detail\": \"Next release for ad_127 effective 2026-05-11; not in force at cutoff and after the decision deadline, so it was not used.\"},\n    {\"source_id\": \"ad-limit_299\", \"detail\": \"In-force approved local backup capacity of $80 for ad_128 in scope_878, effective 2026-05-05.\"},\n    {\"source_id\": \"delivery_1662\", \"detail\": \"ad_127 delivery on 2026-04-15 in scope_877 with $1,609.58 spend.\"},\n    {\"source_id\": \"delivery_1663\", \"detail\": \"ad_128 delivery on 2026-04-15 in scope_878 with $1,609.58 spend.\"},\n    {\"source_id\": \"outcome-report_3494\", \"detail\": \"Funnel report for ad_127 showing 658 featured bar orders placed, reported 2026-04-16.\"},\n    {\"source_id\": \"outcome-report_3495\", \"detail\": \"Outcome report for ad_127 showing 336 retained orders with a featured Creme Bar, reported 2026-04-20, before the cutoff.\"},\n    {\"source_id\": \"secondary-report_1731\", \"detail\": \"Substitution report for ad_127 showing 42 substitutions out of 658 orders over a 3-day window, reported 2026-04-19.\"},\n    {\"source_id\": \"outcome-report_3497\", \"detail\": \"Outcome report for ad_128 showing 252 retained orders with a featured Creme Bar, reported 2026-04-20.\"},\n    {\"source_id\": \"secondary-report_1732\", \"detail\": \"Substitution report for ad_128 showing 110 substitutions out of 1,450 orders over a 3-day window, reported 2026-04-19.\"}\n  ],\n  \"rationale\": \"The $160 budget goes entirely to ad_127 in the US Northeast, which has the lowest confirmed cost per retained order with a featured Creme Bar and a substitution rate within the 10% limit. Its in-force ad limits and scope cap both allow the full $160, and its results were reported before the cutoff. Ad_128 in the Midwest is also fundable but costs more per retained order, and the budget does not cover both, so no spend is left unallocated.\"\n}\n```",
+   "error": null,
+   "seconds": 20.7,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 17738,
+    "output_tokens": 4204,
+    "reasoning_tokens": 2681,
+    "cost": 0.00524698,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 15618
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 17738,
+  "output_tokens": 4204,
+  "reasoning_tokens": 2681,
+  "cost": 0.00524698,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 15618
+ },
+ "seconds": 20.7
+}

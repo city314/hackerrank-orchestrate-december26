@@ -1,0 +1,182 @@
+{
+ "case_id": "case_433",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_433"
+   },
+   "result_chars": 810
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 1025
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_433"
+   },
+   "result_chars": 1105
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_433"
+   },
+   "result_chars": 3281
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_433"
+   },
+   "result_chars": 1239
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 2509
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_433"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_433"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_433"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_149"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_150"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_210"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_211"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_26"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_27"
+   },
+   "result_chars": 2267
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_433 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_24\", \"scope_id\": \"scope_253\", \"allocation_usd\": 110}],\n  \"allocation_changes_from_candidate\": \"none. The rollout stays at $110, the cap for this US scope. The $22 test slot is paid from the $30 left after that rollout, so the test does not change the rollout allocation.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"element\": \"image headline\",\n      \"proposed_change\": \"Keep the image unchanged for this test. Before the next test, either substantiate 'A faster way to tame API sprawl.' or replace it with a claim the guide supports.\",\n      \"reference\": \"29.2%\",\n      \"reason\": \"The headline makes a speed claim with no basis shown in the ad, and the same image is shared by both arms of the proposed test.\",\n      \"source_id\": \"ad_24\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"current opening: 'Teams building the same API twice?'\", \"new opening: 'Find out who owns each API before your next platform review.'\"],\n      \"varied\": [\"Opening line of the ad copy: arm B adds 'Find out who owns each API before your next platform review.' before the current copy\"],\n      \"held_fixed\": [\"General guide PDF (api-platform-guide-908447204974668.jpg)\", \"Download CTA\", \"Image\", \"Scope scope_253 (US, platform engineering leads, Facebook feed, desktop)\", \"Remaining copy line 'Teams building the same API twice? Download Postman's platform engineering guide...'\"],\n      \"decision_rule\": \"If the new opening has a lower cost per unique confirmed intended guide download than the current opening and both arms keep failed_guide_delivery_rate at or below 8%, move the rollout budget to the new opening. If the new opening is not lower on cost, or either arm is above 8%, keep the current opening.\",\n      \"estimated_cost_usd\": 22,\n      \"cost_basis\": \"Accelerated slot of $22 total for both arms; the slot terms state no separate per-arm or setup fee.\",\n      \"fits_deadline\": true,\n      \"timing_basis\": \"Start February 22 (day zero). Delivery takes 1 day (16 per arm per day for 16 per arm), so delivery ends February 23. Two review days then give a result date of February 25, which is the decision deadline.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_433\", \"detail\": \"Decision deadline February 25, evidence cutoff February 22, budget $140, cost per unique confirmed intended guide download with failed_guide_delivery_rate at or below 8%.\"},\n    {\"source_id\": \"scope_253\", \"detail\": \"The only eligible scope: US, platform engineering leads, Facebook feed, desktop, with a $110 scope cap.\"},\n    {\"source_id\": \"delivery_715\", \"detail\": \"ad_24 in scope_253 delivered on February 16: $90 spend, 6,000 impressions, 126 clicks.\"},\n    {\"source_id\": \"outcome-report_1486\", \"detail\": \"17 unique confirmed intended guide downloads for ad_24 in scope_253, reported February 18, giving a cost per outcome of $5.29.\"},\n    {\"source_id\": \"outcome-report_1485\", \"detail\": \"18 eligible first delivery attempts for ad_24 in scope_253, reported February 18.\"},\n    {\"source_id\": \"secondary-report_813\", \"detail\": \"1 failed delivery out of 18 attempts (5.56%) over a 2-day window, within the 8% limit.\"},\n    {\"source_id\": \"ad-limit_698\", \"detail\": \"In force from February 21. Standard slot: $28, 24 per arm, 12 per arm per day, so 2 delivery days and a February 26 result. Accelerated slot: $22, 16 per arm, 16 per arm per day, 17 approved unique users per arm. Slots are mutually exclusive.\"},\n    {\"source_id\": \"ad-limit_697\", \"detail\": \"Provisional accelerated quote of $19 with an audience roster that was not deduplicated. Not used for the test terms; its $110 maximum matches the scope cap.\"},\n    {\"source_id\": \"ad_24\", \"detail\": \"Current ad copy 'Teams building the same API twice?' and the general guide PDF used in the rollout.\"},\n    {\"source_id\": \"ad_149\", \"detail\": \"Client copy with the opening line 'Find out who owns each API before your next platform review.' used as the new opening in the proposed test.\"},\n    {\"source_id\": \"scope_255\", \"detail\": \"Not eligible. ad_27 there has no confirmed primary or secondary result, so it cannot be funded.\"}\n  ],\n  \"rationale\": \"The $110 rollout of the general guide ad (ad_24) stays in the only eligible US scope, where it has 17 confirmed unique downloads at $5.29 each and a 5.56% failed delivery rate, within your 8% limit. The Standard test slot would not settle until February 26, one day after your deadline, so the Accelerated slot at $22 is the largest test that settles on February 25 and fits the remaining $30 of your $140 budget. If your decision deadline moved to February 26 or later, the $28 Standard slot would also fit the remaining budget.\"\n}\n```",
+   "error": null,
+   "seconds": 42.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 14035,
+    "output_tokens": 9235,
+    "reasoning_tokens": 7439,
+    "cost": 0.0070218799999999994,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 11915
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 14035,
+  "output_tokens": 9235,
+  "reasoning_tokens": 7439,
+  "cost": 0.0070218799999999994,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 11915
+ },
+ "seconds": 42.4
+}

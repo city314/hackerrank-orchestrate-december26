@@ -1,0 +1,166 @@
+{
+ "case_id": "case_205",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_205"
+   },
+   "result_chars": 885
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result_chars": 687
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_205"
+   },
+   "result_chars": 635
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_205"
+   },
+   "result_chars": 3571
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_205"
+   },
+   "result_chars": 1099
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result_chars": 1847
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_205"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_205"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_205"
+   },
+   "result_chars": 455
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_164"
+   },
+   "result_chars": 2516
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_165"
+   },
+   "result_chars": 2516
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_63"
+   },
+   "result_chars": 2516
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_64"
+   },
+   "result_chars": 3887
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_65"
+   },
+   "result_chars": 3887
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_66"
+   },
+   "result_chars": 2516
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_205 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_63\", \"scope_id\": \"scope_1392\", \"allocation_usd\": 85},\n    {\"ad_variant_id\": \"ad_64\", \"scope_id\": \"scope_1393\", \"allocation_usd\": 55}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The $85 limit in ad-limit_510 is the current signed clearance and replaces the provisional $65 limit in ad-limit_509. The $140 limit in ad-limit_512 is not in force at the 2026-09-15 cutoff and takes effect 2026-09-18, after the decision deadline, so it is not used. ad_64's $80 limit in ad-limit_511 does not bind; the remaining $55 of the $140 budget does.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_63\", \"element\": \"opening copy\", \"proposed_change\": \"Use 'New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.' as the opening line in the copy comparison, with the Battle Royale image and 'Install Now' CTA unchanged.\", \"reference\": \"First sentence of ad_63 ad copy ('Want to see how Battle Royale works?')\", \"reason\": \"This is the only copy element changed in the proposed test, so any difference in verified opens can be attributed to the explanation of the first session.\", \"source_id\": \"ad_63\"},\n    {\"ad_variant_id\": \"ad_63\", \"element\": \"bottom legal block\", \"proposed_change\": \"Check the legal and helpline text for legibility at feed size before the ad runs, and confirm the helpline and URL text against the source file.\", \"reference\": \"Bottom legal block at 66.7% vertical position\", \"reason\": \"The legal block is very small and low-contrast on the dark background, and the ad is funded at $85 in scope_1392.\", \"source_id\": \"ad_63\"},\n    {\"ad_variant_id\": \"ad_64\", \"element\": \"headline prize claim and footnote\", \"proposed_change\": \"Verify the $50,000 headline, the single-contest attribution and the $0.47 average-results footnote, including its dates, against the source file before any further spend or test.\", \"reference\": \"'THIS PLAYER WON $50,000 WITH ONE $3 LINEUP' and the asterisked footnote at 74% vertical position\", \"reason\": \"The headline describes one winning result, and the footnote dates are later than the 2026-09-15 evidence cutoff, so the claim and its support need confirmation.\", \"source_id\": \"ad_64\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"ad_63 as delivered: 'Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.'\", \"ad_63 with the first-session opening: 'New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.'\"], \"varied\": [\"Opening copy sentence explaining the first session\"], \"held_fixed\": [\"Battle Royale image (media/draftkings/battle-royale-app-1697032385453118.jpg)\", \"'Install Now' CTA\", \"scope_1392 audience, placement, device and language\", \"Outcome definition eligible_attributed_first_app_open\", \"Eligibility rejection rate as the secondary metric\"], \"decision_rule\": \"Replace the current opening copy in the next allocation only if the first-session arm has a lower cost per eligible_attributed_first_app_open than the as-delivered arm, both confirmed at the same cutoff, and its install_eligibility_rejection_rate is at or below 5.0%. Otherwise keep the current copy.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_205\", \"detail\": \"Question on splitting $140 across two approved markets, with an evidence cutoff of 2026-09-15 and a decision deadline of 2026-09-17; success event eligible_attributed_first_app_open; secondary limit install_eligibility_rejection_rate <= 5.0%.\"},\n    {\"source_id\": \"scope_1392\", \"detail\": \"Eligible US designated area A, Facebook feed, iOS, $140 scope cap.\"},\n    {\"source_id\": \"scope_1393\", \"detail\": \"Eligible US designated area B, Facebook feed, Android, no scope-level cap.\"},\n    {\"source_id\": \"ad_63\", \"detail\": \"Battle Royale copy in scope_1392; cost per eligible first app open 3.13 USD; rejection rate 2.8% (18/642), meets the limit.\"},\n    {\"source_id\": \"ad_64\", \"detail\": \"First-session copy in scope_1393; cost per eligible first app open 4.35 USD; rejection rate 2.65% (15/565), meets the limit.\"},\n    {\"source_id\": \"ad_164\", \"detail\": \"Not funded in scope_1392: cost per eligible first app open 2.37 USD, but rejection rate 9.57% (45/470) breaches the 5.0% limit.\"},\n    {\"source_id\": \"delivery_2390\", \"detail\": \"ad_63 delivery 2026-09-04; spend 860.97 USD; 67,204 impressions.\"},\n    {\"source_id\": \"delivery_2391\", \"detail\": \"ad_64 delivery 2026-09-04; spend 860.97 USD; 64,741 impressions.\"},\n    {\"source_id\": \"delivery_2392\", \"detail\": \"ad_164 delivery 2026-09-04; spend 860.97 USD; 57,136 impressions.\"},\n    {\"source_id\": \"outcome-report_5016\", \"detail\": \"ad_63 eligible_attributed_first_app_open count 275, reported 2026-09-07.\"},\n    {\"source_id\": \"outcome-report_5018\", \"detail\": \"ad_64 eligible_attributed_first_app_open count 198, reported 2026-09-07.\"},\n    {\"source_id\": \"outcome-report_5020\", \"detail\": \"ad_164 eligible_attributed_first_app_open count 363, reported 2026-09-07.\"},\n    {\"source_id\": \"secondary-report_2401\", \"detail\": \"ad_63 install_eligibility_rejection_rate 18/642 over 3 days, reported 2026-09-08.\"},\n    {\"source_id\": \"secondary-report_2402\", \"detail\": \"ad_64 install_eligibility_rejection_rate 15/565 over 3 days, reported 2026-09-08.\"},\n    {\"source_id\": \"secondary-report_2403\", \"detail\": \"ad_164 install_eligibility_rejection_rate 45/470 over 3 days, reported 2026-09-07.\"},\n    {\"source_id\": \"ad-limit_510\", \"detail\": \"ad_63 in scope_1392: $85 current signed spend clearance, effective 2026-09-14, in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_509\", \"detail\": \"ad_63 in scope_1392: $65 earlier provisional limit, effective 2026-09-08, superseded by ad-limit_510.\"},\n    {\"source_id\": \"ad-limit_512\", \"detail\": \"ad_63 in scope_1392: $140 limit effective 2026-09-18, not in force at cutoff and after the decision deadline.\"},\n    {\"source_id\": \"ad-limit_511\", \"detail\": \"ad_64 in scope_1393: $80 current signed spend clearance, effective 2026-09-14, in force at cutoff.\"}\n  ],\n  \"rationale\": \"Put $85 on ad_63 in scope_1392, which has the lowest cost per eligible first app open among the eligible ads that meet the 5% rejection limit (3.13 USD at 2.8%), and $55 on ad_64 in scope_1393 (4.35 USD at 2.65%) to use the full $140 within the current clearances. The proposed first-session copy comparison is awaiting approval and has no results at the 2026-09-15 cutoff, so it should not change today's spend. ad_164 has the lowest cost but its 9.57% rejection rate breaches the limit, so it stays unfunded.\"\n}\n```",
+   "error": null,
+   "seconds": 41.3,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 14123,
+    "output_tokens": 9217,
+    "reasoning_tokens": 6516,
+    "cost": 0.0070304799999999995,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 12003
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 14123,
+  "output_tokens": 9217,
+  "reasoning_tokens": 6516,
+  "cost": 0.0070304799999999995,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 12003
+ },
+ "seconds": 41.4
+}

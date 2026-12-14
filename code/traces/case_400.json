@@ -1,0 +1,166 @@
+{
+ "case_id": "case_400",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_400"
+   },
+   "result_chars": 626
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result_chars": 708
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_400"
+   },
+   "result_chars": 617
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_400"
+   },
+   "result_chars": 2336
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_400"
+   },
+   "result_chars": 1223
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result_chars": 1869
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_400"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_400"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_400"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_157"
+   },
+   "result_chars": 1266
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_158"
+   },
+   "result_chars": 1266
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result_chars": 1266
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "result_chars": 1310
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_48"
+   },
+   "result_chars": 1310
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_49"
+   },
+   "result_chars": 1266
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_400 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_46\", \"scope_id\": \"scope_902\", \"allocation_usd\": 120.0}],\n  \"allocation_changes_from_candidate\": \"No change. The full 120 USD goes to ad_46 in scope_902 because ad-limit_325 (effective 2026-08-19, in force at the cutoff) caps this ad at 120 USD, and the next limit, ad-limit_326, does not take effect until 2026-08-24, after the cutoff. Ad_46 also has the lower cost per unique confirmed download (5.85 vs 8.78 USD), so the budget goes to it first.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_46\", \"element\": \"image\", \"proposed_change\": \"Before this ad runs, confirm that the woman shown at the rack is not presented as an employee or customer testimonial, or remove any such claim from the copy.\", \"reference\": \"Image of woman with auburn box braids at a data center rack, no visible text or CTA\", \"reason\": \"The image shows a person handling data center equipment, which could imply a workforce or customer claim. The image also has no visible copy, so the message depends entirely on the ad text.\", \"source_id\": \"ad_46\"}\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_400\", \"detail\": \"Question asks for the additional spend usable for unique confirmed AI factory guide downloads before the 2026-08-23 deadline, with a secondary limit of failed_guide_delivery_rate <= 8.0%; the request budget is 120 USD.\"},\n    {\"source_id\": \"scope_902\", \"detail\": \"US Northeast, LinkedIn mobile iOS, eligible, no scope-level cap.\"},\n    {\"source_id\": \"scope_903\", \"detail\": \"US West Coast, LinkedIn mobile Android, eligible, scope cap 95 USD.\"},\n    {\"source_id\": \"ad-limit_325\", \"detail\": \"Ad_46 in scope_902 capped at 120 USD, effective and reported 2026-08-19, in force at the cutoff; availability is local and cannot be transferred.\"},\n    {\"source_id\": \"ad-limit_324\", \"detail\": \"Earlier provisional ad_46 limit of 120 USD in scope_902, in force at the cutoff; the later updated approval is ad-limit_325.\"},\n    {\"source_id\": \"ad-limit_326\", \"detail\": \"Ad_46 next-release limit of 120 USD effective 2026-08-24, not in force at the cutoff, so not used.\"},\n    {\"source_id\": \"ad-limit_327\", \"detail\": \"Ad_47 in scope_903 capped at 60 USD as approved local backup capacity, effective 2026-08-19, in force at the cutoff.\"},\n    {\"source_id\": \"ad_46\", \"detail\": \"Client campaign ad, copy 'Planning an AI factory? Read the NVIDIA DGX guide...', CTA 'Learn more', image with no visible text.\"},\n    {\"source_id\": \"ad_47\", \"detail\": \"Client campaign ad, copy 'Sizing your next AI deployment? Download the NVIDIA DGX guide...', CTA 'Download', fundable in scope_903 but less efficient.\"},\n    {\"source_id\": \"delivery_1698\", \"detail\": \"Ad_46 in scope_902, 2025-12-06, 631.86 USD spend, 108 qualifying outcomes, 44,384 impressions.\"},\n    {\"source_id\": \"delivery_1699\", \"detail\": \"Ad_47 in scope_903, 2025-12-06, 631.86 USD spend, 72 qualifying outcomes, 50,558 impressions.\"},\n    {\"source_id\": \"outcome-report_3569\", \"detail\": \"Ad_46 unique confirmed AI factory guide downloads: 108, reported 2025-12-09, cost per outcome 5.85 USD.\"},\n    {\"source_id\": \"outcome-report_3571\", \"detail\": \"Ad_47 unique confirmed AI factory guide downloads: 72, reported 2025-12-09, cost per outcome 8.78 USD.\"},\n    {\"source_id\": \"secondary-report_1767\", \"detail\": \"Ad_46 failed guide delivery rate 5.56% (24 of 432), reported 2025-12-10, meets the 8.0% limit.\"},\n    {\"source_id\": \"secondary-report_1768\", \"detail\": \"Ad_47 failed guide delivery rate 5.73% (33 of 576), reported 2025-12-10, meets the 8.0% limit.\"}\n  ],\n  \"rationale\": \"The 120 USD available can be used on ad_46 in the Northeast (scope_902), which has the lowest cost per confirmed AI factory guide download among funded options and meets the 8.0% failed-delivery limit. The ad limit in force at the cutoff allows the full 120 USD, so the budget is fully committed before the 2026-08-23 deadline. Ad_47 in the West Coast also qualifies but would cost more per download, and its 60 USD backup capacity is not needed to spend this budget.\"\n}\n```",
+   "error": null,
+   "seconds": 20.5,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 9205,
+    "output_tokens": 4332,
+    "reasoning_tokens": 2626,
+    "cost": 0.00360438,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 7085
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9205,
+  "output_tokens": 4332,
+  "reasoning_tokens": 2626,
+  "cost": 0.00360438,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 7085
+ },
+ "seconds": 20.5
+}

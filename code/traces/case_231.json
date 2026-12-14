@@ -1,0 +1,182 @@
+{
+ "case_id": "case_231",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_231"
+   },
+   "result_chars": 648
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 1025
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_231"
+   },
+   "result_chars": 597
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_231"
+   },
+   "result_chars": 3005
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_231"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 2509
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_231"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_231"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_231"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_149"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_150"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_210"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_211"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_26"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_27"
+   },
+   "result_chars": 2267
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_231 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_25\", \"scope_id\": \"scope_438\", \"allocation_usd\": 140.0}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [{\"ad_variant_id\": \"ad_25\", \"element\": \"headline\", \"proposed_change\": \"Confirm that the comparative claim 'A faster way to tame API sprawl.' can be supported, or replace it with a claim you can substantiate before the next flight.\", \"reference\": \"A faster way to tame API sprawl.\", \"reason\": \"This is the first line of the creative that will receive the full $140, and the ad shows no basis for the speed claim. Keeping the flight unchanged while the claim is unverified leaves the funded creative exposed.\", \"source_id\": \"ad_25\"}],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_231\", \"detail\": \"Objective is cost per unique confirmed intended guide download; secondary limit is failed guide delivery rate at or below 8.0%; budget is $140; decision deadline is 2026-02-25; evidence cutoff is 2026-02-22.\"},\n    {\"source_id\": \"scope_438\", \"detail\": \"US, LinkedIn mobile feed, eligible, no scope-level spend cap.\"},\n    {\"source_id\": \"scope_439\", \"detail\": \"Canada scope, not eligible for funding.\"},\n    {\"source_id\": \"delivery_981\", \"detail\": \"ad_25 in scope_438 delivered 2025-08-30 with $251.19 spend and 433 clicks.\"},\n    {\"source_id\": \"outcome-report_2012\", \"detail\": \"ad_25 in scope_438 reported 48 unique confirmed intended guide downloads on 2025-09-02; primary cost per outcome is 5.23 USD, confirmed.\"},\n    {\"source_id\": \"secondary-report_1050\", \"detail\": \"ad_25 in scope_438 reported a failed guide delivery rate of 6.0% (12 of 200) on 2025-09-04, within the 8.0% limit.\"},\n    {\"source_id\": \"delivery_980\", \"detail\": \"ad_24 in scope_438 delivered 2025-08-30 with $251.19 spend; it was not funded.\"},\n    {\"source_id\": \"secondary-report_1049\", \"detail\": \"ad_24 in scope_438 reported a failed guide delivery rate of 9.0% (18 of 200) on 2025-09-04, above the 8.0% limit.\"},\n    {\"source_id\": \"delivery_982\", \"detail\": \"ad_24 in scope_439 delivered 2025-08-18 with $313.98 spend; its scope is not eligible, so it is excluded.\"},\n    {\"source_id\": \"ad_25\", \"detail\": \"FinServ edition creative; copy reads 'Building APIs in financial services? Get the FinServ edition...'; CTA is 'Download'.\"}\n  ],\n  \"rationale\": \"All $140 goes to ad_25 in the US scope, the only pair that is eligible, has a confirmed primary result of 5.23 USD per unique confirmed download, and keeps failed guide delivery at 6.0%, within the 8.0% limit. The other eligible US creative, ad_24, delivers a lower failed guide rate concern at 9.0%, so it cannot be funded, and the lower-cost Canada result for ad_24 is excluded because that scope is not eligible. Both reports were published before the 2026-02-22 cutoff, so the recommendation can be acted on before the 2026-02-25 deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 16.0,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 13182,
+    "output_tokens": 3046,
+    "reasoning_tokens": 1858,
+    "cost": 0.0037567800000000004,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 11062
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13182,
+  "output_tokens": 3046,
+  "reasoning_tokens": 1858,
+  "cost": 0.0037567800000000004,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 11062
+ },
+ "seconds": 16.0
+}

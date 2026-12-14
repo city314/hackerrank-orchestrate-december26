@@ -1,0 +1,158 @@
+{
+ "case_id": "case_222",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_222"
+   },
+   "result_chars": 640
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 830
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_222"
+   },
+   "result_chars": 605
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_222"
+   },
+   "result_chars": 2961
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_222"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 1652
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_222"
+   },
+   "result_chars": 2508
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_222"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_222"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_159"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result_chars": 4993
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_52"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_53"
+   },
+   "result_chars": 4993
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_222 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_50\", \"scope_id\": \"scope_171\", \"allocation_usd\": 125.0}],\n  \"allocation_changes_from_candidate\": \"No change. ad_50 keeps the full $125 in scope_171, which is within the scope cap of $125 and the budget. ad_159 stays unfunded because its secondary result (secondary-report_682) settles on 2026-12-23, after the 2026-12-19 cutoff, so it cannot justify funding. No ad-specific limits are in force.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_159\", \"element\": \"opening copy line\", \"proposed_change\": \"Do not apply the new opening line in Northeast before the next flight. Keep ad_50's copy in the funded Northeast slot.\", \"reference\": \"Check when the Cozy Cottage playset can arrive before ordering.\", \"reason\": \"This opening line gave 138 retained eligible playset orders against 84 for the control, but its late-delivery result is still pending and settles on 2026-12-23, one day after the 2026-12-22 decision deadline. The team cannot confirm it meets the 8% limit in time.\", \"source_id\": \"secondary-report_682\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"analyzed\", \"comparison_id\": \"ab-test_222\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Added opening line to the existing caption: arm_02 opens with \\\"Check when the Cozy Cottage playset can arrive before ordering.\\\" arm_01 opens with \\\"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery…\\\"\"], \"held_fixed\": [\"Audience eligibility\", \"Platform and placement (Instagram feed, Northeast)\", \"Delivery date (2026-12-05)\", \"Media asset\", \"Offer\", \"Original body copy\", \"CTA label \\\"Shop now\\\"\", \"Total arm spend ($742.62)\"], \"finding\": \"Arm_02 (ad_159) produced 138 retained eligible playset orders and $2,845.38 net value, against 84 orders and $1,441.38 net value for arm_01 (ad_50), at the same spend. Arm_01 is the only arm with a confirmed late-delivery result (7.14%, which meets the 8% limit). Arm_02's late-delivery result is pending until 2026-12-23, so arm_02 cannot be funded or rolled out before the deadline. The plan stays with ad_50 until the arm_02 result is confirmed.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_222\", \"detail\": \"Decision deadline 2026-12-22; evidence cutoff 2026-12-19; budget $125; objective net value; success event retained eligible playset order; secondary limit late-delivery rate at or below 8%.\"},\n    {\"source_id\": \"scope_171\", \"detail\": \"Northeast, Instagram feed, eligible, scope cap $125.\"},\n    {\"source_id\": \"scope_172\", \"detail\": \"Midwest, Android placement, not eligible; ad_51 there cannot be funded.\"},\n    {\"source_id\": \"ad_50\", \"detail\": \"Client campaign ad (Cozy Cottage, original copy); confirmed net value $1,441.38 on $742.62 spend; 84 retained orders; late-delivery 7.14% (18/252), meets 8% limit.\"},\n    {\"source_id\": \"ad_159\", \"detail\": \"Client campaign ad with the new opening line; 138 retained orders and $2,845.38 net value; late-delivery result pending until 2026-12-23.\"},\n    {\"source_id\": \"delivery_590\", \"detail\": \"ad_50 delivery in scope_171 on 2026-12-05; 41,467 impressions; $742.62 spend.\"},\n    {\"source_id\": \"delivery_591\", \"detail\": \"ad_159 delivery in scope_171 on 2026-12-05; 41,467 impressions; $742.62 spend.\"},\n    {\"source_id\": \"outcome-report_1236\", \"detail\": \"Retained eligible playset orders for ad_50: 84, reported 2026-12-15.\"},\n    {\"source_id\": \"outcome-report_1238\", \"detail\": \"Retained eligible playset orders for ad_159: 138, reported 2026-12-15.\"},\n    {\"source_id\": \"secondary-report_681\", \"detail\": \"Late-gift delivery for ad_50: 18 of 252 orders (7.14%), reported 2026-12-18.\"},\n    {\"source_id\": \"secondary-report_682\", \"detail\": \"Late-gift delivery for ad_159: pending, 3-day window, 226 denominator, settles 2026-12-23 (after the decision deadline).\"},\n    {\"source_id\": \"ab-test_222\", \"detail\": \"Northeast opening-line comparison, arm_01 (ad_50) versus arm_02 (ad_159), reported 2026-12-17.\"}\n  ],\n  \"rationale\": \"Spend the full $125 budget on ad_50 in the Northeast scope, because its net value is confirmed and its late-gift delivery rate of 7.14% meets the 8% limit. The new opening line on ad_159 produced more retained eligible playset orders (138 against 84), but its late-delivery result does not settle until 2026-12-23, after the 2026-12-22 deadline, so the creative edit cannot be applied before the next flight on current evidence. Re-review ad_159 once secondary-report_682 is reported and confirms it meets the limit.\"\n}\n```",
+   "error": null,
+   "seconds": 20.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 15377,
+    "output_tokens": 4328,
+    "reasoning_tokens": 2477,
+    "cost": 0.004836780000000001,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 13257
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 15377,
+  "output_tokens": 4328,
+  "reasoning_tokens": 2477,
+  "cost": 0.004836780000000001,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 13257
+ },
+ "seconds": 20.9
+}

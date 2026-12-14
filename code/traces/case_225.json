@@ -1,0 +1,168 @@
+{
+ "case_id": "case_225",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_225"
+   },
+   "result_chars": 705
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result_chars": 658
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_225"
+   },
+   "result_chars": 602
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_225"
+   },
+   "result_chars": 2440
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_225"
+   },
+   "result_chars": 272
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result_chars": 1706
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_225"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_225"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_225"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_167"
+   },
+   "result_chars": 2454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_188"
+   },
+   "result_chars": 2454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "result_chars": 2454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_72"
+   },
+   "result_chars": 2343
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_73"
+   },
+   "result_chars": 2343
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_74"
+   },
+   "result_chars": 2454
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_225 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_71\", \"scope_id\": \"scope_432\", \"allocation_usd\": 75}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The $75 cap on ad_71 in Nashik comes from ad-limit_91, which is in force at the 2026-05-19 cutoff and has no replacement. ad_71 has 10 verified purchases in outcome-report_1988, which clears your minimum of 8, and its invalid campaign code rate of 7.96% is within the 10% limit in secondary-report_1040.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"storefront image address line\",\n      \"proposed_change\": \"Confirm that the address printed on the image matches the Panchvati, Nashik parlour before the next weekend promotion. If it shows the Sambhajinagar (Waluj) address, replace the image with one of the Panchvati parlour or use a crop without the address band.\",\n      \"reference\": \"Address text at 82%-85% from the top of the image\",\n      \"reason\": \"The ad copy and the Nashik targeting both point to Panchvati, but the image describes a Waluj, Sambhajinagar address. A mismatch like this can confuse nearby shoppers and weaken the verified purchase rate. Any new image should be tested again, because the 10 purchases were earned by the creative as it ran.\",\n      \"source_id\": \"ad_71\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_225\", \"detail\": \"Evidence cut-off 2026-05-19, decision deadline 2026-05-21, budget $150, primary metric verified eligible in-store purchase, secondary limit invalid campaign code rate at or below 10%.\"},\n    {\"source_id\": \"scope_432\", \"detail\": \"Nashik scope is eligible with a scope cap of $150.\"},\n    {\"source_id\": \"scope_431\", \"detail\": \"Parbhani scope is eligible with a scope cap of $150, but no ad in it has a confirmed primary result at the cut-off.\"},\n    {\"source_id\": \"ad-limit_91\", \"detail\": \"ad_71 in scope_432 is capped at $75, effective 2026-05-18 and in force at the cut-off.\"},\n    {\"source_id\": \"delivery_971\", \"detail\": \"ad_71 in Nashik spent $67.94 on 2026-05-08 with 19,667 impressions and 612 clicks.\"},\n    {\"source_id\": \"outcome-report_1988\", \"detail\": \"ad_71 in Nashik recorded 10 verified eligible in-store purchases, reported 2026-05-11, giving a cost per outcome of $6.79.\"},\n    {\"source_id\": \"outcome-report_1987\", \"detail\": \"ad_71 in Nashik recorded 113 parlour directions taps, reported 2026-05-10.\"},\n    {\"source_id\": \"secondary-report_1040\", \"detail\": \"ad_71 in Nashik had 9 invalid campaign codes out of 113 (7.96%), within the 10% limit.\"},\n    {\"source_id\": \"delivery_970\", \"detail\": \"ad_72 in Parbhani spent $67.94 on 2026-05-08 with 14,694 impressions and 364 clicks.\"},\n    {\"source_id\": \"outcome-report_1989\", \"detail\": \"ad_72 in Parbhani has a verified purchase result still pending, reported 2026-05-16 and settling 2026-05-22, so it cannot justify funding at the cut-off.\"},\n    {\"source_id\": \"secondary-report_1039\", \"detail\": \"ad_72 in Parbhani had 9 invalid campaign codes out of 119 (7.56%), within the limit, but this does not offset the pending primary result.\"},\n    {\"source_id\": \"outcome-report_1990\", \"detail\": \"A later outcome report published after the cut-off, so it was not used.\"}\n  ],\n  \"rationale\": \"I recommend committing $75 of the $150 today to ad_71 in Nashik, where the ad has 10 verified in-store purchases at $6.79 each and an invalid campaign code rate of 7.96%, within your 10% limit, and the $75 ad cap is in force. The remaining $75 should stay uncommitted, because the only other eligible option in Parbhani (ad_72) has a verified purchase result that does not settle until 2026-05-22, after your decision deadline. Before the next weekend promotion, please check the Waluj address on the ad_71 image against the Panchvati parlour.\"\n}\n```",
+   "error": null,
+   "seconds": 21.6,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12438,
+    "output_tokens": 4256,
+    "reasoning_tokens": 2739,
+    "cost": 0.00421298,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10318
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref outcome-report_1990: after cutoff"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12438,
+  "output_tokens": 4256,
+  "reasoning_tokens": 2739,
+  "cost": 0.00421298,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 10318
+ },
+ "seconds": 21.6
+}

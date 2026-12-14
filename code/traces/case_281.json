@@ -1,0 +1,182 @@
+{
+ "case_id": "case_281",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_281"
+   },
+   "result_chars": 838
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 719
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_281"
+   },
+   "result_chars": 619
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_281"
+   },
+   "result_chars": 3631
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_281"
+   },
+   "result_chars": 274
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 2487
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_281"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_281"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_281"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result_chars": 2877
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_137"
+   },
+   "result_chars": 2877
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_138"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_185"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_186"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_206"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_207"
+   },
+   "result_chars": 2877
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_281 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_136\", \"scope_id\": \"scope_469\", \"allocation_usd\": 62}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The $62 allocation to ad_136 in scope_469 is the largest amount the in-force ad limit (ad-limit_100, $62, effective 2026-10-05) allows, and the first-review result is confirmed with 44 outcomes at $11.88 each and a 10.47% failure rate within the 12% limit. The remaining $63 stays unallocated because ad_135 in scope_469 has no confirmed result and scope_470 is not eligible.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"element\": \"video opening\",\n      \"proposed_change\": \"Open on the starter repository and the test-run step, and show the Cursor product within the first few seconds instead of at 00:22.\",\n      \"reference\": \"00:00-00:03\",\n      \"reason\": \"The copy promises that developers will check the assigned change against the exercise tests, but the spoken audio never mentions the starter repository or tests. The product first appears at 00:22.7, and the on-screen CTA is not shown before the end card.\",\n      \"source_id\": \"ad_136\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_135 current copy: 'Run one prompt across multiple models. Pick the best output, then ship.' with CTA 'Open the starter exercise'\",\n        \"ad_206 copy: 'Open the assigned starter repository, run the tests, then submit your first review.' with the same video and CTA\"\n      ],\n      \"varied\": [\"opening copy promise: multi-model prompt versus starter repository and test run\"],\n      \"held_fixed\": [\n        \"review-agent-work-faster video (media/cursor/review-agent-work-faster-1594766782215046.mp4)\",\n        \"'Open the starter exercise' CTA\",\n        \"scope_469 targeting, placement and device\"\n      ],\n      \"decision_rule\": \"Move funding to the ad_206 copy arm only if, after its cohort settles, it records at least one first_submitted_review_of_passing_agent_change in scope_469 with a confirmed cost per outcome below ad_136's $11.88 and a first_exercise_test_failure_rate at or below 12.0%. If it records zero settled outcomes or misses the failure-rate limit, keep ad_135 unfunded and keep ad_136 as the only funded line.\",\n      \"fits_deadline\": false,\n      \"timing_basis\": \"The test would start 2026-10-06 (day zero). In this campaign, outcome reports arrived 7 days after delivery for ad_136 (delivered 2026-09-22, reported 2026-09-29) and 14 days for ad_135 (delivered 2026-09-22, final count reported 2026-10-06). Even with same-day delivery, a result would not be reported before 2026-10-13, after the 2026-10-09 decision deadline.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_281\", \"detail\": \"Campaign question on revising creative after weak first-review launch; decision deadline 2026-10-09; evidence cutoff 2026-10-06; budget $125; secondary limit first_exercise_test_failure_rate at or below 12.0%.\"},\n    {\"source_id\": \"scope_469\", \"detail\": \"Eligible US Northeast YouTube in-feed scope for developers who cloned the starter repo; no scope-level cap.\"},\n    {\"source_id\": \"scope_470\", \"detail\": \"West Coast scope, not eligible; ad_135 produced 8 outcomes there, but this scope cannot be funded.\"},\n    {\"source_id\": \"outcome-report_2123\", \"detail\": \"ad_136 in scope_469: 44 confirmed first_submitted_review_of_passing_agent_change reported 2026-09-29.\"},\n    {\"source_id\": \"outcome-report_2125\", \"detail\": \"ad_135 in scope_469: final reconciled count of 0 qualifying outcomes, reported 2026-10-06, which is the settled count used for the follow-up test condition.\"},\n    {\"source_id\": \"outcome-report_2124\", \"detail\": \"ad_135 in scope_469: qualification review open at 2026-10-03, settling 2026-10-05; superseded by the final count in outcome-report_2125.\"},\n    {\"source_id\": \"outcome-report_2128\", \"detail\": \"Dashboard placeholder count of 0 for ad_135 in scope_469; not used for the decision.\"},\n    {\"source_id\": \"secondary-report_1098\", \"detail\": \"ad_136 in scope_469: first_exercise_test_failure_rate 36 of 344 (10.47%), within the 12.0% limit, reported 2026-09-28.\"},\n    {\"source_id\": \"secondary-report_1097\", \"detail\": \"ad_135 in scope_469: first_exercise_test_failure_rate 52 of 512 (10.16%), within the limit, but with no qualifying outcomes.\"},\n    {\"source_id\": \"delivery_1029\", \"detail\": \"ad_136 in scope_469 delivered 2026-09-22 with spend of $522.84.\"},\n    {\"source_id\": \"delivery_1028\", \"detail\": \"ad_135 in scope_469 delivered 2026-09-22 with spend of $440.28 and no qualifying outcomes.\"},\n    {\"source_id\": \"ad-limit_100\", \"detail\": \"Ad limit of $62 on ad_136 in scope_469, effective 2026-10-05 and in force at the cutoff.\"},\n    {\"source_id\": \"ad_136\", \"detail\": \"Demo-first-review video: product first shown at 00:22.7; spoken audio covers multi-agent prompts and prototypes without mentioning the starter repository or tests; CTA not shown on screen.\"},\n    {\"source_id\": \"ad_206\", \"detail\": \"Campaign copy 'Open the assigned starter repository, run the tests, then submit your first review.' used as the proposed test arm; no delivery results yet.\"}\n  ],\n  \"rationale\": \"The plan commits $62 to ad_136 in scope_469, the only pair with a confirmed cost per first passing review ($11.88) and a failure rate within the 12% limit, and it is capped by the in-force ad limit, leaving $63 unallocated. ad_135 has zero settled qualifying outcomes, so it cannot be funded, but its zero settled count does support a follow-up creative test on the starter-repository copy. That test cannot read out before the 2026-10-09 decision deadline, so it should be run as a separate step rather than used to change the current plan.\"\n}\n```",
+   "error": null,
+   "seconds": 36.1,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 10368,
+    "output_tokens": 7938,
+    "reasoning_tokens": 5698,
+    "cost": 0.00563998,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 8248
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 10368,
+  "output_tokens": 7938,
+  "reasoning_tokens": 5698,
+  "cost": 0.00563998,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 8248
+ },
+ "seconds": 36.1
+}

@@ -1,0 +1,182 @@
+{
+ "case_id": "case_426",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_426"
+   },
+   "result_chars": 717
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result_chars": 1077
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_426"
+   },
+   "result_chars": 573
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_426"
+   },
+   "result_chars": 3497
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_426"
+   },
+   "result_chars": 1003
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result_chars": 2463
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_426"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_426"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result_chars": 3114
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_426"
+   },
+   "result_chars": 454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_147"
+   },
+   "result_chars": 5272
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_148"
+   },
+   "result_chars": 5272
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_18"
+   },
+   "result_chars": 5272
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_19"
+   },
+   "result_chars": 5272
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_20"
+   },
+   "result_chars": 1688
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result_chars": 5272
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_22"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_23"
+   },
+   "result_chars": 3619
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_426 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_21\", \"scope_id\": \"scope_297\", \"allocation_usd\": 58},\n    {\"ad_variant_id\": \"ad_23\", \"scope_id\": \"scope_298\", \"allocation_usd\": 77}\n  ],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"video opening, poster instructions\",\n      \"proposed_change\": \"Show the poster instruction 'Look out for a poster near you' as on-screen text over the sign in the opening window, so the instruction appears before the CTA and the legal line.\",\n      \"reference\": \"00:00-00:01.5\",\n      \"reason\": \"The poster instruction currently appears only in the ad copy and the spoken line. The sign reads 'Send a free gift secretly' and the CTA first appears at 1500 ms, so the first 1.5 seconds are the only window where an earlier instruction could be seen before the legal text fills the frame.\",\n      \"source_id\": \"video-segment_452\"\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"element\": \"on-screen end date\",\n      \"proposed_change\": \"Correct the on-screen promotion end date from 20/12/2020 to 20/12/2026 in the legal line before the video runs further.\",\n      \"reference\": \"00:00-00:10\",\n      \"reason\": \"The legal line states 'Ends 20/12/2020' for the full 10-second video, which conflicts with the 20 December 2026 close in the brief and with the other Cadbury videos. This is a compliance issue on the West Midlands video that is already funded.\",\n      \"source_id\": \"video-segment_37\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"current booth cut (ad_21, scope_297)\",\n        \"booth cut with the poster instruction moved to the opening seconds (ad_21 variant, scope_297)\"\n      ],\n      \"varied\": [\n        \"placement and wording of the poster instruction in the first 1.5 seconds of the video\"\n      ],\n      \"held_fixed\": [\n        \"6-second Secret Santa video footage after the opening window\",\n        \"ad copy and CTA 'Learn More'\",\n        \"scope_297: Greater London, Facebook feed, mobile, iOS, en-GB, 18+\",\n        \"eligible Secret Santa participant audience\",\n        \"primary metric (confirmed eligible gift claims) and 8% rejected eligible-area claim limit\"\n      ],\n      \"decision_rule\": \"Move London to the overlay only if its cost per confirmed eligible gift claim is lower than the current booth cut and its rejected eligible-area claim rate is at or below 8%. Otherwise keep the current booth cut.\",\n      \"estimated_cost_usd\": 46,\n      \"cost_basis\": \"2 arms x $23 media + $0 setup = $46\",\n      \"fits_deadline\": false,\n      \"timing_basis\": \"Start date is 2026-12-11, the date London talent clearance for the new overlay begins (day zero). The 19 unique eligible people per arm fit within the 21 per arm available each day, so delivery takes 1 day (2026-12-12). Two days of claims review after delivery bring the result to 2026-12-14, which is after the 2026-12-13 review.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_426\", \"detail\": \"Question asks whether a result can arrive by the 2026-12-13 review; evidence cutoff 2026-12-09; decision deadline 2026-12-11; success event is confirmed eligible gift claim; secondary limit is 8% rejected eligible-area claim rate.\"},\n    {\"source_id\": \"scope_297\", \"detail\": \"Greater London, eligible, scope cap USD 76.\"},\n    {\"source_id\": \"scope_298\", \"detail\": \"West Midlands, eligible, scope cap USD 77.\"},\n    {\"source_id\": \"ad-limit_25\", \"detail\": \"ad_21 in scope_297 limited to USD 58 by signed placement clearance effective 2026-12-08; London talent clearance for the new overlay begins 2026-12-11; media USD 23 per arm, no setup charge; 19 unique people per arm, 24 available, 21 per arm per day; two review days after delivery.\"},\n    {\"source_id\": \"ad-limit_24\", \"detail\": \"Earlier provisional USD 68 limit on ad_21 in scope_297, superseded by the signed clearance in ad-limit_25.\"},\n    {\"source_id\": \"delivery_765\", \"detail\": \"ad_21 in scope_297 delivered 2026-11-28 with USD 112 spend.\"},\n    {\"source_id\": \"delivery_766\", \"detail\": \"ad_23 in scope_298 delivered 2026-11-28 with USD 112 spend.\"},\n    {\"source_id\": \"delivery_767\", \"detail\": \"ad_23 in scope_297 delivered 2026-11-28 with USD 112 spend.\"},\n    {\"source_id\": \"outcome-report_1529\", \"detail\": \"ad_21 in scope_297: 24 confirmed eligible gift claims, reported 2026-12-01.\"},\n    {\"source_id\": \"outcome-report_1531\", \"detail\": \"ad_23 in scope_298: 18 confirmed eligible gift claims, reported 2026-12-01.\"},\n    {\"source_id\": \"secondary-report_834\", \"detail\": \"ad_21 in scope_297: rejected eligible-area claim rate 5.88% (3 of 51), within the 8% limit.\"},\n    {\"source_id\": \"secondary-report_835\", \"detail\": \"ad_23 in scope_298: rejected eligible-area claim rate 6.25% (3 of 48), within the 8% limit.\"},\n    {\"source_id\": \"secondary-report_836\", \"detail\": \"ad_23 in scope_297: rejected eligible-area claim rate 10.17% (6 of 59), above the 8% limit, so not funded there.\"},\n    {\"source_id\": \"ad_21\", \"detail\": \"Client video ad with ad copy 'Look out for a poster near you…' and CTA 'Learn More'; the poster instruction is not in the on-screen text.\"},\n    {\"source_id\": \"video-segment_452\", \"detail\": \"ad_21 opening 00:00-00:01.5: postal worker holds a purple sign reading 'Send a free gift secretly'; CTA first shown at 1500 ms.\"},\n    {\"source_id\": \"video-segment_37\", \"detail\": \"ad_23 00:00-00:01.2: on-screen legal line reads 'Ends 20/12/2020', which conflicts with the 20 December 2026 close.\"}\n  ],\n  \"rationale\": \"The London and West Midlands placements stay as reserved: ad_21 in London at $58 under the signed clearance, and ad_23 in the West Midlands at $77, which met the 8% limit at 6.25%. The remaining $46 stays unallocated because no other eligible pair meets the secondary limit. Earlier poster instructions cannot give a result by the 13 December review: London talent clearance for the new overlay begins 11 December, and one delivery day plus two claim-review days puts the first result on 14 December, so the proposed two-arm test ($46, no setup) would not inform that review. Please also correct the 2020 end date on the West Midlands video, since it is still running with the wrong promotion close.\"\n}\n```",
+   "error": null,
+   "seconds": 38.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 22724,
+    "output_tokens": 8590,
+    "reasoning_tokens": 6104,
+    "cost": 0.008437179999999999,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 20604
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 22724,
+  "output_tokens": 8590,
+  "reasoning_tokens": 6104,
+  "cost": 0.008437179999999999,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 20604
+ },
+ "seconds": 38.3
+}

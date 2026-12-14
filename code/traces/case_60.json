@@ -1,0 +1,166 @@
+{
+ "case_id": "case_60",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_60"
+   },
+   "result_chars": 650
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result_chars": 658
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_60"
+   },
+   "result_chars": 923
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_60"
+   },
+   "result_chars": 3007
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_60"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result_chars": 1706
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_60"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_60"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_60"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_167"
+   },
+   "result_chars": 2454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_188"
+   },
+   "result_chars": 2454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "result_chars": 2454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_72"
+   },
+   "result_chars": 2343
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_73"
+   },
+   "result_chars": 2343
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_74"
+   },
+   "result_chars": 2454
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_60 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_71\", \"scope_id\": \"scope_343\", \"allocation_usd\": 150}],\n  \"allocation_changes_from_candidate\": \"none; the plan keeps the $150 for ad_71 in scope_343, which is the only eligible pair that is fundable, meets the 10% invalid campaign-code limit, and fits the scope cap of $150 and the budget.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_71\", \"element\": \"image address line\", \"proposed_change\": \"Confirm that the address on the image matches the Panchvati, Nashik parlour named in the ad copy before the next flight, or replace the image with one that shows the Nashik location.\", \"reference\": \"address line at 82-85% vertical position, reading 'WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136'\", \"reason\": \"The copy says Panchvati, Nashik, but the image address points to Sambhajinagar, which could confuse people who arrive at the wrong parlour and affect verified purchases.\", \"source_id\": \"ad_71\"}\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_60\", \"detail\": \"Question asks which creative earns the next $150 for verified eligible in-store purchases with invalid campaign-code rate at or below 10%; cutoff 2026-05-23, decision deadline 2026-05-25.\"},\n    {\"source_id\": \"scope_343\", \"detail\": \"Eligible Nashik mobile scope with a $150 scope cap; ad_71 is fundable here.\"},\n    {\"source_id\": \"scope_342\", \"detail\": \"Eligible Parbhani tablet scope with no scope cap; ad_72 is not fundable here because its invalid-code rate fails the limit.\"},\n    {\"source_id\": \"scope_344\", \"detail\": \"Nashik scope that is not eligible for funding; ad_72 results here cannot be used to fund.\"},\n    {\"source_id\": \"outcome-report_1674\", \"detail\": \"ad_71 in scope_343: 440 directions taps reported on 2026-04-01.\"},\n    {\"source_id\": \"outcome-report_1675\", \"detail\": \"ad_71 in scope_343: 40 verified eligible in-store purchases reported on 2026-04-02.\"},\n    {\"source_id\": \"secondary-report_904\", \"detail\": \"ad_71 in scope_343: invalid campaign-code rate 8.0% (32 of 400), 3-day window, reported on 2026-04-03, within the 10% limit.\"},\n    {\"source_id\": \"delivery_835\", \"detail\": \"ad_71 in scope_343: $373.48 spend and 91,348 impressions delivered on 2026-03-30.\"},\n    {\"source_id\": \"outcome-report_1673\", \"detail\": \"ad_72 in scope_342: 60 verified eligible in-store purchases reported on 2026-04-02, but the invalid-code rate of 11.0% (secondary-report_903) fails the limit.\"},\n    {\"source_id\": \"secondary-report_903\", \"detail\": \"ad_72 in scope_342: invalid campaign-code rate 11.0% (44 of 400), 3-day window, reported on 2026-04-04, above the 10% limit.\"},\n    {\"source_id\": \"delivery_834\", \"detail\": \"ad_72 in scope_342: $373.48 spend and 82,166 impressions delivered on 2026-03-30.\"},\n    {\"source_id\": \"delivery_836\", \"detail\": \"ad_72 in scope_344: $466.84 spend delivered on 2026-03-18 in a scope that is not eligible for funding.\"},\n    {\"source_id\": \"ad_71\", \"detail\": \"Campaign ad copy 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' with a Nashik ice-cream parlour image.\"}\n  ],\n  \"rationale\": \"The $150 goes to the Nashik ad that delivered verified in-store purchases at $9.34 each with an 8.0% invalid campaign-code rate, which is within your 10% limit and uses the full Nashik scope cap. The Parbhani ad had a lower cost per purchase at $6.22, but its 11.0% invalid-code rate fails the limit, so it cannot be funded. Please check the image address on the Nashik ad before the next weekend promotion, because the copy and image currently name different locations.\"\n}\n```",
+   "error": null,
+   "seconds": 15.1,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12696,
+    "output_tokens": 2830,
+    "reasoning_tokens": 1342,
+    "cost": 0.0035515800000000004,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10576
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12696,
+  "output_tokens": 2830,
+  "reasoning_tokens": 1342,
+  "cost": 0.0035515800000000004,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 10576
+ },
+ "seconds": 15.1
+}

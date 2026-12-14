@@ -1,0 +1,182 @@
+{
+ "case_id": "case_138",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_138"
+   },
+   "result_chars": 766
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result_chars": 1077
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_138"
+   },
+   "result_chars": 573
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_138"
+   },
+   "result_chars": 3497
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_138"
+   },
+   "result_chars": 1003
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result_chars": 2463
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_138"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_138"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result_chars": 3114
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_138"
+   },
+   "result_chars": 454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_147"
+   },
+   "result_chars": 5272
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_148"
+   },
+   "result_chars": 5272
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_18"
+   },
+   "result_chars": 5272
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_19"
+   },
+   "result_chars": 5272
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_20"
+   },
+   "result_chars": 1688
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "result_chars": 5272
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_22"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_23"
+   },
+   "result_chars": 3619
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_138 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_21\", \"scope_id\": \"scope_295\", \"allocation_usd\": 58},\n    {\"ad_variant_id\": \"ad_23\", \"scope_id\": \"scope_296\", \"allocation_usd\": 77}\n  ],\n  \"allocation_changes_from_candidate\": \"None. The $58 London allocation for ad_21 follows ad-limit_22, which is the signed placement clearance for the current rollout and replaces the provisional ad-limit_21 ($68). The West Midlands allocation of $77 for ad_23 is limited by scope_296's $77 cap.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_21\", \"element\": \"video opening\", \"proposed_change\": \"Test an on-screen line 'Find a participating Secret Santa poster' in the opening frames, before the 'Send a free gift secretly' sign, as the earlier poster prompt in the London test.\", \"reference\": \"00:00-00:01.5\", \"reason\": \"The current opening shows only 'Send a free gift secretly' on screen. The poster instruction appears only in the ad copy ('Look out for a poster near you'), so the video does not yet tell viewers to find a poster first.\", \"source_id\": \"video-segment_452\"},\n    {\"ad_variant_id\": \"ad_23\", \"element\": \"on-screen end date in legal footer\", \"proposed_change\": \"Change 'Ends 20/12/2020' to 'Ends 20/12/2026' before the West Midlands spend starts.\", \"reference\": \"00:00-00:01.2\", \"reason\": \"The promotion closes on 20 December 2026. The current wording shows a 2020 end date, which is wrong on a funded ad. The same footer in ad_21 correctly shows 20/12/2026.\", \"source_id\": \"video-segment_37\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current booth cut (ad_21 video)\", \"earlier poster-prompt overlay (new London video)\"], \"varied\": [\"timing and wording of the poster-finding prompt on screen in the opening\"], \"held_fixed\": [\"London scope_295\", \"Facebook feed, mobile, iOS, en-GB, 18+\", \"booth video format and length\", \"claim flow and offer\", \"assignment of 21 people per arm per day\", \"start date 2026-12-10\"], \"decision_rule\": \"Switch London to the overlay arm only if it has a lower cost per confirmed_eligible_gift_claim than the current booth cut and its rejected_eligible_area_claim_rate is at or below 8 percent. Otherwise keep the current booth cut.\", \"estimated_cost_usd\": 46, \"cost_basis\": \"2 arms x $23 media + $0 setup = $46. The London scope has $18 left under its $76 cap after the $58 allocation, so running this test there needs the scope cap raised or the test funded outside that cap.\", \"fits_deadline\": true, \"timing_basis\": \"Start 2026-12-10 (day zero, when London talent clearance for the new overlay begins). 19 people per arm fits within 21 per arm per day, so delivery takes 1 day (2026-12-11). Two review days give a result date of 2026-12-13. This is after the 2026-12-11 decision deadline, so the result cannot inform that decision.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_138\", \"detail\": \"Evidence cutoff 2026-12-09, decision deadline 2026-12-11, budget $181, success event confirmed_eligible_gift_claim, secondary limit rejected_eligible_area_claim_rate <= 8%.\"},\n    {\"source_id\": \"scope_295\", \"detail\": \"Greater London, eligible, scope cap $76.\"},\n    {\"source_id\": \"scope_296\", \"detail\": \"West Midlands, eligible, scope cap $77.\"},\n    {\"source_id\": \"ad-limit_22\", \"detail\": \"Signed London clearance: ad_21 capped at $58; $23 per arm media, no setup; 19 of 24 people per arm; 21 per arm per day; 2 review days; overlay talent clearance begins 2026-12-10; booth cut remains approved.\"},\n    {\"source_id\": \"ad-limit_21\", \"detail\": \"Provisional $68 limit for ad_21 in London, superseded by ad-limit_22.\"},\n    {\"source_id\": \"outcome-report_1523\", \"detail\": \"ad_21 in scope_295: 24 confirmed eligible gift claims, reported 2026-12-01.\"},\n    {\"source_id\": \"outcome-report_1525\", \"detail\": \"ad_23 in scope_296: 18 confirmed eligible gift claims, reported 2026-12-01.\"},\n    {\"source_id\": \"outcome-report_1527\", \"detail\": \"ad_23 in scope_295: 31 confirmed eligible gift claims, reported 2026-12-01.\"},\n    {\"source_id\": \"secondary-report_831\", \"detail\": \"ad_21 in scope_295: rejected eligible area claim rate 3 of 51 (5.88%), within the 8% limit.\"},\n    {\"source_id\": \"secondary-report_833\", \"detail\": \"ad_23 in scope_295: rejected eligible area claim rate 6 of 59 (10.17%), above the 8% limit.\"},\n    {\"source_id\": \"secondary-report_832\", \"detail\": \"ad_23 in scope_296: rejected eligible area claim rate 3 of 48 (6.25%), within the 8% limit.\"},\n    {\"source_id\": \"delivery_762\", \"detail\": \"ad_21 delivery in scope_295 on 2026-11-28, $112 spend.\"},\n    {\"source_id\": \"delivery_763\", \"detail\": \"ad_23 delivery in scope_296 on 2026-11-28, $112 spend.\"},\n    {\"source_id\": \"delivery_764\", \"detail\": \"ad_23 delivery in scope_295 on 2026-11-28, $112 spend.\"},\n    {\"source_id\": \"ad_21\", \"detail\": \"Cadbury 6s booth video; copy 'Look out for a poster near you'; Learn More CTA.\"},\n    {\"source_id\": \"ad_23\", \"detail\": \"Cadbury 10s shushing Santa video in scope_296; footer shows 'Ends 20/12/2020'.\"},\n    {\"source_id\": \"ad_147\", \"detail\": \"Existing Cadbury ad whose copy leads with 'Find a participating Secret Santa poster to start your gift claim.'\"},\n    {\"source_id\": \"video-segment_452\", \"detail\": \"ad_21 video 00:00-00:01.5: booth shutter opens and the 'Send a free gift secretly' sign shows; no poster instruction on screen.\"},\n    {\"source_id\": \"video-segment_37\", \"detail\": \"ad_23 video 00:00-00:01.2: footer reads 'Ends 20/12/2020'.\"}\n  ],\n  \"rationale\": \"The plan funds the two fundable pairs within the $181 budget: $58 for the London booth video (ad_21) and $77 for the West Midlands shushing-Santa video (ad_23), both at or within their limits and leaving $46 unallocated. The London shushing-Santa pair is excluded because its rejected eligible area claim rate is above the 8% limit. The proposed London test costs $46 and would settle on 2026-12-13, but that is after the 2026-12-11 decision deadline, so the current plan should not wait for it.\"\n}\n```",
+   "error": null,
+   "seconds": 47.5,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 22734,
+    "output_tokens": 10675,
+    "reasoning_tokens": 8189,
+    "cost": 0.00948168,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 20614
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 22734,
+  "output_tokens": 10675,
+  "reasoning_tokens": 8189,
+  "cost": 0.00948168,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 20614
+ },
+ "seconds": 47.5
+}

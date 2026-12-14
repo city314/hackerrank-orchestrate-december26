@@ -1,0 +1,190 @@
+{
+ "case_id": "case_71",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_71"
+   },
+   "result_chars": 1099
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result_chars": 642
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_71"
+   },
+   "result_chars": 596
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_71"
+   },
+   "result_chars": 3732
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_71"
+   },
+   "result_chars": 2046
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result_chars": 2592
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_71"
+   },
+   "result_chars": 2319
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_71"
+   },
+   "result_chars": 1643
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result_chars": 4693
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_71"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_117"
+   },
+   "result_chars": 1826
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_118"
+   },
+   "result_chars": 6021
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_120"
+   },
+   "result_chars": 6021
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_121"
+   },
+   "result_chars": 1826
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_181"
+   },
+   "result_chars": 1826
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_200"
+   },
+   "result_chars": 6021
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_201"
+   },
+   "result_chars": 6021
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_71 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_200\", \"scope_id\": \"scope_1094\", \"allocation_usd\": 150}],\n  \"allocation_changes_from_candidate\": \"Changed the funding from ad_201 to ad_200 in scope_1094 at $150. The signed trafficking handoff (ad-limit_819, effective 2026-07-15) says the training-story slot needs forward-facing outdoor running footage with the training caption, and that a fit-only side profile does not satisfy it. The footage that played for ad_201 (00:31.7-00:35.8, video-segment_558 to video-segment_560) is the post-run hug and the clip-on-ear fit shot, with no caption. The footage that played for ad_200 (00:00.4-00:04.4, video-segment_555 to video-segment_557) carries the training caption on outdoor running. The earlier side-view limits (ad-limit_815 and ad-limit_817) were superseded by that handoff and did not drive this choice. The scope cap, ad limit and budget are unchanged, and no budget is left unallocated.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_200\",\n      \"element\": \"opening window with training caption\",\n      \"proposed_change\": \"Traffic ad_200 as delivered, starting at 00:00.4, with the training caption on screen and the copy 'See how JBL Soundgear Clips sit on the ear during an everyday workout.' with the Shop now CTA.\",\n      \"reference\": \"00:00.4-00:04.4\",\n      \"reason\": \"This is the only played window of the two trial versions that carries the training caption ('Signed up for a 5K with my runner sister... accidentally joined training camp') over outdoor running, which the signed handoff requires. It also delivered the lower return rate-compliant result at $13.45 per retained eligible order.\",\n      \"source_id\": \"video-segment_555\"\n    },\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"element\": \"product-on-ear window\",\n      \"proposed_change\": \"Do not traffic ad_201. Its played window shows the clip on the ear but has no training caption.\",\n      \"reference\": \"00:33.0-00:34.6\",\n      \"reason\": \"The sister pointing to the clipped earbud is the fit-only shot the signed handoff excludes for this slot, and the window has no on-screen caption. Its lower cost of $9.94 per outcome cannot be bought under the current handoff.\",\n      \"source_id\": \"video-segment_559\"\n    },\n    {\n      \"ad_variant_id\": \"ad_200\",\n      \"element\": \"product callout overlay in the opening\",\n      \"proposed_change\": \"Add a short on-screen callout naming the clip-on-ear placement over the final part of the running footage, keeping the training caption, forward-facing running shot and copy line unchanged.\",\n      \"reference\": \"00:03.2-00:04.4\",\n      \"reason\": \"This is the only single edit that brings the product into the opening without removing the caption or the running footage. The overlay must be cleared against the signed handoff before it goes live.\",\n      \"source_id\": \"video-segment_557\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_71\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Played window of the same training video: arm_01 (ad_200) played 00:00.4-00:04.4 with the training caption; arm_02 (ad_201) played 00:31.7-00:35.8 with the clip-on-ear shot and no caption.\"],\n      \"held_fixed\": [\"Ad copy 'See how JBL Soundgear Clips sit on the ear during an everyday workout.'\", \"Shop now CTA\", \"Audience, scope_1094, Instagram feed, delivery dates, offer and destination\"],\n      \"finding\": \"Both arms met the 10% return limit, with 6.67% for arm_01 and 6.35% for arm_02. Arm_02 was cheaper at $9.94 per retained eligible order against $13.45 for arm_01, on the same $685.71 of spend, with 69 retained orders against 51. The gap reflects the whole played window, so it cannot be credited to the product shot alone. Arm_02's window is not buyable under the current signed handoff, so the plan stays with arm_01's window.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"current opening, 00:00.4-00:04.4 with training caption\", \"same opening with clip-on-ear product callout overlay at 00:03.2-00:04.4\"],\n      \"varied\": [\"Adds a product callout overlay naming the clip-on-ear placement in the final 1.2 seconds of the opening\"],\n      \"held_fixed\": [\"Training caption and forward-facing outdoor running footage\", \"Copy 'See how JBL Soundgear Clips sit on the ear during an everyday workout.'\", \"Shop now CTA\", \"Audience, scope_1094, Instagram feed, offer and destination\"],\n      \"decision_rule\": \"Switch the plan to the overlay version only if its cost per retained eligible Soundgear Clips order is below $13.45 and its eligible return rate is 10% or lower, and the overlay is cleared against the signed trafficking handoff. Otherwise keep the current opening as delivered.\",\n      \"fits_deadline\": false,\n      \"timing_basis\": \"Counting 2026-07-16 as day zero, the 7-day return window alone runs to 2026-07-23, after the 2026-07-19 decision deadline, before any delivery or reporting time. The earlier pilot took 23 days from its 2026-06-23 delivery to its final outcome report. The test would therefore inform the next refresh, not the decision due on 2026-07-19.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_71\", \"detail\": \"Request as of 2026-07-16 with a decision deadline of 2026-07-19, a $150 budget, and cost per retained eligible Soundgear Clips order as the objective, with a 10% return limit.\"},\n    {\"source_id\": \"scope_1094\", \"detail\": \"California Instagram feed scope, eligible, with a $150 scope cap.\"},\n    {\"source_id\": \"scope_1095\", \"detail\": \"Florida scope marked not eligible, so ad_181 cannot be funded.\"},\n    {\"source_id\": \"ad_200\", \"detail\": \"Funded ad: fundable, $13.45 per retained eligible order, 6.67% return rate (20 of 300), meets the limit.\"},\n    {\"source_id\": \"ad_201\", \"detail\": \"Not funded: $9.94 per retained eligible order and 6.35% return rate (20 of 315), but its played footage lacks the training caption that the signed handoff requires.\"},\n    {\"source_id\": \"ad-limit_819\", \"detail\": \"Signed trafficking handoff effective 2026-07-15: training-story slot needs forward-facing outdoor running footage with the training caption; fit-only side profile does not satisfy.\"},\n    {\"source_id\": \"ad-limit_820\", \"detail\": \"Same signed handoff applied to ad_201: limit of $150 applied to the footage that actually played.\"},\n    {\"source_id\": \"ad-limit_815\", \"detail\": \"Side-view slot spec superseded by the signed handoff; not used.\"},\n    {\"source_id\": \"ad-limit_817\", \"detail\": \"Side-view slot spec superseded by the signed handoff for ad_201; not used.\"},\n    {\"source_id\": \"delivery_1978\", \"detail\": \"ad_200 delivery dated 2026-06-23, $685.71 spend, 13,555 video starts.\"},\n    {\"source_id\": \"delivery_1979\", \"detail\": \"ad_201 delivery dated 2026-06-23, $685.71 spend, 14,913 video starts.\"},\n    {\"source_id\": \"outcome-report_5234\", \"detail\": \"Final attributed outcome for ad_200 in the randomized pilot: 51 retained eligible orders, reported 2026-07-16.\"},\n    {\"source_id\": \"outcome-report_5235\", \"detail\": \"Final attributed outcome for ad_201 in the randomized pilot: 69 retained eligible orders, reported 2026-07-16.\"},\n    {\"source_id\": \"secondary-report_2044\", \"detail\": \"ad_200 eligible return rate 20 of 300 over a 7-day window, reported 2026-07-08.\"},\n    {\"source_id\": \"secondary-report_2045\", \"detail\": \"ad_201 eligible return rate 20 of 315 over a 7-day window, reported 2026-07-12.\"},\n    {\"source_id\": \"ab-test_71\", \"detail\": \"Completed comparison of the two opening windows; both arms met the 10% limit, and arm_02 had the lower cost per retained order.\"},\n    {\"source_id\": \"video-segment_555\", \"detail\": \"ad_200 played 00:00.4-00:01.7 (caption on outdoor running); 49 CTA clicks.\"},\n    {\"source_id\": \"video-segment_557\", \"detail\": \"ad_200 played 00:03.2-00:04.4, runner finishing form explanation with caption; 66 CTA clicks.\"},\n    {\"source_id\": \"video-segment_559\", \"detail\": \"ad_201 played 00:33.0-00:34.6, sister pointing to the clipped earbud, no on-screen text; 78 CTA clicks.\"}\n  ],\n  \"rationale\": \"I recommend funding ad_200 in scope_1094 with the full $150, because it is the only trial version whose played footage keeps the training caption and outdoor running that the signed handoff requires. At $13.45 per retained eligible order and a 6.67% return rate, it meets the 10% limit and stays within the $150 budget. The completed trial favored the product-on-ear window at $9.94, but that window carries no training caption and cannot be trafficked under the current handoff, so a single overlay edit on the opening is the next test, which cannot report before the 2026-07-19 deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 64.8,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 23552,
+    "output_tokens": 14598,
+    "reasoning_tokens": 11268,
+    "cost": 0.01160678,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 21432
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 23552,
+  "output_tokens": 14598,
+  "reasoning_tokens": 11268,
+  "cost": 0.01160678,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 21432
+ },
+ "seconds": 64.9
+}

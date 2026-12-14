@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "campaign-planner": {
+      "description": "Writes one campaign budget plan from a precomputed evidence bundle.",
+      "mode": "primary",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "temperature": 0,
+      "prompt": "{file:./campaign-planner.md}",
+      "tools": {"bash": false, "edit": false, "write": false, "read": false, "grep": false, "glob": false, "list": false, "patch": false, "todowrite": false, "todoread": false, "webfetch": false, "websearch": false, "task": false, "skill": false}
+    }
+  }
+}

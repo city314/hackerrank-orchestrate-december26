@@ -1,0 +1,190 @@
+{
+ "case_id": "case_192",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_192"
+   },
+   "result_chars": 1100
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result_chars": 642
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_192"
+   },
+   "result_chars": 596
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_192"
+   },
+   "result_chars": 3729
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_192"
+   },
+   "result_chars": 2046
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result_chars": 2592
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_192"
+   },
+   "result_chars": 2320
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_192"
+   },
+   "result_chars": 1643
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result_chars": 4693
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_192"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_117"
+   },
+   "result_chars": 1494
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_118"
+   },
+   "result_chars": 5689
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result_chars": 1440
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_120"
+   },
+   "result_chars": 5689
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_121"
+   },
+   "result_chars": 1494
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result_chars": 1721
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_181"
+   },
+   "result_chars": 1494
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_200"
+   },
+   "result_chars": 5689
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_201"
+   },
+   "result_chars": 5689
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_192 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_201\", \"scope_id\": \"scope_1161\", \"allocation_usd\": 150}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The 15 July signed handoff (ad-limit_826) caps ad_201 at $150, the California scope cap is $150, and the budget is $150, so the full amount goes to ad_201 in scope_1161.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"element\": \"playback section (on-ear clip shot)\",\n      \"proposed_change\": \"Go live with ad_201 as it played in delivery_2073, which runs from 00:31.700 to 00:35.800. The on-ear shot of the sister pointing to the clipped-on JBL earbud while running (00:33.011-00:34.610) sits inside this section.\",\n      \"reference\": \"00:33.011-00:34.610\",\n      \"reason\": \"This is the only played section of the footage that shows the clip on the ear while the wearer is moving, which is what the 15 July handoff requires for this placement. It also drew the most CTA clicks of the ad_201 sections (78).\",\n      \"source_id\": \"video-segment_562\"\n    },\n    {\n      \"ad_variant_id\": \"ad_200\",\n      \"element\": \"opening section\",\n      \"proposed_change\": \"Do not fund ad_200 in this placement. Its played footage (00:00.400-00:04.400) shows a runner giving form tips with no product on screen.\",\n      \"reference\": \"00:00.400-00:04.400\",\n      \"reason\": \"The 15 July handoff applies its limit to the footage that actually played, and the product is absent from this section, so the placement requirement is not met even though its trial metrics met the return limit.\",\n      \"source_id\": \"ad-limit_825\"\n    },\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"element\": \"spoken product name\",\n      \"proposed_change\": \"Before the full cut is used outside this placement, check the spoken product name. The line reads 'JBL Soundgear Sense clips', while the copy and offer name Soundgear Clips.\",\n      \"reference\": \"00:19.800-00:24.200\",\n      \"reason\": \"This section is outside the played window and is not part of the rollout, but a mismatched product name in a broader cut could confuse buyers.\",\n      \"source_id\": \"ad_201\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_192\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\n        \"Which section of the same video file played: arm_01 (ad_201, delivery_2073) played 00:31.700-00:35.800, which includes the on-ear clip shot, while arm_02 (ad_200, delivery_2072) played 00:00.400-00:04.400, which is the form-tips opening with no product on screen.\"\n      ],\n      \"held_fixed\": [\n        \"Same media file, copy ('See how JBL Soundgear Clips sit on the ear during an everyday workout.'), 'Shop now' CTA, randomized audience, scope_1161 placement, delivery dates, offer and destination.\"\n      ],\n      \"finding\": \"arm_01 reached 69 retained eligible orders at $9.94 cost per outcome with a 6.35% return rate (20 of 315), and met the 10% limit. arm_02 reached 51 at $13.45 with a 6.67% return rate (20 of 300), which also met the limit. Because copy, file and CTA were identical, the gap comes from the playback section, and arm_01 is clearly stronger on the primary metric. This confirms ad_201 as the version to buy, which matches the current plan.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Current ad_201 cut, which plays 00:31.700-00:35.800\",\n        \"ad_201 re-cut that opens on the 00:33.011-00:34.610 clip-on-ear shot, with the rest of the sequence unchanged\"\n      ],\n      \"varied\": [\n        \"Order of the opening shots: the on-ear clip shot leads the playback in arm B.\"\n      ],\n      \"held_fixed\": [\n        \"Copy line 'See how JBL Soundgear Clips sit on the ear during an everyday workout.', 'Shop now' CTA, audio, remaining shots, scope_1161 audience and placement, delivery dates, offer and destination.\"\n      ],\n      \"decision_rule\": \"Switch the placement to arm B only if it has a lower cost per retained eligible Soundgear Clips order than arm A and its eligible return rate is 10% or below. Otherwise keep arm A.\",\n      \"fits_deadline\": false,\n      \"timing_basis\": \"Start on 2026-07-17 as day zero. In the completed trial, the first outcome report came 3 days after delivery (06-23 to 06-26), the 7-day return report 9 days after delivery (07-02), and the final attributed count 23 days after delivery (07-16). A new test therefore cannot be read by the 2026-07-19 deadline.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_192\", \"detail\": \"Question sets the $150 budget, cost per retained eligible Soundgear Clips order as the objective, and the 10% return limit as the secondary test.\"},\n    {\"source_id\": \"scope_1161\", \"detail\": \"California Instagram feed scope is eligible, with a $150 scope cap. scope_1162 (Florida) is not eligible.\"},\n    {\"source_id\": \"outcome-report_5237\", \"detail\": \"ad_201 final attributed count of 69 retained eligible orders, reported 2026-07-16 for the randomized placement pilot.\"},\n    {\"source_id\": \"outcome-report_5236\", \"detail\": \"ad_200 final attributed count of 51 retained eligible orders, reported 2026-07-16 for the randomized placement pilot.\"},\n    {\"source_id\": \"secondary-report_2126\", \"detail\": \"ad_201 eligible return rate of 20 of 315 (6.35%), 7-day window, reported 2026-07-02.\"},\n    {\"source_id\": \"secondary-report_2125\", \"detail\": \"ad_200 eligible return rate of 20 of 300 (6.67%), 7-day window, reported 2026-07-02.\"},\n    {\"source_id\": \"ad-limit_826\", \"detail\": \"Signed handoff effective 2026-07-15 caps ad_201 at $150 and requires side-on footage showing the clip while the wearer is moving; applies to the footage that played.\"},\n    {\"source_id\": \"ad-limit_825\", \"detail\": \"Same 2026-07-15 signed handoff applied to ad_200, which requires the fit footage that played to show the clip while moving.\"},\n    {\"source_id\": \"ad-limit_823\", \"detail\": \"2026-07-13 preliminary slot spec for ad_201, superseded by the signed handoff of 2026-07-15.\"},\n    {\"source_id\": \"delivery_2073\", \"detail\": \"ad_201 delivery dated 2026-06-23 with a played section of 00:31.700-00:35.800 in the trial.\"},\n    {\"source_id\": \"delivery_2072\", \"detail\": \"ad_200 delivery dated 2026-06-23 with a played section of 00:00.400-00:04.400 in the trial.\"},\n    {\"source_id\": \"ad_201\", \"detail\": \"Client ad using the training video and copy 'See how JBL Soundgear Clips sit on the ear during an everyday workout.' with 'Shop now' CTA.\"},\n    {\"source_id\": \"ab-test_192\", \"detail\": \"Completed comparison: arm_01 (ad_201) $9.94 and 6.35%; arm_02 (ad_200) $13.45 and 6.67%; both meet the 10% limit.\"},\n    {\"source_id\": \"video-segment_562\", \"detail\": \"ad_201 segment 00:33.011-00:34.610 shows the sister pointing to the clipped-on JBL earbud while running, with 78 CTA clicks.\"},\n    {\"source_id\": \"video-segment_561\", \"detail\": \"ad_201 segment 00:31.700-00:33.011 shows two sisters hugging after the run, with 47 CTA clicks.\"},\n    {\"source_id\": \"video-segment_563\", \"detail\": \"ad_201 segment 00:34.610-00:35.800 shows the woman smiling under a clear sky while running, with product visible, and 63 CTA clicks.\"},\n    {\"source_id\": \"video-segment_564\", \"detail\": \"ad_200 segment 00:00.400-00:01.679 shows a runner giving form tips with no product, with 49 CTA clicks.\"}\n  ],\n  \"rationale\": \"Buy ad_201 in the California Instagram placement with the full $150 budget. Its played footage shows the JBL clip on the ear while the wearer is running, which meets the 15 July handoff, and it beat ad_200 in the completed trial on cost per retained order ($9.94 vs $13.45) while meeting the 10% return limit at 6.35%. The next test should change only the opening shot order, to show whether leading with the on-ear clip improves the result; it cannot be read by the 19 July deadline, so it should inform the next decision rather than this one.\"\n}\n```",
+   "error": null,
+   "seconds": 63.6,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 23792,
+    "output_tokens": 14361,
+    "reasoning_tokens": 11269,
+    "cost": 0.01153628,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 21672
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 23792,
+  "output_tokens": 14361,
+  "reasoning_tokens": 11269,
+  "cost": 0.01153628,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 21672
+ },
+ "seconds": 63.7
+}

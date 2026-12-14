@@ -1,0 +1,166 @@
+{
+ "case_id": "case_119",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_119"
+   },
+   "result_chars": 757
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result_chars": 753
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_119"
+   },
+   "result_chars": 599
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_119"
+   },
+   "result_chars": 3543
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_119"
+   },
+   "result_chars": 272
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result_chars": 1974
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_119"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_119"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_119"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_160"
+   },
+   "result_chars": 2246
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_161"
+   },
+   "result_chars": 2246
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "result_chars": 2246
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "result_chars": 2647
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_56"
+   },
+   "result_chars": 2246
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_57"
+   },
+   "result_chars": 2647
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_119 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_55\", \"scope_id\": \"scope_377\", \"allocation_usd\": 65.0}],\n  \"allocation_changes_from_candidate\": \"none. The $65 for ad_55 in scope_377 is held to the ad limit in force at the cutoff (ad-limit_82, $65, effective 2026-01-12). The remaining $65 of the $130 budget stays unallocated because no other ad in an eligible scope has a confirmed primary result that meets the no-show limit. ad_54 in scope_377 settled at zero attended qualified demos in outcome-report_1799, and ad_54 in scope_378 sits in an ineligible scope.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_54\", \"element\": \"copy and call to action\", \"proposed_change\": \"Add a demo reference to the copy and change the CTA from 'Learn More' to 'Request a demo', for example 'Need to know which teams own your AI spend? See it in a Ramp demo.'\", \"reference\": \"Copy line 'Need to know which teams own your AI spend?'; CTA 'Learn More'\", \"reason\": \"The attended demo is the success event, but ad_54 never mentions a demo and its CTA does not ask for one. ad_55 pairs 'Explore it in a demo' with a 'Request a demo' CTA and has 30 settled attended outcomes. It also uses a different image, so treat this as a hypothesis for the follow-up test rather than a proven cause.\", \"source_id\": \"ad_55\"},\n    {\"ad_variant_id\": \"ad_54\", \"element\": \"dashboard figures and Opus 4.6 badge\", \"proposed_change\": \"Verify the $884K, $598,400 and 984M figures or replace them with clearly labeled illustrative values. Have the Claude-style mark in the Opus 4.6 badge cleared by partner or trademark review. Make these changes before the follow-up test runs; if the image has to change, treat the revised image as a separate arm.\", \"reference\": \"'$884K spent this week' headline (58% from top); 'Opus 4.6' badge (55% from top)\", \"reason\": \"The figures are unverified and the logo may need permission, so the image should not run in its current form. Keeping the image identical across the test arms preserves a clean comparison of copy and CTA.\", \"source_id\": \"ad_54\"},\n    {\"ad_variant_id\": \"ad_55\", \"element\": \"dashboard figures\", \"proposed_change\": \"Verify the $1,090 Cursor spend, $106K total spend, $9.51 price per million tokens and 2.46B output tokens, or label them as sample data, before the funded run continues.\", \"reference\": \"'$106K →' total spend (75% from top); '2.46B' output tokens (60% from top)\", \"reason\": \"The image presents specific sample figures that are not verified. The funded ad should not rely on claims that cannot be substantiated.\", \"source_id\": \"ad_55\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current ad_54 copy 'Need to know which teams own your AI spend?' with CTA 'Learn More'\", \"ad_54 image with copy adding a demo reference and CTA 'Request a demo'\"], \"varied\": [\"copy line and CTA\"], \"held_fixed\": [\"image\", \"scope_377\", \"audience\", \"Facebook feed placement\", \"offer\", \"measurement of settled attended qualified Token Spend Management demos\"], \"decision_rule\": \"Switch the plan to fund the revised arm in scope_377 if it settles with at least one qualifying outcome, a confirmed cost per attended qualified demo, and a qualified demo no-show rate at or below 20.0%, within an ad limit in force. If the revised arm also settles at zero outcomes, keep ad_54 unfunded.\", \"fits_deadline\": false, \"timing_basis\": \"Start 2026-01-13 as day zero. Delivery length is not stated, so with zero delivery days the fastest outcome report in the record arrived 9 days after delivery (delivery on 2025-12-29, outcome-report_1797 on 2026-01-07). That puts the earliest result at 2026-01-22, after the 2026-01-17 decision deadline.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_119\", \"detail\": \"Question as of 2026-01-13, decision deadline 2026-01-17, budget $130, objective cost per attended qualified demo with a no-show limit of 20.0%.\"},\n    {\"source_id\": \"scope_377\", \"detail\": \"US Northeast, eligible with no scope-level cap; hosts ad_55 (fundable) and ad_54 (not fundable).\"},\n    {\"source_id\": \"scope_378\", \"detail\": \"US West Coast, not eligible; ad_54 there is not fundable.\"},\n    {\"source_id\": \"outcome-report_1799\", \"detail\": \"ad_54 in scope_377 final attended qualified demo count of 0, reported 2026-01-12; this is the settled count that meets the follow-up test condition.\"},\n    {\"source_id\": \"outcome-report_1798\", \"detail\": \"ad_54 in scope_377 qualification review still open, settling 2026-01-12; superseded by outcome-report_1799.\"},\n    {\"source_id\": \"outcome-report_1802\", \"detail\": \"Dashboard placeholder count of 0 on 2026-01-13; not used for the decision because the signed outcome report controls.\"},\n    {\"source_id\": \"outcome-report_1797\", \"detail\": \"ad_55 in scope_377 with 30 attended qualified demos, reported 2026-01-07.\"},\n    {\"source_id\": \"secondary-report_956\", \"detail\": \"ad_54 in scope_377 qualified demo no-show rate of 27 of 153 demos over a 3-day window, reported 2026-01-05.\"},\n    {\"source_id\": \"secondary-report_957\", \"detail\": \"ad_55 in scope_377 qualified demo no-show rate of 39 of 216 demos over a 3-day window, reported 2026-01-05.\"},\n    {\"source_id\": \"ad-limit_82\", \"detail\": \"ad_55 in scope_377 ceiling of $65, effective 2026-01-12 and in force at the cutoff.\"},\n    {\"source_id\": \"delivery_888\", \"detail\": \"ad_55 in scope_377 delivery on 2025-12-29 with $318.78 spend.\"},\n    {\"source_id\": \"delivery_887\", \"detail\": \"ad_54 in scope_377 delivery on 2025-12-29 with $268.44 spend and no settled attended outcomes.\"},\n    {\"source_id\": \"ad_54\", \"detail\": \"Copy 'Need to know which teams own your AI spend?' with CTA 'Learn More' and no demo reference.\"},\n    {\"source_id\": \"ad_55\", \"detail\": \"Copy 'Explore it in a demo' with CTA 'Request a demo'.\"}\n  ],\n  \"rationale\": \"We commit $65 now to ad_55 in scope_377, the only ad with a confirmed cost per attended qualified demo and a no-show rate within the 20% limit, capped by the ad limit in force; the other $65 stays unallocated. ad_54 settled at zero attended qualified demos in scope_377, so we recommend a follow-up copy and CTA test, but it cannot report before the 2026-01-17 deadline, so today's decision covers ad_55 only.\"\n}\n```",
+   "error": null,
+   "seconds": 46.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12389,
+    "output_tokens": 10781,
+    "reasoning_tokens": 8304,
+    "cost": 0.007465680000000001,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10269
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12389,
+  "output_tokens": 10781,
+  "reasoning_tokens": 8304,
+  "cost": 0.007465680000000001,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 10269
+ },
+ "seconds": 46.9
+}

@@ -1,0 +1,182 @@
+{
+ "case_id": "case_370",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_370"
+   },
+   "result_chars": 634
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 769
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_370"
+   },
+   "result_chars": 639
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_370"
+   },
+   "result_chars": 2375
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_370"
+   },
+   "result_chars": 1185
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 2262
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_370"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_370"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 3064
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_370"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_156"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_194"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_195"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_43"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "result_chars": 1669
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_45"
+   },
+   "result_chars": 4444
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_370 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_42\", \"scope_id\": \"scope_884\", \"allocation_usd\": 80.0}],\n  \"allocation_changes_from_candidate\": \"none. The Texas Android scope for ad_42 is the only pair that is fundable at the cutoff. ad-limit_309 sets California spend for ad_41 to $0 from 2026-03-24, and ad-limit_310 is not in force until 2026-03-29, after the 2026-03-28 decision deadline.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_370\", \"detail\": \"Decision deadline 2026-03-28, evidence cutoff 2026-03-25, budget $160, success event retained_eligible_fold8_switcher_order, secondary limit 10% or lower.\"},\n    {\"source_id\": \"scope_884\", \"detail\": \"Texas, Instagram feed, Android, eligible, no scope-level cap.\"},\n    {\"source_id\": \"scope_883\", \"detail\": \"California, Instagram feed, iOS, eligible, no scope-level cap; ad_41 is blocked here by ad-limit_309.\"},\n    {\"source_id\": \"delivery_1669\", \"detail\": \"ad_42 in Texas: $679.84 spend, 120 retained eligible Fold8 switcher orders.\"},\n    {\"source_id\": \"outcome-report_3508\", \"detail\": \"ad_42 in Texas: 328 featured Fold8 orders placed, reported 2026-02-21.\"},\n    {\"source_id\": \"outcome-report_3509\", \"detail\": \"ad_42 in Texas: 120 retained eligible Fold8 switcher orders, reported 2026-02-27, matching the success event.\"},\n    {\"source_id\": \"secondary-report_1738\", \"detail\": \"ad_42 in Texas: eligible Fold8 return rate of 16 of 328 (4.88%), 7-day window, reported 2026-02-26, within the 10% limit.\"},\n    {\"source_id\": \"ad-limit_311\", \"detail\": \"Approved local backup capacity of $80 for ad_42 in Texas, effective and in force 2026-03-24.\"},\n    {\"source_id\": \"ad-limit_309\", \"detail\": \"California capacity for ad_41 set to $0 from 2026-03-24, in force at cutoff, and not transferable to other scopes.\"},\n    {\"source_id\": \"ad-limit_310\", \"detail\": \"Next California release for ad_41 of $160, effective 2026-03-29, not in force at the cutoff and after the decision deadline.\"},\n    {\"source_id\": \"delivery_1668\", \"detail\": \"ad_41 in California: $679.84 spend, 168 retained eligible Fold8 switcher orders, but no fundable capacity at the cutoff.\"}\n  ],\n  \"rationale\": \"Only $80 of the $160 budget can be committed before the 2026-03-28 deadline, and it goes to the Texas Android placement for ad_42. That ad's retained switcher cost is $5.67 and its return rate is 4.88%, within the 10% limit. The remaining $80 stays unallocated because the California capacity for ad_41 is set to zero until the next release, which takes effect on 2026-03-29, after the decision deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 14.5,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 20526,
+    "output_tokens": 2582,
+    "reasoning_tokens": 1485,
+    "cost": 0.00499358,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 18406
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 20526,
+  "output_tokens": 2582,
+  "reasoning_tokens": 1485,
+  "cost": 0.00499358,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 18406
+ },
+ "seconds": 14.5
+}

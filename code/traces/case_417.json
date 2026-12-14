@@ -1,0 +1,184 @@
+{
+ "case_id": "case_417",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_417"
+   },
+   "result_chars": 648
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 1025
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_417"
+   },
+   "result_chars": 597
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_417"
+   },
+   "result_chars": 2969
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_417"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 2509
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_417"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_417"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_417"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_149"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_150"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_210"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_211"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_26"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_27"
+   },
+   "result_chars": 2267
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_417 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_24\", \"scope_id\": \"scope_540\", \"allocation_usd\": 140}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_24\", \"element\": \"on-image call to action\", \"proposed_change\": \"Change the on-image button from 'Read the guide' to 'Download' so it matches the ad's Download call to action and the download that is counted.\", \"reference\": \"CTA button at 73.8% from the top of the image\", \"reason\": \"The qualifying outcome is a PDF download, and a mismatch between the image and the ad's call to action can weaken the click-to-download path.\", \"source_id\": \"ad_24\"},\n    {\"ad_variant_id\": \"ad_24\", \"element\": \"headline claim\", \"proposed_change\": \"Either support 'A faster way to tame API sprawl.' with a source or replace it with a claim you can substantiate before the next flight.\", \"reference\": \"Headline at 29.2% from the top of the image\", \"reason\": \"The speed claim has no stated basis in the ad, so it needs substantiation before it is used to drive paid delivery.\", \"source_id\": \"ad_24\"}\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_417\", \"detail\": \"Client question asks which creative earns the next $140 for unique confirmed intended guide downloads, with failed guide delivery rate at or below 8%, as of 2026-02-22.\"},\n    {\"source_id\": \"campaign_05\", \"detail\": \"Campaign to drive platform engineering guide downloads in the US and Canada; primary metric is cost per unique confirmed guide download.\"},\n    {\"source_id\": \"scope_540\", \"detail\": \"US LinkedIn feed scope for API owners who visited the governance guide page; eligible with no scope-level cap.\"},\n    {\"source_id\": \"scope_541\", \"detail\": \"Canada LinkedIn feed scope; not eligible, so ad_24 there was not funded despite a $3.89 cost per outcome.\"},\n    {\"source_id\": \"ad_24\", \"detail\": \"Campaign ad with Download call to action; in scope_540 it has $4.00 cost per confirmed download on $335.84 spend, 84 confirmed downloads, and 8.0% failed delivery (20 of 250).\"},\n    {\"source_id\": \"ad_25\", \"detail\": \"FinServ campaign ad in scope_540 with $5.25 cost per confirmed download on $335.84 spend, 64 confirmed downloads, and 6.0% failed delivery (9 of 150); fundable but less efficient than ad_24.\"},\n    {\"source_id\": \"outcome-report_2368\", \"detail\": \"Confirmed unique intended guide downloads for ad_24 in scope_540: 84, reported 2025-08-23, before the cutoff.\"},\n    {\"source_id\": \"outcome-report_2370\", \"detail\": \"Confirmed unique intended guide downloads for ad_25 in scope_540: 64, reported 2025-08-23, before the cutoff.\"},\n    {\"source_id\": \"secondary-report_1205\", \"detail\": \"Failed guide delivery rate for ad_24 in scope_540: 8.0% (20 of 250) over a 3-day window, reported 2025-08-23; meets the 8% limit.\"},\n    {\"source_id\": \"secondary-report_1206\", \"detail\": \"Failed guide delivery rate for ad_25 in scope_540: 6.0% (9 of 150) over a 3-day window, reported 2025-08-24; meets the 8% limit.\"},\n    {\"source_id\": \"delivery_1136\", \"detail\": \"ad_24 in scope_540 delivered 2025-08-20 with 16,233 impressions, 572 clicks and $335.84 spend.\"},\n    {\"source_id\": \"delivery_1137\", \"detail\": \"ad_25 in scope_540 delivered 2025-08-20 with 22,748 impressions, 426 clicks and $335.84 spend.\"}\n  ],\n  \"rationale\": \"Funding the full $140 to ad_24 in the US LinkedIn scope gives the lowest confirmed cost per unique guide download at $4.00, and its 8.0% failed delivery rate meets the 8% limit with confirmed reports before the cutoff. The Canada scope is not eligible, so ad_24 there is excluded, and ad_25 in the US scope is fundable at $5.25 per download but is not funded because the budget is used up by the more efficient ad. There are no ad limits or scope caps, so the full $140 is allocated and nothing is left unallocated.\"\n}\n```",
+   "error": null,
+   "seconds": 17.3,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 13173,
+    "output_tokens": 3512,
+    "reasoning_tokens": 1976,
+    "cost": 0.00398798,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 11053
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_05: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13173,
+  "output_tokens": 3512,
+  "reasoning_tokens": 1976,
+  "cost": 0.00398798,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 11053
+ },
+ "seconds": 17.3
+}

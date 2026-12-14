@@ -1,0 +1,158 @@
+{
+ "case_id": "case_304",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_304"
+   },
+   "result_chars": 782
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 727
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_304"
+   },
+   "result_chars": 646
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_304"
+   },
+   "result_chars": 2998
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_304"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 1475
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_304"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_304"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_304"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result_chars": 1429
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_125"
+   },
+   "result_chars": 1429
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_126"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_182"
+   },
+   "result_chars": 1429
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_304 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_124\", \"scope_id\": \"scope_1227\", \"allocation_usd\": 155}],\n  \"allocation_changes_from_candidate\": \"Moved the full $155 from ad_123 to ad_124 in scope_1227. The placement review requires QuietComfort Coastal Collection headphones creative, and ad_123 shows the Bose Sport Open Earbuds (see the ad_123 creative description), so it does not meet that requirement. ad_124 is the QuietComfort Headphones (2nd Gen) video. It has the same confirmed net value (USD 3,132.78) and 84 retained eligible orders as ad_123, and a 4.84% return rate that is under the 8.0% limit, with its outcome report (outcome-report_4546, reported 2026-06-15) and secondary report (secondary-report_2204, reported 2026-06-16) both on or before the cutoff.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_124\", \"element\": \"product name and video\", \"proposed_change\": \"Keep QuietComfort Headphones (2nd Gen) and its video as the visible product in the funded ad, with no change to the funded creative.\", \"reference\": \"QuietComfort Headphones (2nd Gen)\", \"reason\": \"The placement review requires QuietComfort Coastal Collection headphones creative, and this is the funded ad that shows that product.\", \"source_id\": \"ad_124\"},\n    {\"ad_variant_id\": \"ad_124\", \"element\": \"ad copy\", \"proposed_change\": \"Use the collection line once rather than twice in any new version, and do not change the copy of the funded version until a test result supports the change.\", \"reference\": \"Limited-edition Coastal Collection. Limited-edition Coastal Collection\", \"reason\": \"The line repeats in the funded copy. Changing it would create an ad that has no measured results, so the change should only be made through the test below.\", \"source_id\": \"ad_124\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current opening: 'QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection.'\", \"SKU-first opening: 'Check availability for QuietComfort Headphones (2nd Gen) in the Coastal Collection.'\"], \"varied\": [\"order of the SKU availability line and the collection message in the opening copy\"], \"held_fixed\": [\"QuietComfort Headphones video\", \"scope_1227 (New York, Facebook feed, mobile iOS, 55+)\", \"'Check availability' CTA\", \"remaining copy\", \"budget\"], \"decision_rule\": \"Switch to the SKU-first opening only if its confirmed net_value per retained eligible Coastal Collection order is higher than the current opening's, and its coastal_collection_return_rate stays at or below 8.0%. Otherwise keep the current opening.\", \"estimated_cost_usd\": null, \"cost_basis\": null, \"fits_deadline\": null, \"timing_basis\": null}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_304\", \"detail\": \"As of 2026-06-19 with a decision deadline of 2026-06-22; primary success event is a retained eligible Coastal Collection order, secondary limit is a return rate of 8.0% or lower, budget USD 155.\"},\n    {\"source_id\": \"scope_1227\", \"detail\": \"Eligible New York Facebook feed scope with a scope cap of USD 155; the only scope that can be funded.\"},\n    {\"source_id\": \"scope_1228\", \"detail\": \"Massachusetts scope is not eligible, so ad_126 cannot be funded there.\"},\n    {\"source_id\": \"ad_124\", \"detail\": \"Funded ad: QuietComfort Headphones (2nd Gen) video; spend USD 395.22, 84 retained eligible orders, net value USD 3,132.78 (confirmed), return rate 4.84% (15 of 310) against the 8.0% limit.\"},\n    {\"source_id\": \"delivery_2164\", \"detail\": \"ad_124 delivery on 2026-06-07 with 35,884 impressions, 1,036 clicks and 7,500 video starts.\"},\n    {\"source_id\": \"outcome-report_4546\", \"detail\": \"retained_eligible_coastal_collection_order count of 84 for ad_124, reported 2026-06-15.\"},\n    {\"source_id\": \"outcome-report_4545\", \"detail\": \"coastal_order_placed funnel count of 310 for ad_124, reported 2026-06-08.\"},\n    {\"source_id\": \"secondary-report_2204\", \"detail\": \"coastal_collection_return_rate for ad_124: 15 of 310 over a 7-day window, reported 2026-06-16.\"},\n    {\"source_id\": \"ad_123\", \"detail\": \"Not funded: shows Bose Sport Open Earbuds, which does not meet the QuietComfort placement requirement. It has the same net value (USD 3,132.78) and 84 retained orders as ad_124, with a 5.0% return rate (18 of 360).\"},\n    {\"source_id\": \"ad_126\", \"detail\": \"Not funded: scope_1228 is not eligible; delivery_2165 ran on 2026-05-24 with spend of USD 426.72.\"}\n  ],\n  \"rationale\": \"Fund the QuietComfort Headphones (2nd Gen) video ad in New York with the full USD 155, because it meets the placement requirement and has confirmed net value and a return rate within the 8.0% limit. Keep that product and video visible as shipped, and do not spend in Massachusetts, which is not eligible. Test a SKU-availability-first opening against the current opening before changing the copy, using the decision rule above.\"\n}\n```",
+   "error": null,
+   "seconds": 31.0,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 7853,
+    "output_tokens": 6645,
+    "reasoning_tokens": 4733,
+    "cost": 0.00449048,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 5733
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7853,
+  "output_tokens": 6645,
+  "reasoning_tokens": 4733,
+  "cost": 0.00449048,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 5733
+ },
+ "seconds": 31.0
+}

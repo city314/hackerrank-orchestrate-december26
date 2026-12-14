@@ -1,0 +1,158 @@
+{
+ "case_id": "case_212",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_212"
+   },
+   "result_chars": 768
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 727
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_212"
+   },
+   "result_chars": 599
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_212"
+   },
+   "result_chars": 3895
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_212"
+   },
+   "result_chars": 548
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 1475
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_212"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_212"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_212"
+   },
+   "result_chars": 456
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "result_chars": 1429
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_124"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_125"
+   },
+   "result_chars": 1429
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_126"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_182"
+   },
+   "result_chars": 1429
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_212 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_123\", \"scope_id\": \"scope_772\", \"allocation_usd\": 77},\n    {\"ad_variant_id\": \"ad_124\", \"scope_id\": \"scope_773\", \"allocation_usd\": 35}\n  ],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_212\", \"detail\": \"Decision as of 2026-06-18, budget USD 155, primary net value from retained eligible Coastal Collection orders, secondary return rate at or below 8%.\"},\n    {\"source_id\": \"scope_772\", \"detail\": \"New York, Facebook feed, eligible, scope cap USD 77.\"},\n    {\"source_id\": \"scope_773\", \"detail\": \"Massachusetts, Facebook feed, eligible, scope cap USD 35.\"},\n    {\"source_id\": \"ad-limit_217\", \"detail\": \"Ad_123 limit USD 77 in New York, in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_216\", \"detail\": \"Ad_124 limit USD 77 in New York, in force at cutoff; the New York scope cap of USD 77 is already used by ad_123.\"},\n    {\"source_id\": \"delivery_1497\", \"detail\": \"Ad_123 in New York, USD 1,233.76 spend, 2026-06-03.\"},\n    {\"source_id\": \"delivery_1498\", \"detail\": \"Ad_124 in Massachusetts, USD 1,310.87 spend, 2026-06-03.\"},\n    {\"source_id\": \"outcome-report_3149\", \"detail\": \"Ad_123 in New York: 176 retained eligible Coastal Collection orders, reported 2026-06-11.\"},\n    {\"source_id\": \"outcome-report_3151\", \"detail\": \"Ad_124 in Massachusetts: 77 retained eligible Coastal Collection orders, reported 2026-06-11.\"},\n    {\"source_id\": \"outcome-report_3147\", \"detail\": \"Ad_124 in New York: 110 retained eligible Coastal Collection orders, reported 2026-06-11; not funded because the New York cap is used by ad_123.\"},\n    {\"source_id\": \"outcome-report_3152\", \"detail\": \"Planning deck attribution of 176 outcomes to ad_124 across two deliveries; flagged as planning attribution and not used to justify funding.\"},\n    {\"source_id\": \"secondary-report_1566\", \"detail\": \"Ad_123 in New York: coastal collection return rate 6.25% (66 of 1,056), within the 8% limit.\"},\n    {\"source_id\": \"secondary-report_1567\", \"detail\": \"Ad_124 in Massachusetts: coastal collection return rate 4.55% (33 of 726), within the 8% limit.\"},\n    {\"source_id\": \"secondary-report_1565\", \"detail\": \"Ad_124 in New York: coastal collection return rate 5.56% (42 of 756), within the 8% limit.\"}\n  ],\n  \"rationale\": \"We recommend funding the Sport Open Earbuds ad (ad_123) in New York, which has 176 retained eligible Coastal Collection orders and a 6.25% return rate, and the QuietComfort ad (ad_124) in Massachusetts, which has 77 retained orders and a 4.55% return rate. Both placements stay within the 8% return limit and their scope caps, so we allocate USD 112 and leave USD 43 unallocated because no other eligible placement has remaining room. The 176-order figure in the planning deck is attributed to ad_124, but the outcome report for that count belongs to ad_123, so we have not used the deck to justify funding ad_124.\"\n}\n```",
+   "error": null,
+   "seconds": 17.6,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 8502,
+    "output_tokens": 3541,
+    "reasoning_tokens": 2295,
+    "cost": 0.0030682799999999996,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 6382
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8502,
+  "output_tokens": 3541,
+  "reasoning_tokens": 2295,
+  "cost": 0.0030682799999999996,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 6382
+ },
+ "seconds": 17.6
+}

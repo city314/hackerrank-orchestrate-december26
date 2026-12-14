@@ -1,0 +1,174 @@
+{
+ "case_id": "case_268",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_268"
+   },
+   "result_chars": 1079
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result_chars": 772
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_268"
+   },
+   "result_chars": 618
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_268"
+   },
+   "result_chars": 3767
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_268"
+   },
+   "result_chars": 2012
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result_chars": 2114
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_268"
+   },
+   "result_chars": 2314
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_268"
+   },
+   "result_chars": 1635
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_268"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_139"
+   },
+   "result_chars": 4941
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_140"
+   },
+   "result_chars": 3131
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_141"
+   },
+   "result_chars": 3131
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_142"
+   },
+   "result_chars": 4941
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_187"
+   },
+   "result_chars": 4941
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_202"
+   },
+   "result_chars": 4941
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_203"
+   },
+   "result_chars": 4941
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_268 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_202\", \"scope_id\": \"scope_1196\", \"allocation_usd\": 130}\n  ],\n  \"allocation_changes_from_candidate\": \"Moved the full $130 from ad_203 to ad_202 in scope_1196. The signed onboarding limit ad-limit_832 (effective 2026-11-12) requires the actual automation setup dialog and trigger fields, and it applies to the footage that played. The playback reports for delivery_2123 (ad_203) cover only 8700-11600 ms, which is the generated draft, so ad_203 does not fill that slot. delivery_2122 (ad_202) played 2700-6200 ms, including the setup dialog at 2700-3819 ms. The earlier limits ad-limit_827 and ad-limit_829 are marked superseded by the signed handoff in their own reason text. Both ads have a $130 limit, the scope cap is $130 and the budget is $130, so ad_202 can take the full amount.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_203\",\n      \"element\": \"setup screen before the result\",\n      \"proposed_change\": \"Add the automation setup modal (name, weekly trigger, prompt) ahead of the Highlights draft so the cut shows both the setup dialog and the result. Keep the copy and CTA unchanged.\",\n      \"reference\": \"00:02.7-00:03.8\",\n      \"reason\": \"The served cut plays only 00:08.7-00:11.6, so it lacks the setup dialog and trigger fields that the onboarding slot requires. The setup modal at 00:02.7-00:03.8 is the screen that fills the slot.\",\n      \"source_id\": \"video-segment_570\"\n    },\n    {\n      \"ad_variant_id\": \"ad_202\",\n      \"element\": \"result shot after the setup dialog\",\n      \"proposed_change\": \"In the follow-up test cut, replace the Create and agent-run footage with the Highlights release-notes draft, keeping the setup dialog, copy, CTA and asset unchanged.\",\n      \"reference\": \"00:09.6-00:10.8\",\n      \"reason\": \"This shot shows the Highlights section, which the verified-output arm displayed and which the superseded output-verification spec required. Adding it to the compliant cut tests whether the lower cost per outcome carries over while keeping the setup screen.\",\n      \"source_id\": \"video-segment_568\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_268\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Which part of the release-notes video played. arm_01 (ad_203, delivery_2123) played 00:08.7-00:11.6, the generated draft with Highlights. arm_02 (ad_202, delivery_2122) played 00:02.7-00:06.2, the setup dialog, the Create click and the agent run.\"],\n      \"held_fixed\": [\"Same media file, copy, CTA, eligible randomized audience, placement, delivery date (2026-10-27), qualifying cohort, offer and destination.\"],\n      \"finding\": \"arm_01 produced 64 verified first workflows at 6.55 USD each and arm_02 produced 47 at 8.92 USD. Both arms met the 12% verification-failure limit (8.16% and 8.2%). The output-first playback converted better, but arm_01 does not show the setup screen the onboarding slot requires, so the result is a reason to add that screen to the output-first cut, not to fund it as served.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"Current compliant cut: setup dialog, then Create and agent run (00:02.7-00:06.2)\", \"Rollout-ready cut: setup dialog, then Highlights draft (00:02.7-00:03.8 and 00:09.6-00:10.8)\"],\n      \"varied\": [\"Footage after the setup dialog: the Create and agent-run footage at 00:03.8-00:06.2 is replaced by the Highlights draft at 00:09.6-00:10.8.\"],\n      \"held_fixed\": [\"Setup dialog at 00:02.7-00:03.8, copy, CTA, media asset, audience, placement, delivery window, offer and destination.\"],\n      \"decision_rule\": \"Move the full $130 to the rollout-ready cut if its cost per first verified workflow is below the current cut's 8.92 USD and its workflow_verification_failure_rate stays at or below 12%. Otherwise keep the current compliant cut funded.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_268\", \"detail\": \"Evidence cutoff 2026-11-13, decision deadline 2026-11-16, budget $130, primary cost per first verified assigned workflow after install, secondary verification-failure rate at or below 12%.\"},\n    {\"source_id\": \"scope_1196\", \"detail\": \"US Northeast, eligible, scope cap $130, mobile iOS YouTube in-feed.\"},\n    {\"source_id\": \"scope_1197\", \"detail\": \"US West Coast, not eligible; ad_141 is not fundable there.\"},\n    {\"source_id\": \"outcome-report_5238\", \"detail\": \"Final deduplicated pilot count for ad_202: 47 first verified workflows, reported 2026-11-13.\"},\n    {\"source_id\": \"outcome-report_5239\", \"detail\": \"Final deduplicated pilot count for ad_203: 64 first verified workflows, reported 2026-11-13.\"},\n    {\"source_id\": \"secondary-report_2170\", \"detail\": \"ad_202 verification-failure rate 25 of 305 (8.2%), 3-day window, reported 2026-10-31.\"},\n    {\"source_id\": \"secondary-report_2171\", \"detail\": \"ad_203 verification-failure rate 24 of 294 (8.16%), 3-day window, reported 2026-10-30.\"},\n    {\"source_id\": \"ad-limit_831\", \"detail\": \"Signed onboarding limit for ad_202 at $130, effective 2026-11-12; applies to footage that played.\"},\n    {\"source_id\": \"ad-limit_832\", \"detail\": \"Signed onboarding limit for ad_203 at $130, effective 2026-11-12; requires the setup dialog, which the played footage (00:08.7-00:11.6) does not show.\"},\n    {\"source_id\": \"ad-limit_827\", \"detail\": \"Output-verification spec for ad_202 at $130, effective 2026-11-10; marked superseded by the signed handoff.\"},\n    {\"source_id\": \"ad-limit_829\", \"detail\": \"Output-verification spec for ad_203 at $130, effective 2026-11-10; marked superseded by the signed handoff.\"},\n    {\"source_id\": \"delivery_2122\", \"detail\": \"ad_202 delivery on 2026-10-27, spend $419.46, 47 qualifying outcomes.\"},\n    {\"source_id\": \"delivery_2123\", \"detail\": \"ad_203 delivery on 2026-10-27, spend $419.46, 64 qualifying outcomes.\"},\n    {\"source_id\": \"ad_202\", \"detail\": \"Client ad, release-notes workflow copy, Download CTA, fundable at $8.92 per outcome.\"},\n    {\"source_id\": \"ad_203\", \"detail\": \"Client ad with the same copy and media file as ad_202, fundable at $6.55 per outcome but its played footage lacks the setup dialog.\"},\n    {\"source_id\": \"ab-test_268\", \"detail\": \"Completed comparison: arm_01 (ad_203) at $6.55 versus arm_02 (ad_202) at $8.92, both within the verification limit.\"},\n    {\"source_id\": \"video-segment_570\", \"detail\": \"ad_202 playback 00:02.7-00:03.8 (setup dialog with name, weekly trigger and prompt), 6,659 playbacks at start, 26 CTA clicks.\"},\n    {\"source_id\": \"video-segment_568\", \"detail\": \"ad_203 playback 00:09.6-00:10.8 (Highlights draft), 5,899 playbacks at start, 50 CTA clicks.\"}\n  ],\n  \"rationale\": \"Scope_1196 is the only eligible market, and I am putting the full $130 on ad_202 now because its delivered footage includes the setup dialog that the signed onboarding limit requires and it meets the 12% verification-failure limit. The ad_203 cut converted better at $6.55 per verified workflow, but its footage shows only the generated draft, so it can go live only after the setup modal is added in the clean edit. Before the 2026-11-16 deadline, the rollout-ready cut should be tested against the current compliant cut, with the decision made on cost per verified workflow and the 12% limit.\"\n}\n```",
+   "error": null,
+   "seconds": 66.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 21879,
+    "output_tokens": 15049,
+    "reasoning_tokens": 12110,
+    "cost": 0.01149768,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 19759
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 21879,
+  "output_tokens": 15049,
+  "reasoning_tokens": 12110,
+  "cost": 0.01149768,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 19759
+ },
+ "seconds": 66.3
+}

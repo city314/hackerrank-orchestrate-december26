@@ -1,0 +1,176 @@
+{
+ "case_id": "case_435",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_435"
+   },
+   "result_chars": 1081
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result_chars": 657
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_435"
+   },
+   "result_chars": 624
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_435"
+   },
+   "result_chars": 3640
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_435"
+   },
+   "result_chars": 1984
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result_chars": 2077
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_435"
+   },
+   "result_chars": 2281
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_435"
+   },
+   "result_chars": 1636
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_435"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_170"
+   },
+   "result_chars": 3003
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_220"
+   },
+   "result_chars": 3700
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_221"
+   },
+   "result_chars": 3003
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_81"
+   },
+   "result_chars": 3003
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_82"
+   },
+   "result_chars": 3700
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_83"
+   },
+   "result_chars": 3003
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_84"
+   },
+   "result_chars": 3700
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_435 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_220\", \"scope_id\": \"scope_1289\", \"allocation_usd\": 160}],\n  \"allocation_changes_from_candidate\": \"none. The $160 goes to ad_220 in Atlanta. The pantry-restock limit in force from 2026-07-02 (ad-limit_946) is met by the footage that played, which includes the solo kitchen-counter sequence at 00:04.9-00:06.7. The earlier meal-table spec (ad-limit_943, effective 2026-06-30) is superseded and does not apply. ad_221 is not funded because its family-table footage cannot substitute in this placement (ad-limit_945).\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_220\",\n      \"element\": \"served playback window\",\n      \"proposed_change\": \"Go live as delivered, with the served window running 00:04.9-00:10.5 of the approved video, and keep the copy 'Check delivery for your ZIP code before building your first Amazon Grocery basket.' with the Shop Now button.\",\n      \"reference\": \"00:04.9-00:06.7\",\n      \"reason\": \"In this window the woman is alone at the kitchen counter with a coffee mug, which is the solo kitchen-counter sequence the pantry-restock handoff requires.\",\n      \"source_id\": \"video-segment_624\"\n    },\n    {\n      \"ad_variant_id\": \"ad_220\",\n      \"element\": \"husband entrance inside the served window\",\n      \"proposed_change\": \"No edit. Ask the handoff signer to confirm that the husband entering the kitchen during 00:06.7-00:08.9 is acceptable within the approved package before launch.\",\n      \"reference\": \"00:06.7-00:08.9\",\n      \"reason\": \"This is the only non-solo segment in the played window. The handoff text requires the solo sequence to be present, not that it be the only footage, but the signer should confirm.\",\n      \"source_id\": \"video-segment_625\"\n    },\n    {\n      \"ad_variant_id\": \"ad_220\",\n      \"element\": \"closing card (follow-up test)\",\n      \"proposed_change\": \"In the follow-up test, extend the served window through the closing product card so the bag of produce, the 'Spend less. Smile more. amazon grocery' line and the call to action appear on screen.\",\n      \"reference\": \"00:10.5-00:14.5\",\n      \"reason\": \"The served window ends at 00:10.5 and contains no product, brand or on-screen text. The closing card and the call to action (first shown at 00:11.0) fall outside what played.\",\n      \"source_id\": \"video-segment_626\"\n    },\n    {\n      \"ad_variant_id\": \"ad_221\",\n      \"element\": \"family-table footage\",\n      \"proposed_change\": \"Do not run in the pantry-restock placement. Hold it for a placement whose approved cue is the shared meal table, if the account wants it there.\",\n      \"reference\": \"00:04.9-00:06.7\",\n      \"reason\": \"This window shows a woman behind a food-filled table with kids gathered around, and the signed handoff states the family-table version cannot substitute here.\",\n      \"source_id\": \"video-segment_621\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_435\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Video footage: arm_01 (ad_221, delivery_2249) plays the family-table sequence with kids at a food table; arm_02 (ad_220, delivery_2250) plays the solo kitchen-counter sequence and husband segment from a different asset.\"],\n      \"held_fixed\": [\"Ad copy, Shop Now button, Atlanta iPad Instagram feed placement (scope_1289), randomized audience, delivery dates, offer and destination.\"],\n      \"finding\": \"arm_02 (ad_220) delivered 110 deduplicated fulfilled first grocery orders at $6.04 each, against 82 at $8.10 for arm_01 (ad_221). Both arms met the 10% substitution limit, at 7.41% for arm_02 and 6.38% for arm_01. Because copy, CTA, audience and placement were identical, the footage is the element credited. Each arm ran one delivery, and the counts are the final deduplicated results reported 2026-07-03, not the earlier 114-count reports. This confirms ad_220 as the rollout creative and rules out ad_221 for this placement.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"current served window 00:04.9-00:10.5 (ad_220 as approved)\", \"extended window 00:04.9-00:14.5 with the closing product card and call to action\"],\n      \"varied\": [\"Closing segment: the arm with the extended window adds the bag of produce, the 'Spend less. Smile more. amazon grocery' line and the call to action at 00:10.5-00:14.5.\"],\n      \"held_fixed\": [\"Solo kitchen-counter opening at 00:04.9-00:06.7, the approved copy, the Shop Now button, Atlanta iPad Instagram feed placement (scope_1289), audience, offer, destination and delivery window.\"],\n      \"decision_rule\": \"Move the rollout to the extended window if its confirmed cost per fulfilled first grocery order is lower than the current-window arm's and its substitution rate is at or below 10%. Otherwise keep the approved window as delivered.\",\n      \"fits_deadline\": false,\n      \"timing_basis\": \"Start day zero is 2026-07-03, the evidence cutoff. The pilot's deliveries ran on 2026-04-08, its first outcome reports came out on 2026-04-26 and 2026-04-27, and its final deduplicated counts were reported on 2026-07-03. A test started on 2026-07-03 cannot produce settled fulfilled-order results by the 2026-07-07 decision deadline, so the ad_220 window as delivered is the decision for now.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_435\", \"detail\": \"Evidence cutoff 2026-07-03, decision deadline 2026-07-07, request budget $160, primary metric cost per fulfilled first grocery order, secondary substitution rate at or below 10%.\"},\n    {\"source_id\": \"campaign_18\", \"detail\": \"Brief lists a total budget of $640 and a testing allowance of up to $320. This plan is sized to the $160 requested for this decision.\"},\n    {\"source_id\": \"scope_1289\", \"detail\": \"Atlanta, iPad, Instagram feed, eligible, scope cap $160. The only fundable scope in this plan.\"},\n    {\"source_id\": \"scope_1290\", \"detail\": \"Chicago, Android mobile, not eligible. ad_83 ran here at a $3.47 primary value but cannot be funded.\"},\n    {\"source_id\": \"delivery_2250\", \"detail\": \"ad_220 delivery on 2026-04-08 at $664.08 spend, 47,400 impressions.\"},\n    {\"source_id\": \"delivery_2249\", \"detail\": \"ad_221 delivery on 2026-04-08 at $664.08 spend, 48,383 impressions.\"},\n    {\"source_id\": \"outcome-report_5277\", \"detail\": \"ad_220 final deduplicated fulfilled first grocery orders: 110, reported 2026-07-03. Basis of the $6.04 primary value.\"},\n    {\"source_id\": \"outcome-report_5276\", \"detail\": \"ad_221 final deduplicated fulfilled first grocery orders: 82, reported 2026-07-03. Basis of the $8.10 primary value.\"},\n    {\"source_id\": \"outcome-report_4729\", \"detail\": \"Earlier ad_220 count of 114 orders, reported 2026-04-29 without the deduplicated pilot definition. Not used for the decision.\"},\n    {\"source_id\": \"outcome-report_4727\", \"detail\": \"Earlier ad_221 count of 114 orders, reported 2026-04-29 without the deduplicated pilot definition. Not used for the decision.\"},\n    {\"source_id\": \"secondary-report_2276\", \"detail\": \"ad_220 substitution rate 7.41% (32 of 432), 3-day window, reported 2026-04-29. Meets the limit.\"},\n    {\"source_id\": \"secondary-report_2275\", \"detail\": \"ad_221 substitution rate 6.38% (24 of 376), 3-day window, reported 2026-04-29. Meets the limit.\"},\n    {\"source_id\": \"ad-limit_946\", \"detail\": \"Signed trafficking handoff effective 2026-07-02, in force. Pantry-restock placement requires the solo kitchen-counter sequence. $160 limit on ad_220 applies to footage that played.\"},\n    {\"source_id\": \"ad-limit_945\", \"detail\": \"Same handoff for ad_221, in force. The family-table version cannot substitute in this placement.\"},\n    {\"source_id\": \"ad-limit_943\", \"detail\": \"Preliminary meal-table spec effective 2026-06-30, superseded by the 2026-07-02 handoff. Not applied.\"},\n    {\"source_id\": \"ad-limit_941\", \"detail\": \"Preliminary meal-table spec effective 2026-06-30 for ad_221, superseded by the 2026-07-02 handoff. Not applied.\"},\n    {\"source_id\": \"ab-test_435\", \"detail\": \"Completed comparison with arm_01 (ad_221, family table, $8.10, 82 orders) and arm_02 (ad_220, solo counter, $6.04, 110 orders). Both met the substitution limit.\"},\n    {\"source_id\": \"video-segment_624\", \"detail\": \"ad_220 playback 00:04.9-00:06.7, 10,902 starts to 8,612 ends, 50 CTA clicks. Solo kitchen-counter sequence.\"},\n    {\"source_id\": \"video-segment_625\", \"detail\": \"ad_220 playback 00:06.7-00:08.9, 8,612 starts to 6,759 ends, 83 CTA clicks. Husband entrance in the kitchen.\"},\n    {\"source_id\": \"video-segment_626\", \"detail\": \"ad_220 playback 00:08.9-00:10.5, 6,759 starts to 5,996 ends, 66 CTA clicks. Woman alone reacting. Served window ends here, before the closing card.\"},\n    {\"source_id\": \"video-segment_621\", \"detail\": \"ad_221 playback 00:04.9-00:06.7, 11,128 starts to 8,791 ends, 42 CTA clicks. Woman behind a food table with kids, which does not meet the pantry-restock requirement.\"}\n  ],\n  \"rationale\": \"ad_220 is the only fundable client ad that meets the signed pantry-restock handoff. Its served footage includes the solo kitchen-counter sequence at 00:04.9-00:06.7, and it has the lower confirmed cost per fulfilled first grocery order ($6.04 on 110 deduplicated orders) with a substitution rate of 7.41%, within the 10% limit. The full $160 goes to Atlanta within its scope cap and ad limit, and the Chicago scope stays unfunded because it is not eligible. The one proposed follow-up test, on the closing card, cannot be read before the 2026-07-07 deadline, so the approved ad_220 window goes live today.\"\n}\n```",
+   "error": null,
+   "seconds": 88.3,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 19025,
+    "output_tokens": 20564,
+    "reasoning_tokens": 16768,
+    "cost": 0.013684380000000001,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 16905
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_18: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 19025,
+  "output_tokens": 20564,
+  "reasoning_tokens": 16768,
+  "cost": 0.013684380000000001,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 16905
+ },
+ "seconds": 88.3
+}

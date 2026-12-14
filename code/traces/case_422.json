@@ -1,0 +1,190 @@
+{
+ "case_id": "case_422",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_422"
+   },
+   "result_chars": 683
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result_chars": 664
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_422"
+   },
+   "result_chars": 295
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_422"
+   },
+   "result_chars": 2631
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_422"
+   },
+   "result_chars": 273
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result_chars": 2567
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_422"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_422"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_422"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_02"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_03"
+   },
+   "result_chars": 1974
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_04"
+   },
+   "result_chars": 1675
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_05"
+   },
+   "result_chars": 1422
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_143"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_144"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_212"
+   },
+   "result_chars": 1422
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_213"
+   },
+   "result_chars": 1538
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_422 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_01\", \"scope_id\": \"scope_547\", \"allocation_usd\": 120}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [{\"ad_variant_id\": \"ad_01\", \"element\": \"headline claim\", \"proposed_change\": \"Confirm the approved wording of the headline 'Anchoring furniture keeps homes safer' before the $120 runs, since the image shows no kit, logo or call to action.\", \"reference\": \"headline at 19% vertical position\", \"reason\": \"The headline is a general safety claim with no qualifier, and the image shows a toddler beside the dresser, so the claim should be cleared before it is funded.\", \"source_id\": \"ad_01\"}],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_422\", \"detail\": \"Question asks whether the last $120 can be committed today, with a confirmed eligible kit request objective, a minimum of 9 confirmed outcomes and a secondary limit of 12% or less.\"},\n    {\"source_id\": \"scope_547\", \"detail\": \"New York City, Facebook feed, mobile iOS, eligible with no scope-level spend cap.\"},\n    {\"source_id\": \"outcome-report_2393\", \"detail\": \"Final unique qualifying outcomes after reconciliation: 20 confirmed eligible kit requests for ad_01, reported 2026-01-27.\"},\n    {\"source_id\": \"outcome-report_2392\", \"detail\": \"Earlier confirmed-outcome report for ad_01 with no count, still under qualification review, superseded by outcome-report_2393.\"},\n    {\"source_id\": \"secondary-report_1215\", \"detail\": \"Kit eligibility rejection rate for ad_01 is 9.52% (10 of 105), within the 12% limit, reported 2026-01-19.\"},\n    {\"source_id\": \"delivery_1146\", \"detail\": \"ad_01 delivery in scope_547 on 2026-01-16 with $83.53 spend and 6,680 impressions.\"},\n    {\"source_id\": \"ad_01\", \"detail\": \"Client campaign ad with no ad-specific limit in force, so the full remaining budget can be used.\"},\n    {\"source_id\": \"ad-limit_111\", \"detail\": \"$60 ceiling for ad_05 in scope_547, in force at the cutoff; does not apply to ad_01.\"},\n    {\"source_id\": \"ad_05\", \"detail\": \"Also has 11 confirmed outcomes in scope_547 (outcome-report_2391) but a higher cost per outcome and a $60 ceiling, so it receives no funding from this $120.\"}\n  ],\n  \"rationale\": \"Committing the full $120 to ad_01 in scope_547 fits the cost-per-outcome objective: its final reconciled count is 20 confirmed eligible kit requests, well above the 9-outcome threshold, and its 9.52% rejection rate is within the 12% limit. No ad limit or scope cap applies to it, so the whole remaining budget can be placed before the 30 January booking deadline. ad_05 also clears 9 outcomes but costs more per outcome and is capped at $60, so it does not take any of this spend.\"\n}\n```",
+   "error": null,
+   "seconds": 20.1,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 11442,
+    "output_tokens": 3950,
+    "reasoning_tokens": 2880,
+    "cost": 0.0038607800000000003,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 9322
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11442,
+  "output_tokens": 3950,
+  "reasoning_tokens": 2880,
+  "cost": 0.0038607800000000003,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 9322
+ },
+ "seconds": 20.1
+}

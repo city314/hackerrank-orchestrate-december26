@@ -1,0 +1,158 @@
+{
+ "case_id": "case_312",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_312"
+   },
+   "result_chars": 589
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result_chars": 658
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_312"
+   },
+   "result_chars": 639
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_312"
+   },
+   "result_chars": 2349
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_312"
+   },
+   "result_chars": 1229
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result_chars": 1488
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_312"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_312"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_312"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_166"
+   },
+   "result_chars": 2153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_67"
+   },
+   "result_chars": 2153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_68"
+   },
+   "result_chars": 2670
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_69"
+   },
+   "result_chars": 2153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_70"
+   },
+   "result_chars": 2670
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_312 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_67\", \"scope_id\": \"scope_838\", \"allocation_usd\": 145}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_312\", \"detail\": \"Question asks for additional spend usable for fulfilled featured multipack orders before the 2026-12-17 cutoff, on a 145 USD budget with a cost-per-outcome objective and a stock-related cancellation rate limit of 8.0%.\"},\n    {\"source_id\": \"scope_838\", \"detail\": \"Greater London, YouTube in-feed, eligible, no scope-level spend cap.\"},\n    {\"source_id\": \"scope_839\", \"detail\": \"West Midlands, YouTube in-feed, eligible, no scope-level spend cap.\"},\n    {\"source_id\": \"ad_67\", \"detail\": \"Client campaign ad in scope_838, fundable, confirmed cost per fulfilled multipack order of 4.75 USD, stock-related cancellation rate 5.56% (44 of 792), within the 8.0% limit.\"},\n    {\"source_id\": \"ad_68\", \"detail\": \"Client campaign ad in scope_839, fundable, confirmed cost per fulfilled multipack order of 7.13 USD, stock-related cancellation rate 6.35% (44 of 693), within the 8.0% limit.\"},\n    {\"source_id\": \"delivery_1602\", \"detail\": \"ad_67 delivery on 2026-11-14 in scope_838, 941.05 USD spend, 35,178 video starts.\"},\n    {\"source_id\": \"delivery_1603\", \"detail\": \"ad_68 delivery on 2026-11-14 in scope_839, 941.05 USD spend, 23,100 video starts.\"},\n    {\"source_id\": \"outcome-report_3369\", \"detail\": \"Confirmed fulfilled featured multipack order count of 198 for ad_67 in scope_838, reported 2026-11-19.\"},\n    {\"source_id\": \"outcome-report_3371\", \"detail\": \"Confirmed fulfilled featured multipack order count of 132 for ad_68 in scope_839, reported 2026-11-19.\"},\n    {\"source_id\": \"secondary-report_1671\", \"detail\": \"Stock-related cancellation rate for ad_67 in scope_838 of 5.56% (44 of 792), 3-day window, reported 2026-11-21.\"},\n    {\"source_id\": \"secondary-report_1672\", \"detail\": \"Stock-related cancellation rate for ad_68 in scope_839 of 6.35% (44 of 693), 3-day window, reported 2026-11-19.\"},\n    {\"source_id\": \"ad-limit_268\", \"detail\": \"Provisional 145 USD cap for ad_67 in scope_838, in force at the cutoff.\"},\n    {\"source_id\": \"ad-limit_269\", \"detail\": \"Updated operations approval of 145 USD for ad_67 in scope_838, effective 2026-12-16, in force at the cutoff; availability is local and cannot be transferred to another scope.\"},\n    {\"source_id\": \"ad-limit_270\", \"detail\": \"Next release of 145 USD for ad_67 in scope_838, effective 2026-12-21, not in force at the cutoff, so not used.\"},\n    {\"source_id\": \"ad-limit_271\", \"detail\": \"Approved local backup capacity of 72 USD for ad_68 in scope_839, effective 2026-12-16, in force at the cutoff.\"}\n  ],\n  \"rationale\": \"The full 145 USD is placed on ad_67 in Greater London, the lowest-cost fulfilled multipack order at 4.75 USD, with a stock-related cancellation rate of 5.56% that is within the 8.0% limit, and the in-force operations approval of 145 USD covers the whole amount. The West Midlands ad_68 is more expensive at 7.13 USD per fulfilled order and its 72 USD backup capacity cannot be transferred from the Greater London approval, so no spend is moved there. The next release of 145 USD takes effect on 2026-12-21, after the cutoff, so it does not add usable spend before the 2026-12-20 decision deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 17.1,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 11477,
+    "output_tokens": 3631,
+    "reasoning_tokens": 2211,
+    "cost": 0.0037082800000000004,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 9357
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11477,
+  "output_tokens": 3631,
+  "reasoning_tokens": 2211,
+  "cost": 0.0037082800000000004,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 9357
+ },
+ "seconds": 17.2
+}

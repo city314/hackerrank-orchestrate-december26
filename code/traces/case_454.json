@@ -1,0 +1,182 @@
+{
+ "case_id": "case_454",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_454"
+   },
+   "result_chars": 1051
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result_chars": 721
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_454"
+   },
+   "result_chars": 621
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_454"
+   },
+   "result_chars": 3669
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_454"
+   },
+   "result_chars": 2046
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result_chars": 2085
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_454"
+   },
+   "result_chars": 2258
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_454"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_454"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_154"
+   },
+   "result_chars": 1308
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_155"
+   },
+   "result_chars": 1308
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_214"
+   },
+   "result_chars": 1308
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_215"
+   },
+   "result_chars": 1169
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_37"
+   },
+   "result_chars": 1308
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_38"
+   },
+   "result_chars": 1169
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_39"
+   },
+   "result_chars": 1308
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_40"
+   },
+   "result_chars": 1169
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_454 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_215\", \"scope_id\": \"scope_1299\", \"allocation_usd\": 155}],\n  \"allocation_changes_from_candidate\": \"none. The $155 for ad_215 in the California scope stands. It is the only fundable pairing whose image matches the light silver hero cleared by the November 5 signed trafficking handoff. ad_214 is not funded because its black titanium render does not match that cleared finish.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_215\", \"element\": \"image (silver render, back and front views)\", \"proposed_change\": \"Go live as served. The silver back-and-front render matches the cleared light silver hero, and the copy line 'Check your current phone model and condition for an eligible trade-in estimate.' and the CTA 'Check trade-in value' stay unchanged.\", \"reference\": \"silver iPhone, back with triple-lens module and Apple logo, front with Dynamic Island and white wallpaper\", \"reason\": \"The November 5 handoff clears the light silver device hero for both trial variants and requires the visible finish to match. The November 3 note that a silver front-and-back render is not approved is superseded by that handoff, so the served file should be confirmed before traffic.\", \"source_id\": \"ad-limit_910\"},\n    {\"ad_variant_id\": \"ad_214\", \"element\": \"image (black titanium render)\", \"proposed_change\": \"Do not run this render in the California placement. If the copy is reused, pair it with a light silver device hero that matches the cleared finish.\", \"reference\": \"black titanium iPhone, back and front views\", \"reason\": \"The black titanium finish does not match the light silver hero cleared in the November 5 handoff. Its earlier result at the higher cost per outcome does not override that clearance.\", \"source_id\": \"ad-limit_909\"},\n    {\"ad_variant_id\": \"ad_215\", \"element\": \"device hero framing (follow-up test)\", \"proposed_change\": \"Produce a single-view light silver device hero close-up with the same copy and CTA as the current render, and use it as the second arm of the follow-up test.\", \"reference\": \"current arm: silver back-and-front render\", \"reason\": \"Only the framing changes, so any difference in cost per outcome or invalid estimate rate can be attributed to the image.\", \"source_id\": \"ab-test_454\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"analyzed\", \"comparison_id\": \"ab-test_454\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"hero image: arm_01 silver render (ad_215, delivery_2263) versus arm_02 black titanium render (ad_214, delivery_2262)\"], \"held_fixed\": [\"copy line 'Check your current phone model and condition for an eligible trade-in estimate.'\", \"CTA 'Check trade-in value'\", \"California audience, placement, delivery dates, offer and destination\"], \"finding\": \"arm_01 (silver) produced 100 final qualifying estimates at $7.04 each, against 74 at $9.51 for arm_02 (black titanium), with the same $703.52 spend. Both arms met the 8.0% invalid estimate limit (5.97% and 4.76%). Because copy, CTA and destination were identical, the finish of the hero image is the change credited with the difference. The silver arm is the one that matches the cleared finish, so it supports the plan.\"},\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current silver back-and-front render (ad_215)\", \"light silver device hero close-up (new render, same copy and CTA)\"], \"varied\": [\"image framing: back-and-front view versus a single light silver hero view\"], \"held_fixed\": [\"light silver finish\", \"copy line 'Check your current phone model and condition for an eligible trade-in estimate.'\", \"CTA 'Check trade-in value'\", \"California audience and placement\", \"offer and destination\"], \"decision_rule\": \"Move the budget to the hero close-up if it has a lower cost per final qualifying outcome than the current render and its invalid estimate rate is at or below 8.0%. Keep the current render if the close-up is not lower or misses the limit. The new render must be checked against the November 5 clearance before traffic.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_454\", \"detail\": \"Question covers the California trade-in placement, the single-render check, the completed arms and one follow-up test. Success event is the first completed eligible trade-in estimate, with invalid estimate rate at or below 8.0%.\"},\n    {\"source_id\": \"scope_1299\", \"detail\": \"California, Android owners looking up trade-in eligibility, eligible, scope cap $155.00.\"},\n    {\"source_id\": \"scope_1300\", \"detail\": \"New York scope is not eligible, so ad_40 cannot be funded there.\"},\n    {\"source_id\": \"ad-limit_909\", \"detail\": \"Signed handoff effective 2026-11-05 clears the light silver device hero for the trade-in slot, requires the visible finish to match, and applies the November 5 approved package.\"},\n    {\"source_id\": \"ad-limit_910\", \"detail\": \"Same November 5 signed handoff applied to ad_215; clears the light silver hero and requires the served media to be checked.\"},\n    {\"source_id\": \"ad-limit_907\", \"detail\": \"November 3 preliminary note that a silver front-and-back render is not approved; superseded by the November 5 signed handoff.\"},\n    {\"source_id\": \"ad-limit_905\", \"detail\": \"November 3 preliminary note on the dark device hero, superseded by the November 5 signed handoff.\"},\n    {\"source_id\": \"ad_215\", \"detail\": \"Silver back-and-front render, copy 'Check your current phone model and condition for an eligible trade-in estimate.', CTA 'Check trade-in value'; funded at up to $155.\"},\n    {\"source_id\": \"ad_214\", \"detail\": \"Black titanium render with the same copy and CTA; does not match the cleared light silver finish.\"},\n    {\"source_id\": \"outcome-report_5265\", \"detail\": \"Final attributed randomized-pilot outcome for ad_215: 100 first completed eligible estimates, reported 2026-11-06.\"},\n    {\"source_id\": \"outcome-report_5264\", \"detail\": \"Final attributed randomized-pilot outcome for ad_214: 74 first completed eligible estimates, reported 2026-11-06.\"},\n    {\"source_id\": \"outcome-report_4753\", \"detail\": \"Earlier outcome count of 117 for ad_214 on 2026-10-27, superseded by the final pilot count.\"},\n    {\"source_id\": \"outcome-report_4755\", \"detail\": \"Earlier outcome count of 117 for ad_215 on 2026-10-27, superseded by the final pilot count.\"},\n    {\"source_id\": \"secondary-report_2288\", \"detail\": \"ad_215 invalid estimate rate 5.97% (32 of 536), 3-day window, reported 2026-10-30.\"},\n    {\"source_id\": \"secondary-report_2287\", \"detail\": \"ad_214 invalid estimate rate 4.76% (24 of 504), 3-day window, reported 2026-10-27.\"},\n    {\"source_id\": \"delivery_2263\", \"detail\": \"ad_215 delivery on 2026-10-16 with $703.52 spend and 55,334 impressions.\"},\n    {\"source_id\": \"delivery_2262\", \"detail\": \"ad_214 delivery on 2026-10-16 with $703.52 spend and 42,016 impressions.\"},\n    {\"source_id\": \"ab-test_454\", \"detail\": \"Completed comparison of ad_215 (silver) against ad_214 (black titanium) in the California scope; copy, CTA and destination held fixed.\"}\n  ],\n  \"rationale\": \"Fund ad_215 with the full $155 in the California scope, the only eligible scope. It is the only fundable ad whose silver hero matches the finish cleared on November 5, it has the lower cost per final outcome ($7.04), and its invalid estimate rate of 5.97% is within the 8.0% limit. The proposed follow-up tests a single-view light silver hero against the current render, keeping copy, CTA, audience, placement and offer fixed.\"\n}\n```",
+   "error": null,
+   "seconds": 43.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 11942,
+    "output_tokens": 9625,
+    "reasoning_tokens": 6899,
+    "cost": 0.006798279999999999,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 9822
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11942,
+  "output_tokens": 9625,
+  "reasoning_tokens": 6899,
+  "cost": 0.006798279999999999,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 9822
+ },
+ "seconds": 43.2
+}

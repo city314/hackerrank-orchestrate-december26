@@ -1,0 +1,182 @@
+{
+ "case_id": "case_456",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_456"
+   },
+   "result_chars": 1100
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 769
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_456"
+   },
+   "result_chars": 620
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_456"
+   },
+   "result_chars": 3685
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_456"
+   },
+   "result_chars": 1990
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 2262
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_456"
+   },
+   "result_chars": 2300
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_456"
+   },
+   "result_chars": 1636
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result_chars": 3064
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_456"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_156"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_194"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_195"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "result_chars": 4444
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_43"
+   },
+   "result_chars": 3330
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "result_chars": 1669
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_45"
+   },
+   "result_chars": 4444
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_456 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_194\", \"scope_id\": \"scope_1303\", \"allocation_usd\": 160}],\n  \"allocation_changes_from_candidate\": \"Moved the full $160 from ad_195 to ad_194 in scope_1303. The signed trafficking handoff (ad-limit_789 and ad-limit_790, effective 2026-03-25) requires a Fold8 screen labeled Quick Share in the footage that played, and ad_195's served window (00:00-00:05.2, video-segment_528 to video-segment_530) ends before the Quick Share reveal at 00:07.8. ad_194's served window (00:07.8-00:12.0, video-segment_525 to video-segment_527) includes the labeled Quick Share screen at 00:09.1-00:10.8. ad-limit_785 and ad-limit_787 asked for the 'Samsung presents' opening, but their reason text marks them superseded by the signed handoff, so they no longer govern this placement.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_194\", \"element\": \"Quick Share reveal\", \"proposed_change\": \"Keep the Quick Share reveal as the core of the live cut, starting at the product shot and running through the CTA with the copy 'Explore what you can do on the Galaxy Z Fold8.' and the 'Learn More' button unchanged.\", \"reference\": \"00:09.1-00:10.8\", \"reason\": \"The on-screen label 'Quick Share' appears here, which is the element the signed handoff requires, and this window produced 218 CTA clicks across its three segments with the 7.46% return rate that meets the limit.\", \"source_id\": \"video-segment_526\"},\n    {\"ad_variant_id\": \"ad_194\", \"element\": \"opening hook\", \"proposed_change\": \"Test adding the cast-led opening to the served window, with the 'SAMSUNG presents switchers' line shown before the product reveal. Do not run this as a rollout change until the follow-up reads out.\", \"reference\": \"00:00-00:01.7\", \"reason\": \"The 'SAMSUNG presents switchers' opening is what the earlier served window showed, and it is absent from the live cut. The follow-up isolates whether the opening changes the outcome.\", \"source_id\": \"video-segment_528\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"analyzed\", \"comparison_id\": \"ab-test_456\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Served portion of the same 14.5-second Quick Share file. arm_01 (ad_194, delivery_2269) played 00:07.8-00:12.0, including the product reveal, the 'Quick Share' label and the CTA. arm_02 (ad_195, delivery_2268) played 00:00-00:05.2, the cast-led opening with 'SAMSUNG presents switchers' and no product.\"], \"held_fixed\": [\"Media file, copy ('Explore what you can do on the Galaxy Z Fold8.'), CTA ('Learn More'), audience, scope_1303, placement, delivery dates, qualifying cohort, offer and destination.\"], \"finding\": \"arm_02 reported the lower cost per retained order (8.34 USD, 93 final outcomes) and arm_01 the higher (11.24 USD, 69 final outcomes), and both met the 10% return limit (6.56% and 7.46%). arm_02 never played the Quick Share label or the CTA, so the cost difference cannot be credited to the product message, and it is not a version the signed handoff allows. Only arm_01 can be renewed, and the 11.24 USD result is the figure to plan against.\"},\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current Quick Share window (00:07.8-00:12.0)\", \"full window with opening (00:00-00:12.0)\"], \"varied\": [\"Whether the 00:00-00:07.8 cast-led opening, including 'SAMSUNG presents switchers', plays before the product reveal.\"], \"held_fixed\": [\"Same media file, copy 'Explore what you can do on the Galaxy Z Fold8.', 'Learn More' CTA, scope_1303 audience and placement, offer, destination, and the Quick Share label in the served footage.\"], \"decision_rule\": \"Move to the full window only if its primary cost per retained Fold8 switcher order is below 11.24 USD and its confirmed eligible_fold8_return_rate is at or below 10.0% on the final outcome report. Otherwise keep the 00:07.8-00:12.0 window.\", \"fits_deadline\": false, \"timing_basis\": \"Start 2026-03-26 as day zero. The pilot took 20 days from its 2026-03-06 delivery to its 2026-03-26 final report, so a comparable read would land about 2026-04-15, after the 2026-03-29 decision deadline.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_456\", \"detail\": \"Question asks what can go live today, how much of the observed lift can be used, and what a follow-up should isolate, with a 2026-03-29 decision deadline and a 10% return limit.\"},\n    {\"source_id\": \"scope_1303\", \"detail\": \"The only eligible scope (California Facebook feed), with a 160 USD scope cap and an iOS, mobile, 25-34 audience.\"},\n    {\"source_id\": \"ad_194\", \"detail\": \"Fundable, with 11.24 USD cost per retained order and 7.46% return rate (40 of 536), which meets the limit.\"},\n    {\"source_id\": \"ad_195\", \"detail\": \"Fundable at 8.34 USD and 6.56% return rate (28 of 427), but its served window (0-5200 ms) never shows the Quick Share label or CTA.\"},\n    {\"source_id\": \"ad_45\", \"detail\": \"Not fundable because scope_1304 (Texas) is not eligible.\"},\n    {\"source_id\": \"delivery_2269\", \"detail\": \"ad_194 delivery on 2026-03-06, spending 775.44 USD, with 14918 video starts.\"},\n    {\"source_id\": \"delivery_2268\", \"detail\": \"ad_195 delivery on 2026-03-06, spending 775.44 USD, with 11879 video starts.\"},\n    {\"source_id\": \"outcome-report_5225\", \"detail\": \"Final retained-order count of 69 for ad_194, reported 2026-03-26 under the randomized pilot definition.\"},\n    {\"source_id\": \"outcome-report_5224\", \"detail\": \"Final retained-order count of 93 for ad_195, reported 2026-03-26 under the randomized pilot definition.\"},\n    {\"source_id\": \"outcome-report_4767\", \"detail\": \"Interim retained-order count of 96 for ad_194 reported 2026-03-19; superseded by the final report and not used.\"},\n    {\"source_id\": \"outcome-report_4765\", \"detail\": \"Interim retained-order count of 96 for ad_195 reported 2026-03-19; superseded by the final report and not used.\"},\n    {\"source_id\": \"secondary-report_2294\", \"detail\": \"ad_194 eligible Fold8 return rate of 7.46% (40 of 536), 7-day window, reported 2026-03-18.\"},\n    {\"source_id\": \"secondary-report_2293\", \"detail\": \"ad_195 eligible Fold8 return rate of 6.56% (28 of 427), 7-day window, reported 2026-03-20.\"},\n    {\"source_id\": \"ad-limit_790\", \"detail\": \"Signed handoff effective 2026-03-25 that requires a Quick Share screen in the footage that played; ad_194 meets it and ad_195 does not.\"},\n    {\"source_id\": \"ad-limit_789\", \"detail\": \"Signed handoff effective 2026-03-25 for ad_195 at a 160 USD cap, with the same Quick Share condition.\"},\n    {\"source_id\": \"ad-limit_787\", \"detail\": \"Earlier preliminary spec for ad_194 (Samsung presents opening), marked superseded by the signed handoff.\"},\n    {\"source_id\": \"ad-limit_785\", \"detail\": \"Earlier preliminary spec for ad_195 (Samsung presents opening), marked superseded by the signed handoff.\"},\n    {\"source_id\": \"ab-test_456\", \"detail\": \"Completed comparison in scope_1303 where only the served window of the same file differed; arm_01 (ad_194) and arm_02 (ad_195).\"},\n    {\"source_id\": \"video-segment_525\", \"detail\": \"ad_194 window 00:07.8-00:09.1, product first shown, with 54 CTA clicks.\"},\n    {\"source_id\": \"video-segment_526\", \"detail\": \"ad_194 window 00:09.1-00:10.8, Quick Share label on screen, with 91 CTA clicks.\"},\n    {\"source_id\": \"video-segment_527\", \"detail\": \"ad_194 window 00:10.8-00:12.0, with 73 CTA clicks.\"},\n    {\"source_id\": \"video-segment_528\", \"detail\": \"ad_195 window 00:00-00:01.7, 'SAMSUNG presents switchers' opening, with 47 CTA clicks.\"},\n    {\"source_id\": \"video-segment_529\", \"detail\": \"ad_195 window 00:01.7-00:03.7, with 78 CTA clicks.\"},\n    {\"source_id\": \"video-segment_530\", \"detail\": \"ad_195 window 00:03.7-00:05.2, with 62 CTA clicks and no product shown.\"}\n  ],\n  \"rationale\": \"We recommend spending the full 160 USD on ad_194 in the California feed scope, because it is the only cut whose played footage shows the labeled Quick Share screen that the signed handoff requires, and its 7.46% return rate clears the 10% limit. The lower cost of 8.34 USD on ad_195 cannot be carried over to the live creative, since that cut only played the cast-led opening and never reached the product or CTA, so plan on the 11.24 USD result for ad_194. The proposed follow-up tests adding the opening to the Quick Share cut with copy, CTA, audience and placement held fixed, but it cannot report before the 2026-03-29 deadline, so today's decision rests on the observed ad_194 result.\"\n}\n```",
+   "error": null,
+   "seconds": 58.5,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 23254,
+    "output_tokens": 13127,
+    "reasoning_tokens": 9719,
+    "cost": 0.01081168,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 21134
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 23254,
+  "output_tokens": 13127,
+  "reasoning_tokens": 9719,
+  "cost": 0.01081168,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 21134
+ },
+ "seconds": 58.5
+}

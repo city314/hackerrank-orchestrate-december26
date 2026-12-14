@@ -1,0 +1,158 @@
+{
+ "case_id": "case_177",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_177"
+   },
+   "result_chars": 702
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 830
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_177"
+   },
+   "result_chars": 308
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_177"
+   },
+   "result_chars": 2593
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_177"
+   },
+   "result_chars": 272
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 1652
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_177"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_177"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_177"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_159"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result_chars": 4993
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_52"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_53"
+   },
+   "result_chars": 4993
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_177 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_50\", \"scope_id\": \"scope_408\", \"allocation_usd\": 125.0}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_177\", \"detail\": \"Net value objective, retained eligible playset order as the success event, late gift delivery rate at or below 8.0%, and $125 to commit by 2026-12-19.\"},\n    {\"source_id\": \"scope_408\", \"detail\": \"US Northeast, YouTube in-feed on iPadOS, eligible, with a scope cap of $125.00.\"},\n    {\"source_id\": \"ad_50\", \"detail\": \"Cozy Cottage ad, client campaign ad, fundable, with 22 final qualifying outcomes and confirmed net value of $452.32 on $119.68 spend.\"},\n    {\"source_id\": \"delivery_935\", \"detail\": \"ad_50 delivery on 2026-12-05 with $119.68 spend, 7,396 impressions and 319 clicks.\"},\n    {\"source_id\": \"outcome-report_1911\", \"detail\": \"Final reconciled count of 22 retained eligible playset orders for ad_50, reported 2026-12-16.\"},\n    {\"source_id\": \"secondary-report_1004\", \"detail\": \"ad_50 late gift delivery rate of 6.06% (6 of 99) over a 3-day window, within the 8.0% limit.\"},\n    {\"source_id\": \"ad_51\", \"detail\": \"Country Home ad, fundable, with 13 qualifying outcomes and confirmed net value of $218.32 on $119.68 spend, lower than ad_50 on the same spend.\"},\n    {\"source_id\": \"outcome-report_1909\", \"detail\": \"ad_51 count of 13 retained eligible playset orders, reported 2026-12-12.\"},\n    {\"source_id\": \"ad-limit_89\", \"detail\": \"Ad limit on ad_51 in scope_408 capping spend at $62.00, effective 2026-12-15 and in force at the cutoff.\"},\n    {\"source_id\": \"secondary-report_1005\", \"detail\": \"ad_51 late gift delivery rate of 5.68% (5 of 88) over a 3-day window, within the 8.0% limit.\"}\n  ],\n  \"rationale\": \"We recommend committing the full $125 to the Cozy Cottage ad in the Northeast tablet placement, where it has 22 final retained eligible playset orders and confirmed net value of $452.32 on $119.68 spend. Its late gift delivery rate of 6.06% is within the 8.0% limit, and it clears the 11-outcome threshold without needing an unproven option. The Country Home ad produced lower net value on the same spend and is capped at $62 by a limit in force at the cutoff, so it does not compete for this budget.\"\n}\n```",
+   "error": null,
+   "seconds": 14.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 14149,
+    "output_tokens": 2900,
+    "reasoning_tokens": 1935,
+    "cost": 0.00387718,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 12029
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 14149,
+  "output_tokens": 2900,
+  "reasoning_tokens": 1935,
+  "cost": 0.00387718,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 12029
+ },
+ "seconds": 14.9
+}

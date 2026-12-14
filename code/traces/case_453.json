@@ -1,0 +1,158 @@
+{
+ "case_id": "case_453",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_453"
+   },
+   "result_chars": 639
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result_chars": 702
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_453"
+   },
+   "result_chars": 607
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_453"
+   },
+   "result_chars": 3022
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_453"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result_chars": 1353
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_453"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_453"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_453"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_100"
+   },
+   "result_chars": 1657
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_174"
+   },
+   "result_chars": 1657
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result_chars": 1657
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_98"
+   },
+   "result_chars": 1540
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_99"
+   },
+   "result_chars": 1540
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_453 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_98\", \"scope_id\": \"scope_558\", \"allocation_usd\": 130}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [{\"ad_variant_id\": \"ad_98\", \"element\": \"image\", \"proposed_change\": \"Confirm a model release or usage rights for the woman pictured before the ad runs in paid placements.\", \"reference\": \"full image\", \"reason\": \"The image shows a real, identifiable person, and no release is recorded in the materials I reviewed. Paid use without rights could create a legal exposure that the $130 should not carry.\", \"source_id\": \"ad_98\"}],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_453\", \"detail\": \"Question asks which creative earns the next $130 for fulfilled first app orders with a seven-day uninstall rate at or below 10%, evidence as of 2026-10-18.\"},\n    {\"source_id\": \"scope_558\", \"detail\": \"Colorado, Google Ads google_display, mobile iOS, eligible, no scope-level cap.\"},\n    {\"source_id\": \"scope_559\", \"detail\": \"Texas, Android, marked not eligible, so no funding here despite its results.\"},\n    {\"source_id\": \"ad_98\", \"detail\": \"Client ad, 'Shopping PUMA on your phone? Open the app to browse what's available and place your first app order.' Fundable in scope_558.\"},\n    {\"source_id\": \"delivery_1164\", \"detail\": \"Delivered 2026-06-15 for ad_98 in scope_558, spend $652.8, 62,252 impressions.\"},\n    {\"source_id\": \"outcome-report_2433\", \"detail\": \"Fulfilled first app order from new install, count 128, reported 2026-06-19; cost per outcome 5.1 USD confirmed.\"},\n    {\"source_id\": \"secondary-report_1233\", \"detail\": \"Seven-day uninstall rate 8.0% (46 of 575), reported 2026-06-24, meets the 10% limit.\"},\n    {\"source_id\": \"ad_97\", \"detail\": \"Client ad in scope_558 with 3.89 USD cost per outcome but 11.0% seven-day uninstall rate (secondary-report_1232), above the limit, so not fundable.\"},\n    {\"source_id\": \"ad_97\", \"detail\": \"Same ad in scope_559 with 3.78 USD cost per outcome, but scope_559 is not eligible.\"}\n  ],\n  \"rationale\": \"The full $130 goes to ad_98 in the Colorado mobile scope, the only client ad and scope pair that is eligible, has a confirmed fulfilled-first-order result, and stays within the 10% seven-day uninstall limit at 8.0%. The stronger-looking ad_97 results are excluded because its Colorado run exceeded the uninstall limit and its Texas run is in a scope that is not eligible for funding. Before paid use, the model release or usage rights for the person in the ad_98 image should be confirmed.\"\n}\n```",
+   "error": null,
+   "seconds": 12.5,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 8936,
+    "output_tokens": 2173,
+    "reasoning_tokens": 1161,
+    "cost": 0.00247108,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 6816
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8936,
+  "output_tokens": 2173,
+  "reasoning_tokens": 1161,
+  "cost": 0.00247108,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 6816
+ },
+ "seconds": 12.6
+}

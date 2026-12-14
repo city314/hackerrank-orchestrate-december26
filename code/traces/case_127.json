@@ -1,0 +1,184 @@
+{
+ "case_id": "case_127",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_127"
+   },
+   "result_chars": 1134
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result_chars": 1101
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_127"
+   },
+   "result_chars": 631
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_127"
+   },
+   "result_chars": 3717
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_127"
+   },
+   "result_chars": 1998
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result_chars": 2489
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_127"
+   },
+   "result_chars": 2407
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_127"
+   },
+   "result_chars": 1637
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_127"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_151"
+   },
+   "result_chars": 2168
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_152"
+   },
+   "result_chars": 2168
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_196"
+   },
+   "result_chars": 4753
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_197"
+   },
+   "result_chars": 4753
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "result_chars": 2168
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "result_chars": 4753
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_30"
+   },
+   "result_chars": 4753
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_31"
+   },
+   "result_chars": 2168
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_127 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_196\", \"scope_id\": \"scope_1122\", \"allocation_usd\": 145}\n  ],\n  \"allocation_changes_from_candidate\": \"Changed from ad_197 to ad_196. The signed trafficking handoff (ad-limit_796, in force 2026-03-12) reserves only the unpriced bring-your-own-phone creative with the 'Same phones' proposition visible, and it applies to the footage that actually played. For ad_197, that footage ran from 00:07.2 to 00:11.6 (video-segment_534 to video-segment_536) and shows '$25 mo per line for 4 lines', so it cannot be reserved. For ad_196, the footage that played from 00:01.7 to 00:05.4 (video-segment_531 to video-segment_533) shows only 'Same phones. New plan.' with no price, so it qualifies. Its scope cap and ad limit are both 145, so the full 145 is reserved there. The earlier price-led limits (ad-limit_791 and ad-limit_793) are superseded by the signed handoff.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_196\",\n      \"element\": \"video opening\",\n      \"proposed_change\": \"Go live today with the unpriced opening 'Same phones. New plan.' and the caption 'Check which of your household's unlocked phones qualify before transferring four lines.' with the Learn More CTA.\",\n      \"reference\": \"00:01.7-00:05.4\",\n      \"reason\": \"This is the footage that played in the Dallas–Fort Worth placement, it shows no price, and it keeps the 'Same phones' proposition the signed handoff requires.\",\n      \"source_id\": \"video-segment_531\"\n    },\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"element\": \"priced end card\",\n      \"proposed_change\": \"Do not run this placement's priced ending. If the price-led version is used later, fix the legal line 'Terms & rest's apply' first, since 'rest's' appears to be a typo for 'restrictions'.\",\n      \"reference\": \"00:07.2-00:11.6\",\n      \"reason\": \"The frames show '$25 mo per line for 4 lines', which the signed handoff excludes for this placement. The price line is also the only element that changes between the two arms, so it cannot be credited to the cheaper result without that exclusion being lifted.\",\n      \"source_id\": \"ad-limit_796\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_127\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Opening presentation: unpriced 'Same phones. New plan.' (arm_01, ad_196) versus price-led '$25 mo per line for 4 lines' (arm_02, ad_197)\", \"CTA: Learn More (arm_01) versus Shop Now (arm_02)\"],\n      \"held_fixed\": [\"Dallas–Fort Worth audience and placement\", \"Delivery dates and qualifying cohort\", \"Offer and destination\"],\n      \"finding\": \"arm_02 (delivery_2019, ad_197) recorded 26 qualifying households at cost per outcome 23.07 with transfer failure 6.45%. arm_01 (delivery_2018, ad_196) recorded 19 at 31.57 with transfer failure 7.35%. Both met the 10% limit. The arms also differ in CTA, so the gap cannot be credited to the price line alone. Only arm_01 can be reserved under the signed handoff, so the plan uses arm_01's footage and caption and does not rely on the price-led result.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Unpriced 'Same phones. New plan.' opening with caption 'Check which of your household's unlocked phones qualify before transferring four lines.' (current approved version)\",\n        \"Unpriced 'Same phones. New plan.' opening with caption 'Check whether all four phones in your household qualify before you transfer your numbers.'\"\n      ],\n      \"varied\": [\"Caption line only\"],\n      \"held_fixed\": [\"Unpriced footage from 00:01.7 to 00:05.4 with 'Same phones. New plan.' visible\", \"Learn More CTA\", \"Dallas–Fort Worth audience, scope_1122, Instagram feed, mobile iOS, en-US, age 35–54\", \"No price shown; offer and destination unchanged\"],\n      \"decision_rule\": \"Switch the plan to the new caption only if its cost per qualifying household is below the current caption's cost (currently 31.57 on the same placement) and its transfer failure rate stays at or below 10% on settled reports. Otherwise keep the current caption as the reserved version.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_127\", \"detail\": \"Decision budget 145 USD; as_of 2026-03-13; decision deadline 2026-03-17; primary cost per four-line household; secondary transfer failure rate at or below 10%.\"},\n    {\"source_id\": \"campaign_06\", \"detail\": \"Brief total budget 700 USD with a testing allowance up to 350 USD; primary metric counts households with four active lines and completed transfers within seven days of the ad click.\"},\n    {\"source_id\": \"scope_1122\", \"detail\": \"Dallas–Fort Worth, eligible, scope cap 145 USD; the only eligible scope where ads are fundable.\"},\n    {\"source_id\": \"scope_1123\", \"detail\": \"Houston, eligible 0; ad_151 cannot be funded despite reporting 633.06 USD spend, 90 qualifying outcomes and 7.32% transfer failure.\"},\n    {\"source_id\": \"delivery_2018\", \"detail\": \"ad_196 delivery on 2025-07-13: 599.76 USD spend, 11,585 video starts, 1,194 clicks.\"},\n    {\"source_id\": \"delivery_2019\", \"detail\": \"ad_197 delivery on 2025-07-13: 599.76 USD spend, 12,526 video starts, 1,336 clicks.\"},\n    {\"source_id\": \"outcome-report_4240\", \"detail\": \"Earlier count of 54 four-line outcomes for ad_196 reported 2025-07-21 without the pilot's measurement definition; not used for the decision.\"},\n    {\"source_id\": \"outcome-report_4242\", \"detail\": \"Earlier count of 54 four-line outcomes for ad_197 reported 2025-07-21 without the pilot's measurement definition; not used for the decision.\"},\n    {\"source_id\": \"outcome-report_5226\", \"detail\": \"Final attributed count for ad_196: 19 qualifying households, reported 2026-03-13, deduplicated under the qualifying rule; cost per outcome 31.57.\"},\n    {\"source_id\": \"outcome-report_5227\", \"detail\": \"Final attributed count for ad_197: 26 qualifying households, reported 2026-03-13, deduplicated under the qualifying rule; cost per outcome 23.07.\"},\n    {\"source_id\": \"secondary-report_2080\", \"detail\": \"ad_196 transfer failure rate 7.35% (25 of 340), 3-day window, reported 2025-07-16.\"},\n    {\"source_id\": \"secondary-report_2081\", \"detail\": \"ad_197 transfer failure rate 6.45% (24 of 372), 3-day window, reported 2025-07-16.\"},\n    {\"source_id\": \"ad-limit_791\", \"detail\": \"Earlier price-led slot rule (effective 2026-03-10), superseded by the signed handoff.\"},\n    {\"source_id\": \"ad-limit_795\", \"detail\": \"Signed handoff for ad_196 (effective 2026-03-12): reserve only the unpriced 'Same phones' creative; apply the limit to footage that played; cap 145 USD.\"},\n    {\"source_id\": \"ad-limit_796\", \"detail\": \"Signed handoff for ad_197 (effective 2026-03-12): the same unpriced-only rule applies; the priced footage shown at 00:07.2–00:11.6 is excluded.\"},\n    {\"source_id\": \"ab-test_127\", \"detail\": \"Completed comparison: ad_196 (unpriced, Learn More) versus ad_197 (priced, Shop Now) in scope_1122; both met the transfer failure limit.\"},\n    {\"source_id\": \"video-segment_531\", \"detail\": \"ad_196 played 00:01.7–00:05.4, with 'Same phones. New plan.' on screen and no price or CTA; 35 CTA clicks in that window.\"},\n    {\"source_id\": \"video-segment_534\", \"detail\": \"ad_197 played 00:07.2–00:08.6 showing '$25 mo per line for 4 lines' and the CTA; 40 CTA clicks.\"},\n    {\"source_id\": \"video-segment_536\", \"detail\": \"ad_197 final window 00:10.3–00:11.6 with the price and 'Terms & rest's apply'; 53 CTA clicks.\"}\n  ],\n  \"rationale\": \"Reserve the full 145 USD on ad_196 in Dallas–Fort Worth, because the signed handoff allows only the unpriced 'Same phones' footage that played from 00:01.7 to 00:05.4 and its final result is 19 households at 31.57 with transfer failure of 7.35%, within the 10% limit. The older 54-household counts from July 2025 were not on the deduplicated qualifying basis and are not used, and the Houston scope is ineligible. The proposed test changes only the caption on that unpriced footage to see whether a cheaper version can be found before the deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 62.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 21205,
+    "output_tokens": 14290,
+    "reasoning_tokens": 11051,
+    "cost": 0.010983380000000001,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 19085
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_06: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 21205,
+  "output_tokens": 14290,
+  "reasoning_tokens": 11051,
+  "cost": 0.010983380000000001,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 19085
+ },
+ "seconds": 63.0
+}

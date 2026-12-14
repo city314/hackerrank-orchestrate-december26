@@ -1,0 +1,184 @@
+{
+ "case_id": "case_293",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_293"
+   },
+   "result_chars": 1520
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 1100
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_293"
+   },
+   "result_chars": 545
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_293"
+   },
+   "result_chars": 3498
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_293"
+   },
+   "result_chars": 549
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 2441
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_293"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_293"
+   },
+   "result_chars": 531
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 3189
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_293"
+   },
+   "result_chars": 453
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_14"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_146"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_15"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_16"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result_chars": 1841
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_192"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_193"
+   },
+   "result_chars": 4
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_293 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_13\", \"scope_id\": \"scope_291\", \"allocation_usd\": 60},\n    {\"ad_variant_id\": \"ad_12\", \"scope_id\": \"scope_292\", \"allocation_usd\": 60}\n  ],\n  \"allocation_changes_from_candidate\": \"Seattle is booked at $60 instead of $62, and Boston at $60 instead of $58. The signed Seattle video and Boston text options are fixed at $60 each and cannot be prorated. The Seattle video ad is capped at $62 by ad-limit_16, signed on 2026-06-01 and in force at the cutoff, and Boston scope_292 has a $64 cap, so both $60 buys are within limits.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_293\", \"detail\": \"Tomorrow's rollout: $120 available, objective of maximizing first fulfilled attributed app orders, 10% seven-day uninstall limit applied to combined projected uninstalls and installs, decision deadline 2026-06-04.\"},\n    {\"source_id\": \"campaign_03\", \"detail\": \"Starbucks campaign; qualifying outcome is a first paid in-app order fulfilled at a participating store within 48 hours of an install that occurs within 24 hours of the click.\"},\n    {\"source_id\": \"scope_291\", \"detail\": \"Seattle, Facebook feed, eligible, scope cap $80.\"},\n    {\"source_id\": \"scope_292\", \"detail\": \"Boston, Facebook feed, eligible, scope cap $64.\"},\n    {\"source_id\": \"ad-limit_16\", \"detail\": \"Signed placement clearance for ad_13 in scope_291 at $62, effective 2026-06-01, in force at the cutoff.\"},\n    {\"source_id\": \"ad-limit_15\", \"detail\": \"Provisional $72 limit for ad_13 in scope_291, effective 2026-05-28; the later signed $62 limit governs the buy.\"},\n    {\"source_id\": \"delivery_756\", \"detail\": \"ad_13 in scope_291: $105 spend, 23 confirmed first fulfilled attributed orders, 8.0% seven-day uninstall rate (4 of 50), meets the 10% limit.\"},\n    {\"source_id\": \"delivery_757\", \"detail\": \"ad_12 in scope_292: $105 spend, 18 confirmed first fulfilled attributed orders, 8.33% seven-day uninstall rate (4 of 48), meets the 10% limit.\"},\n    {\"source_id\": \"delivery_758\", \"detail\": \"ad_12 in scope_291: $105 spend, 30 confirmed first fulfilled attributed orders, but 12.07% seven-day uninstall rate (7 of 58), fails the 10% limit, so it is not funded in Seattle.\"},\n    {\"source_id\": \"outcome-report_1511\", \"detail\": \"ad_13 in scope_291: 23 first fulfilled attributed app orders, reported 2026-05-26, before the cutoff.\"},\n    {\"source_id\": \"outcome-report_1513\", \"detail\": \"ad_12 in scope_292: 18 first fulfilled attributed app orders, reported 2026-05-26, before the cutoff.\"},\n    {\"source_id\": \"secondary-report_825\", \"detail\": \"ad_13 in scope_291 seven-day uninstall report: 4 of 50, reported 2026-05-29.\"},\n    {\"source_id\": \"secondary-report_826\", \"detail\": \"ad_12 in scope_292 seven-day uninstall report: 4 of 48, reported 2026-05-29.\"},\n    {\"source_id\": \"video-segment_445\", \"detail\": \"ad_13 video, 00:00-00:03: 651 playbacks at start, 377 at 00:03, 10 CTA clicks.\"},\n    {\"source_id\": \"video-segment_446\", \"detail\": \"ad_13 video, 00:03-00:04: 377 playbacks at start, 331 at end, 20 CTA clicks.\"}\n  ],\n  \"rationale\": \"I would book the Seattle video option and the Boston text option at $60 each for $120, which projects 20 first fulfilled app orders (12 + 8) from 40 installs and 4 uninstalls, a 10.0% seven-day uninstall rate that meets the 10% limit. The two-market option is not booked because it overlaps both standalone buys and yields 17 orders for $100, fewer than the 20 from the standalone pair. Seattle alone projects 3 uninstalls from 20 installs and would fail the limit, so it is only approved as part of the combined rollout.\"\n}\n```",
+   "error": null,
+   "seconds": 31.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 9896,
+    "output_tokens": 7015,
+    "reasoning_tokens": 5463,
+    "cost": 0.00508408,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 7776
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_03: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9896,
+  "output_tokens": 7015,
+  "reasoning_tokens": 5463,
+  "cost": 0.00508408,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 7776
+ },
+ "seconds": 31.9
+}

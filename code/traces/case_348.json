@@ -1,0 +1,166 @@
+{
+ "case_id": "case_348",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_348"
+   },
+   "result_chars": 703
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 701
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_348"
+   },
+   "result_chars": 297
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_348"
+   },
+   "result_chars": 2626
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_348"
+   },
+   "result_chars": 273
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 3315
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_348"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_348"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_348"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_153"
+   },
+   "result_chars": 7915
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_32"
+   },
+   "result_chars": 4873
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_33"
+   },
+   "result_chars": 7915
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_34"
+   },
+   "result_chars": 1400
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_35"
+   },
+   "result_chars": 4873
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_36"
+   },
+   "result_chars": 7915
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_348 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_33\", \"scope_id\": \"scope_506\", \"allocation_usd\": 150}],\n  \"allocation_changes_from_candidate\": \"none; the full $150 stays with ad_33 in scope_506. It has 22 final confirmed retained eligible orders (outcome-report_2254, reported 2026-05-13), well above the 11-outcome threshold, the lowest cost per retained order, and a return rate of 7.41% that meets the 10% limit (secondary-report_1153). The ad_34 line is capped at $75 by ad-limit_105, has a higher cost per order, and is not needed to spend the budget.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_33\", \"element\": \"ad copy opening line\", \"proposed_change\": \"Name the iPhone models the case fits in the first line, before the colour choice, for example \\\"Stack Leatherette fits iPhone 15 Pro and 16 Pro\\\" (confirm the model list first).\", \"reference\": \"Ad copy: \\\"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\\\"\", \"reason\": \"None of the eight carousel frames states which phone models the case fits, although the campaign promises compatibility with the shopper's device. A clear fit statement helps shoppers buy the right case and supports the return-rate limit that the funding depends on.\", \"source_id\": \"ad_33\"},\n    {\"ad_variant_id\": \"ad_33\", \"element\": \"frame 5 and frame 4 claims\", \"proposed_change\": \"Confirm the camera control, material layer and drop-protection claims before scaling, or soften them to claims you can substantiate.\", \"reference\": \"stack-leatherette-fit-and-finish-2566306807184176-05.jpg (\\\"Always In Control\\\", \\\"Intuitive Camera Control For Effortless Interaction.\\\") and -04.jpg (\\\"Raised Camera Bezel For Everyday Protection.\\\")\", \"reason\": \"The frame descriptions flag these claims as needing substantiation. Unsupported claims create a risk of disputes and a higher chance of returns, which would affect the secondary limit.\", \"source_id\": \"ad_33\"}\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_348\", \"detail\": \"Question asks to commit the last $150 to retained eligible Stack Leatherette orders with a 10% maximum return rate, as of 2026-05-13 with a 2026-05-15 decision deadline.\"},\n    {\"source_id\": \"scope_506\", \"detail\": \"Eligible Instagram feed scope for iPhone owners in Mumbai, aged 25-44, with no scope-level spend cap.\"},\n    {\"source_id\": \"ad_33\", \"detail\": \"Campaign carousel of eight Stack Leatherette images; the only ad funded, at $6.16 cost per confirmed retained order and 7.41% return rate.\"},\n    {\"source_id\": \"ad_34\", \"detail\": \"Campaign image ad with 13 confirmed retained orders at $10.43 each and 8.0% return rate; capped at $75.\"},\n    {\"source_id\": \"delivery_1084\", \"detail\": \"ad_33 delivery on 2026-05-02 with $135.61 spend, 25,413 impressions and 727 clicks.\"},\n    {\"source_id\": \"delivery_1085\", \"detail\": \"ad_34 delivery on 2026-05-02 with $135.61 spend, 20,854 impressions and 460 clicks.\"},\n    {\"source_id\": \"outcome-report_2254\", \"detail\": \"Final reconciled count of 22 unique retained eligible Stack Leatherette orders for ad_33, reported 2026-05-13.\"},\n    {\"source_id\": \"outcome-report_2253\", \"detail\": \"Earlier provisional ad_33 outcome report from 2026-05-10 with an open qualification review; superseded by the final count in outcome-report_2254.\"},\n    {\"source_id\": \"outcome-report_2252\", \"detail\": \"ad_34 outcome report with 13 retained eligible Stack Leatherette orders, reported 2026-05-09.\"},\n    {\"source_id\": \"secondary-report_1153\", \"detail\": \"ad_33 eligible case return rate of 8 of 108 (7.41%) over a 7-day window, reported 2026-05-10.\"},\n    {\"source_id\": \"secondary-report_1154\", \"detail\": \"ad_34 eligible case return rate of 8 of 100 (8.0%) over a 7-day window, reported 2026-05-10.\"},\n    {\"source_id\": \"ad-limit_105\", \"detail\": \"Approved $75 ceiling on ad_34 in scope_506, effective 2026-05-12 and in force at the cutoff.\"}\n  ],\n  \"rationale\": \"Put the remaining $150 into the Stack Leatherette carousel (ad_33) in the Mumbai Instagram feed scope, which has the lowest confirmed cost per retained eligible order and 22 final outcomes, well above your threshold of 11. Its return rate of 7.41% is within the 10% limit, so the full budget fits your objective and secondary condition. Keep ad_34 unfunded for now because its cost per order is higher and its $75 ceiling would not be needed to spend this budget.\"\n}\n```",
+   "error": null,
+   "seconds": 27.8,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 21278,
+    "output_tokens": 5574,
+    "reasoning_tokens": 3812,
+    "cost": 0.00663998,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 19158
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 21278,
+  "output_tokens": 5574,
+  "reasoning_tokens": 3812,
+  "cost": 0.00663998,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 19158
+ },
+ "seconds": 27.8
+}

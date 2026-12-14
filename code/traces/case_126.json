@@ -1,0 +1,182 @@
+{
+ "case_id": "case_126",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_126"
+   },
+   "result_chars": 1139
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result_chars": 680
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_126"
+   },
+   "result_chars": 642
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_126"
+   },
+   "result_chars": 3744
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_126"
+   },
+   "result_chars": 1978
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result_chars": 2121
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_126"
+   },
+   "result_chars": 2323
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_126"
+   },
+   "result_chars": 1639
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_126"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_113"
+   },
+   "result_chars": 4808
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_114"
+   },
+   "result_chars": 4808
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_115"
+   },
+   "result_chars": 4067
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_116"
+   },
+   "result_chars": 4808
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_179"
+   },
+   "result_chars": 4808
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_180"
+   },
+   "result_chars": 4808
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_198"
+   },
+   "result_chars": 4808
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_199"
+   },
+   "result_chars": 4808
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_126 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_199\", \"scope_id\": \"scope_1120\", \"allocation_usd\": 145}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_199\", \"element\": \"opening group-chat problem\", \"proposed_change\": \"Keep the opening exactly as approved. It is the frame that makes ad_199 eligible for the awareness slot.\", \"reference\": \"00:00-00:01\", \"reason\": \"The on-screen line 'Still sorting shifts in the group chat?' appears over the Damson & Rye crew chat before any build input. The in-force awareness limit requires this, and the reported playback window (00:00-00:05) includes it.\", \"source_id\": \"video-segment_546\"},\n    {\"ad_variant_id\": \"ad_199\", \"element\": \"prompt entry and submit\", \"proposed_change\": \"Keep the prompt typing and submit as delivered. The follow-up test adds only the schedule frame after them.\", \"reference\": \"00:03-00:05\", \"reason\": \"The frame shows 'with attendance and leave' and the click to submit. It is the last reported frame, because the reported playback for ad_199 ends at 5.2 seconds.\", \"source_id\": \"video-segment_548\"},\n    {\"ad_variant_id\": \"ad_198\", \"element\": \"workflow-results opening\", \"proposed_change\": \"Do not run this window in the awareness placement. Any future use needs the group-chat problem shown before any build workflow.\", \"reference\": \"00:06-00:11\", \"reason\": \"The footage that played for ad_198 opens on the 'This week / Damson & Rye Shifts' schedule and never shows the group-chat problem. The in-force awareness limit requires that problem to be visible first.\", \"source_id\": \"video-segment_543\"},\n    {\"ad_variant_id\": \"ad_199\", \"element\": \"populated weekly schedule frame\", \"proposed_change\": \"Test appending the generated 'This week' schedule frame directly after the prompt submit, on the approved opening.\", \"reference\": \"00:05-00:08\", \"reason\": \"The master shows the generated schedule from 5.73 to 7.96 seconds, which is the result frame that ad_198 played. Testing it on the approved opening isolates whether this frame adds to outcomes.\", \"source_id\": \"video-segment_543\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"analyzed\", \"comparison_id\": \"ab-test_126\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Played window: arm_01 (ad_198, delivery_2016) played 00:06-00:11, showing the populated schedule and time-off approvals. arm_02 (ad_199, delivery_2015) played 00:00-00:05, showing the group-chat problem and the prompt.\"], \"held_fixed\": [\"Same master file tools-that-fit-15s-2671352843267916.mp4 and identical caption 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.'\", \"No CTA on either ad\", \"Same scope_1120, audience, placement, delivery date (2025-10-07), qualifying cohort, offer and destination\", \"Equal spend of USD 801.90 per arm\"], \"finding\": \"arm_02 produced 53 qualifying outcomes at USD 15.13 each, and arm_01 produced 39 at USD 20.56 each. Both met the 10 percent verification-failure limit (6.45 percent and 7.35 percent). The readout supports the opening-and-prompt window over the workflow-results window on this delivery, but it cannot credit a single element because the arms played different footage. The reported playback for arm_01 also lacks the group-chat problem, so it cannot be funded under the in-force awareness limit. arm_02 meets that requirement and remains the funded creative.\"},\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"ad_199 as approved: group-chat problem and prompt (00:00-00:05)\", \"ad_199 as approved, plus the populated weekly schedule frame (00:00-00:08)\"], \"varied\": [\"Append the generated 'This week / Damson & Rye Shifts' schedule frame (00:05-00:08) directly after the prompt submit in arm B\"], \"held_fixed\": [\"Group-chat opening (00:00-00:01) and prompt entry (00:01-00:05)\", \"Caption 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.'\", \"No CTA\", \"Same scope_1120 audience, placement, offer, destination and budget\"], \"decision_rule\": \"Move the reservation to arm B only if its confirmed cost_per_outcome is below USD 15.13 (arm_02's result) and its post_publish_verification_failure_rate is at or below 10 percent. Otherwise keep the approved ad_199 as delivered.\", \"fits_deadline\": false, \"timing_basis\": \"The start date is 2026-02-06 (day zero) and the decision deadline is 2026-02-09 (day 3). The secondary check window is 3 days, and the pilot's final outcome report arrived 122 days after its 2025-10-07 delivery, so results cannot settle by the deadline.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_126\", \"detail\": \"Reservation of one workspace creative for the Northeast account, with the 2026-02-06 cutoff and 2026-02-09 decision deadline.\"},\n    {\"source_id\": \"scope_1120\", \"detail\": \"Only eligible scope (US Northeast, Facebook feed, mobile iOS, ages 35-44), with a USD 145 cap.\"},\n    {\"source_id\": \"scope_1121\", \"detail\": \"Not eligible; ad_116 here (USD 5.93 per outcome) is excluded from funding.\"},\n    {\"source_id\": \"outcome-report_5230\", \"detail\": \"Final attributed outcome for ad_199: 53 verified first published projects, deduplicated under the qualifying rule, reported 2026-02-06.\"},\n    {\"source_id\": \"outcome-report_5231\", \"detail\": \"Final attributed outcome for ad_198: 39 verified first published projects, deduplicated under the qualifying rule, reported 2026-02-06.\"},\n    {\"source_id\": \"outcome-report_4234\", \"detail\": \"Earlier 99-count report for ad_199, not the deduplicated qualifying count, so not used for the decision.\"},\n    {\"source_id\": \"secondary-report_2077\", \"detail\": \"ad_199 post-publish verification failure rate: 36 of 558 (6.45 percent), 3-day window, within the 10 percent limit.\"},\n    {\"source_id\": \"secondary-report_2078\", \"detail\": \"ad_198 post-publish verification failure rate: 45 of 612 (7.35 percent), 3-day window, within the 10 percent limit.\"},\n    {\"source_id\": \"ad-limit_807\", \"detail\": \"In-force awareness limit effective 2026-02-05: group-chat problem must be visible before any build workflow; applies to footage that played.\"},\n    {\"source_id\": \"ad-limit_808\", \"detail\": \"In-force awareness limit for ad_198 effective 2026-02-05; ad_198's played footage (00:06-00:11) does not show the group-chat problem.\"},\n    {\"source_id\": \"ad-limit_803\", \"detail\": \"Superseded workflow-results spec for ad_199 (USD 145 cap), replaced by the signed handoff in ad-limit_807.\"},\n    {\"source_id\": \"ad-limit_805\", \"detail\": \"Superseded workflow-results spec for ad_198 (USD 145 cap), replaced by the signed handoff in ad-limit_808.\"},\n    {\"source_id\": \"delivery_2015\", \"detail\": \"ad_199 delivery on 2025-10-07, USD 801.90 spend, 56,951 impressions.\"},\n    {\"source_id\": \"delivery_2016\", \"detail\": \"ad_198 delivery on 2025-10-07, USD 801.90 spend, 75,214 impressions.\"},\n    {\"source_id\": \"ab-test_126\", \"detail\": \"Completed comparison of ad_198 (arm_01) and ad_199 (arm_02) on scope_1120, with the played windows differing.\"},\n    {\"source_id\": \"video-segment_546\", \"detail\": \"ad_199 playback 00:00-00:01: group-chat problem visible, 13,099 starts, 39 CTA clicks in the window.\"},\n    {\"source_id\": \"video-segment_547\", \"detail\": \"ad_199 playback 00:01-00:03: prompt typed, 66 CTA clicks in the window.\"},\n    {\"source_id\": \"video-segment_548\", \"detail\": \"ad_199 playback 00:03-00:05: 'with attendance and leave' and submit, 52 CTA clicks in the window.\"},\n    {\"source_id\": \"video-segment_543\", \"detail\": \"ad_198 playback 00:06-00:08: 'This week / Damson & Rye Shifts' schedule, 17,299 starts.\"},\n    {\"source_id\": \"video-segment_544\", \"detail\": \"ad_198 playback 00:08-00:10: time-off approval, 112 CTA clicks in the window.\"},\n    {\"source_id\": \"video-segment_545\", \"detail\": \"ad_198 playback 00:10-00:11: 'One schedule the whole team can see', 90 CTA clicks in the window.\"}\n  ],\n  \"rationale\": \"Reserve USD 145 in scope_1120 for ad_199, the only eligible, fundable client ad whose played footage shows the group-chat problem before the build starts. It delivered 53 verified first projects at USD 15.13 each with a 6.45 percent verification failure rate, inside the 10 percent limit. ad_198's played footage opens on the workflow results with no problem frame, so the in-force awareness limit blocks it despite its fundable metrics. The schedule-frame test needs budget beyond the USD 145 reserved and cannot settle before the 2026-02-09 deadline, so it should run only after funds are released.\"\n}\n```",
+   "error": null,
+   "seconds": 81.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 24772,
+    "output_tokens": 18583,
+    "reasoning_tokens": 15233,
+    "cost": 0.01384328,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 22652
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 24772,
+  "output_tokens": 18583,
+  "reasoning_tokens": 15233,
+  "cost": 0.01384328,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 22652
+ },
+ "seconds": 81.9
+}

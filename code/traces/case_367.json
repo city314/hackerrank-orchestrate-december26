@@ -1,0 +1,182 @@
+{
+ "case_id": "case_367",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_367"
+   },
+   "result_chars": 621
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 1100
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_367"
+   },
+   "result_chars": 621
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_367"
+   },
+   "result_chars": 2350
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_367"
+   },
+   "result_chars": 1167
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 2441
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_367"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_367"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 3218
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_367"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_14"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_146"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_15"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_16"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result_chars": 1841
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_192"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_193"
+   },
+   "result_chars": 4
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_367 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_12\", \"scope_id\": \"scope_880\", \"allocation_usd\": 65}],\n  \"allocation_changes_from_candidate\": \"none. The Boston allocation for ad_12 stays at $65 because ad-limit_303 caps that ad in that scope at $65 and is in force at the cutoff. The Seattle ad_13 cannot be funded because ad-limit_301 sets its spend cap at $0 from 2 June and its availability cannot be moved to other scopes. The next release, ad-limit_302, takes effect on 6 June, after the 5 June decision deadline and not in force at the cutoff.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_367\", \"detail\": \"Decision deadline 2026-06-05, evidence cutoff 2026-06-03, budget USD 130, secondary limit seven-day uninstall rate at or below 10%.\"},\n    {\"source_id\": \"scope_880\", \"detail\": \"Boston, eligible, scope cap USD 130; the only fundable scope with a usable ad.\"},\n    {\"source_id\": \"scope_879\", \"detail\": \"Seattle, eligible, scope cap USD 130; the ad in this scope is blocked by ad limits at the cutoff.\"},\n    {\"source_id\": \"ad-limit_303\", \"detail\": \"Boston ad_12 capped at USD 65, approved local backup capacity, in force at the cutoff.\"},\n    {\"source_id\": \"ad-limit_301\", \"detail\": \"Seattle ad_13 capped at USD 0, remaining capacity 0, in force from 2 June, capacity not transferable.\"},\n    {\"source_id\": \"ad-limit_302\", \"detail\": \"Next Seattle release effective 6 June 2026, not in force at the cutoff and after the decision deadline.\"},\n    {\"source_id\": \"ad-limit_300\", \"detail\": \"Earlier provisional Seattle allocation of USD 130, superseded by ad-limit_301 and not in force at the cutoff.\"},\n    {\"source_id\": \"ad_12\", \"detail\": \"Client campaign ad in Boston with copy about ordering in the app and choosing a pickup time.\"},\n    {\"source_id\": \"ad_13\", \"detail\": \"Client campaign ad in Seattle; confirmed cost per first fulfilled app order USD 5.59 on 133 outcomes, uninstall rate 7.41%, but not fundable under ad-limit_301.\"},\n    {\"source_id\": \"delivery_1665\", \"detail\": \"Boston ad_12 delivery on 2026-05-15, spend USD 742.91, 59,982 impressions.\"},\n    {\"source_id\": \"delivery_1664\", \"detail\": \"Seattle ad_13 delivery on 2026-05-15, spend USD 742.91, 62,703 impressions.\"},\n    {\"source_id\": \"outcome-report_3501\", \"detail\": \"Boston first fulfilled attributed app orders reported 2026-05-19: 91 outcomes, confirmed.\"},\n    {\"source_id\": \"outcome-report_3500\", \"detail\": \"Boston attributed new installs reported 2026-05-18: 217 installs.\"},\n    {\"source_id\": \"secondary-report_1734\", \"detail\": \"Boston seven-day uninstall rate reported 2026-05-23: 14 of 217, 6.45%, within the 10% limit.\"},\n    {\"source_id\": \"outcome-report_3499\", \"detail\": \"Seattle first fulfilled attributed app orders reported 2026-05-19: 133 outcomes, confirmed.\"},\n    {\"source_id\": \"outcome-report_3498\", \"detail\": \"Seattle attributed new installs reported 2026-05-17: 567 installs.\"},\n    {\"source_id\": \"secondary-report_1733\", \"detail\": \"Seattle seven-day uninstall rate reported 2026-05-23: 42 of 567, 7.41%, within the 10% limit.\"}\n  ],\n  \"rationale\": \"Only the Boston ad_12 placement can be funded before the 5 June deadline. It has a confirmed cost of USD 8.16 per first fulfilled app order across 91 outcomes, a 6.45% seven-day uninstall rate within the 10% limit, and a USD 65 approved local capacity cap, so $65 of the $130 budget can be used now. Seattle's ad_13 shows a stronger confirmed cost of USD 5.59, but operations set its usable spend to $0 on 2 June and its capacity cannot move to Boston, while the next Seattle release only takes effect on 6 June, after the deadline. The remaining $65 should stay unallocated until Seattle capacity is reissued and the results can be reviewed.\"\n}\n```",
+   "error": null,
+   "seconds": 17.5,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 9039,
+    "output_tokens": 3370,
+    "reasoning_tokens": 1794,
+    "cost": 0.00309018,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 6919
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9039,
+  "output_tokens": 3370,
+  "reasoning_tokens": 1794,
+  "cost": 0.00309018,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 6919
+ },
+ "seconds": 17.5
+}

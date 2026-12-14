@@ -1,0 +1,174 @@
+{
+ "case_id": "case_131",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_131"
+   },
+   "result_chars": 806
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 924
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_131"
+   },
+   "result_chars": 615
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_131"
+   },
+   "result_chars": 3218
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_131"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 2156
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_131"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_131"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 3082
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_131"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_06"
+   },
+   "result_chars": 1358
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_07"
+   },
+   "result_chars": 1398
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_08"
+   },
+   "result_chars": 1358
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result_chars": 2063
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_10"
+   },
+   "result_chars": 1535
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "result_chars": 1325
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_145"
+   },
+   "result_chars": 2063
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_131 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_09\", \"scope_id\": \"scope_1125\", \"allocation_usd\": 125}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_10\", \"element\": \"top headline band\", \"proposed_change\": \"Lead the next Apple Watch creative with a short, verifiable savings line in a top headline band, such as \\\"Save 5% with Target Circle Card\\\", matching the offer already in the ad_09 copy. Peer ideas are used here as creative direction only, not as a performance benchmark.\", \"reference\": \"\\\"Save $250\\\" headline at 11% vertical position\", \"reason\": \"The peer ad leads with a headline offer above the product, which gives shoppers the reason to act before they read the body copy. Its $250 amount cannot be verified from the image because no base or sale price is shown, so the Target version should rely on the 5% Circle Card terms that Target can confirm.\", \"source_id\": \"ad_10\"},\n    {\"ad_variant_id\": \"ad_09\", \"element\": \"headline claim and legal line\", \"proposed_change\": \"Before the Apple Watch ad runs, confirm substantiation for \\\"The most accurate heart rate sensing in a wearable\\\" or remove the superlative. The image also links to apple.com/HRAccuracy rather than a Target destination, so check that the image and copy point to the right place.\", \"reference\": \"headline at 19% vertical position; legal text at 71%; URL at 73.5%\", \"reason\": \"The superlative depends on an Apple-conducted study from July to August 2026, and the legal copy is small enough to be hard to read on mobile. This needs to be resolved on the funded creative, since the claim and the outside link could create compliance and trust issues in the Twin Cities scope.\", \"source_id\": \"ad_09\"}\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_131\", \"detail\": \"Review budget of $125.0; success event is net_fulfilled_featured_apple_unit; secondary metric late_gift_fulfillment_rate must be at or below 6.0%; no ad-specific limits are in force.\"},\n    {\"source_id\": \"scope_1125\", \"detail\": \"Twin Cities Facebook mobile iOS scope for gift buyers checking local pickup dates; eligible with a $125.0 scope cap.\"},\n    {\"source_id\": \"scope_1126\", \"detail\": \"Chicago scope is not eligible, so the ad_11 pair there cannot be funded.\"},\n    {\"source_id\": \"ad_09\", \"detail\": \"Apple Watch Series 12 campaign ad in scope_1125; $815.2 spend; 200 confirmed outcomes; late fulfilment 2.7% (10 of 370), within the 6.0% limit.\"},\n    {\"source_id\": \"ad_11\", \"detail\": \"AirPods Max 2 campaign ad in scope_1125; $815.2 spend; 160 confirmed outcomes; late fulfilment 4.0% (20 of 500), within the 6.0% limit.\"},\n    {\"source_id\": \"outcome-report_4245\", \"detail\": \"featured_units_ordered funnel count of 370 for ad_09 in scope_1125, reported 2026-12-10.\"},\n    {\"source_id\": \"outcome-report_4246\", \"detail\": \"net_fulfilled_featured_apple_unit count of 200 for ad_09 in scope_1125, reported 2026-12-14.\"},\n    {\"source_id\": \"outcome-report_4248\", \"detail\": \"net_fulfilled_featured_apple_unit count of 160 for ad_11 in scope_1125, reported 2026-12-14.\"},\n    {\"source_id\": \"secondary-report_2083\", \"detail\": \"late_gift_fulfillment_rate of 10 of 370 (2.7%) for ad_09, 3-day window, reported 2026-12-12.\"},\n    {\"source_id\": \"secondary-report_2084\", \"detail\": \"late_gift_fulfillment_rate of 20 of 500 (4.0%) for ad_11, 3-day window, reported 2026-12-16.\"},\n    {\"source_id\": \"delivery_2021\", \"detail\": \"ad_09 delivery in scope_1125 with 63,340 impressions, 1,870 clicks, 2,340 interactions and $815.2 spend; the client's own engagement reference.\"},\n    {\"source_id\": \"delivery_2022\", \"detail\": \"ad_11 delivery in scope_1125 with 63,107 impressions, 1,926 clicks, 2,748 interactions and $815.2 spend.\"},\n    {\"source_id\": \"delivery_2024\", \"detail\": \"Best Buy Garmin delivery in scope_1124 with $618.31 spend and 63 outcomes; the Garmin measurement definition and missing late-fulfilment result make it non-comparable to the Apple campaign.\"},\n    {\"source_id\": \"outcome-report_4253\", \"detail\": \"Best Buy outcome defined as one paid Garmin unit fulfilled before the promised date, which differs from the client's net featured Apple unit definition.\"},\n    {\"source_id\": \"scope_1124\", \"detail\": \"Best Buy scope with the same Twin Cities Facebook gift-buyer audience as scope_1125, but the late-fulfilment secondary result is unavailable.\"}\n  ],\n  \"rationale\": \"Best Buy cannot set the engagement target for the next test, because its delivery_2024 result counts Garmin units with a different definition and has no late-fulfilment result. Use your own Apple Watch delivery in the Twin Cities as the baseline instead, since that delivery produced 200 net fulfilled featured Apple units with a late-fulfilment rate of 2.7%, within the 6.0% limit. Keep the full $125 on that ad in the Twin Cities, which is the only eligible scope with a fundable result, and treat Chicago as unsupported for net units in this review.\"\n}\n```",
+   "error": null,
+   "seconds": 48.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12195,
+    "output_tokens": 10829,
+    "reasoning_tokens": 8847,
+    "cost": 0.00745088,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10075
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12195,
+  "output_tokens": 10829,
+  "reasoning_tokens": 8847,
+  "cost": 0.00745088,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 10075
+ },
+ "seconds": 48.4
+}

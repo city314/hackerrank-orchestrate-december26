@@ -1,0 +1,199 @@
+{
+ "case_id": "case_249",
+ "source": "model_repaired",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_249"
+   },
+   "result_chars": 1065
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 1100
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_249"
+   },
+   "result_chars": 887
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_249"
+   },
+   "result_chars": 5609
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_249"
+   },
+   "result_chars": 1980
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 2441
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_249"
+   },
+   "result_chars": 2397
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_249"
+   },
+   "result_chars": 1622
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result_chars": 3218
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_249"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_14"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_146"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_15"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_16"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "result_chars": 1841
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_192"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_193"
+   },
+   "result_chars": 4
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_249 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_192\", \"scope_id\": \"scope_792\", \"allocation_usd\": 130}\n  ],\n  \"allocation_changes_from_candidate\": \"Moved the full $130 from ad_193 to ad_192. The signed trafficking handoff (ad-limit_772, effective 2026-06-04) sells a maximum 4-second video slot and requires the played portion to fit it, and it applies to the footage that actually played. ad_193 played from 0 to 10.005 seconds (video-segment_512 ends at 10005 ms), so it cannot run as delivered. ad_192 played from 0 to 3.9 seconds (video-segment_509 ends at 3900 ms), so it fits the slot. Both ads share the same $130 cap, and ad_192 still meets the primary and secondary requirements.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_193\",\n      \"element\": \"video length and opening\",\n      \"proposed_change\": \"Cut the file to 4 seconds or less, keeping the order-ahead line from the copy, \\\"Order in the Starbucks app and choose a pickup time at a participating store,\\\" visible inside the first 4 seconds, before any rollout of this cut.\",\n      \"reference\": \"00:00-00:04\",\n      \"reason\": \"The slot is capped at 4 seconds and the delivered cut played to 10.005 seconds. Its CTA clicks were concentrated after the 3.2-second mark (78 clicks in 00:03.2-00:07.1), so the part of the video that would be cut must be checked against the delivered footage.\",\n      \"source_id\": \"video-segment_512\"\n    },\n    {\n      \"ad_variant_id\": \"ad_192\",\n      \"element\": \"played window and on-screen order-ahead message\",\n      \"proposed_change\": \"Keep the delivered 3.9-second cut as the rollout creative. Before traffic goes live, have the publisher confirm that the order-ahead message shows inside the 0-3.9 second window, since the bundle only records the ad copy and not the on-screen frames.\",\n      \"reference\": \"00:00-00:03.9\",\n      \"reason\": \"The 4-second limit applies to the played footage, and this cut ends at 3.9 seconds. The delivered footage for this ad is not described in the bundle, so the message placement must be confirmed.\",\n      \"source_id\": \"ad-limit_771\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_249\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\n        \"Presentation (arm_01 is ad_192 with Learn More and 3.9 seconds played; arm_02 is ad_193 with Install Now and 10.0 seconds played)\",\n        \"CTA label (Learn More versus Install Now)\",\n        \"Footage length played in the placement\"\n      ],\n      \"held_fixed\": [\n        \"Randomized Seattle audience in scope_792\",\n        \"Placement, delivery dates and qualifying cohort\",\n        \"Offer and destination\"\n      ],\n      \"finding\": \"arm_02 (ad_193) reached $15.62 per first fulfilled attributed app order on 38 outcomes, against $21.19 on 28 outcomes for arm_01 (ad_192). Both arms met the 10% seven-day uninstall limit (6.54% and 5.13%). The two arms differ in CTA, footage length and presentation together, so the result cannot be credited to one element. It also does not establish that ad_193 is runnable, because it played beyond the 4-second slot. The final outcome counts (outcome-report_5218 and outcome-report_5219) are the only counts used here, since they are the deduplicated pilot settlements.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"ad_192 with Learn More CTA (current)\", \"ad_192 with Install Now CTA\"],\n      \"varied\": [\"CTA label only\"],\n      \"held_fixed\": [\n        \"The 3.9-second delivered video and its played window\",\n        \"Copy: \\\"Order in the Starbucks app and choose a pickup time at a participating store.\\\"\",\n        \"Seattle audience and placement in scope_792\",\n        \"Offer, destination and budget\"\n      ],\n      \"decision_rule\": \"Switch the rollout to the Install Now arm if its final first_fulfilled_attributed_app_order cost per outcome is lower than the Learn More arm and its seven_day_uninstall_rate is at or below 10.0%. Otherwise keep the Learn More arm as delivered.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_249\", \"detail\": \"Seattle pickup placement; as-of 2026-06-05; success event is first fulfilled attributed app order; uninstall limit is 10.0% or lower.\"},\n    {\"source_id\": \"scope_792\", \"detail\": \"The only eligible scope; Seattle Facebook feed, iOS, en-US; scope cap $130.\"},\n    {\"source_id\": \"ad-limit_771\", \"detail\": \"Effective 2026-06-04; publisher sold a maximum 4-second slot; played portion must fit the slot and show the order-ahead message.\"},\n    {\"source_id\": \"ad-limit_772\", \"detail\": \"Effective 2026-06-04; same 4-second rule applied to ad_193; applies to footage that actually played.\"},\n    {\"source_id\": \"ad-limit_767\", \"detail\": \"Effective 2026-06-02; preliminary full-length spec for ad_192, superseded by the 2026-06-04 signed handoff.\"},\n    {\"source_id\": \"ad-limit_769\", \"detail\": \"Effective 2026-06-02; preliminary full-length spec for ad_193, superseded by the 2026-06-04 signed handoff.\"},\n    {\"source_id\": \"delivery_1531\", \"detail\": \"ad_192 delivery on 2026-05-18 with $593.44 spend.\"},\n    {\"source_id\": \"delivery_1532\", \"detail\": \"ad_193 delivery on 2026-05-18 with $593.44 spend.\"},\n    {\"source_id\": \"outcome-report_5218\", \"detail\": \"Final attributed first fulfilled app order count for ad_192: 28, reported 2026-06-05, deduplicated within the pilot roster.\"},\n    {\"source_id\": \"outcome-report_5219\", \"detail\": \"Final attributed first fulfilled app order count for ad_193: 38, reported 2026-06-05, deduplicated within the pilot roster.\"},\n    {\"source_id\": \"secondary-report_1600\", \"detail\": \"ad_192 seven-day uninstall rate 5.13% (16 of 312), reported 2026-05-25.\"},\n    {\"source_id\": \"secondary-report_1601\", \"detail\": \"ad_193 seven-day uninstall rate 6.54% (35 of 535), reported 2026-05-27.\"},\n    {\"source_id\": \"ab-test_249\", \"detail\": \"Completed pilot: ad_192 at $21.19 and 28 outcomes against ad_193 at $15.62 and 38 outcomes; CTA and presentation changed together.\"},\n    {\"source_id\": \"video-segment_509\", \"detail\": \"ad_192 final segment 2768-3900 ms with 45 CTA clicks; playback ends at 3900 ms, inside the 4-second slot.\"},\n    {\"source_id\": \"video-segment_512\", \"detail\": \"ad_193 final segment 7102-10005 ms with 62 CTA clicks; playback runs beyond the 4-second slot.\"},\n    {\"source_id\": \"video-segment_511\", \"detail\": \"ad_193 segment 3201-7102 ms with 78 CTA clicks, showing most of its CTA response falls after the slot limit.\"}\n  ],\n  \"rationale\": \"I recommend running ad_192 in the Seattle pickup placement with the full $130, which covers the scope cap and the ad limit and leaves nothing unallocated, while keeping the uninstall rate at 5.13% against the 10% limit. ad_193 produced the lower cost per first fulfilled order ($15.62 against $21.19), but it played 10 seconds in a placement sold as a 4-second slot, so it cannot run as delivered. The comparison changed CTA, footage length and presentation together, so it does not show which element drove the difference, and the follow-up test isolates the CTA on the rollout-ready ad_192.\"\n}\n```",
+   "error": null,
+   "seconds": 49.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12833,
+    "output_tokens": 11366,
+    "reasoning_tokens": 8552,
+    "cost": 0.00784698,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10713
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "message": "Your plan for case_249 failed these hard checks:\n- text mentions internal tooling ('in the bundle'); write as the analyst speaking to the client\nHere was your answer:\n```json\n{\"allocations\": [{\"ad_variant_id\": \"ad_192\", \"scope_id\": \"scope_792\", \"allocation_usd\": 130}], \"allocation_changes_from_candidate\": \"Moved the full $130 from ad_193 to ad_192. The signed trafficking handoff (ad-limit_772, effective 2026-06-04) sells a maximum 4-second video slot and requires the played portion to fit it, and it applies to the footage that actually played. ad_193 played from 0 to 10.005 seconds (video-segment_512 ends at 10005 ms), so it cannot run as delivered. ad_192 played from 0 to 3.9 seconds (video-segment_509 ends at 3900 ms), so it fits the slot. Both ads share the same $130 cap, and ad_192 still meets the primary and secondary requirements.\", \"creative_recommendations\": [{\"ad_variant_id\": \"ad_193\", \"element\": \"video length and opening\", \"proposed_change\": \"Cut the file to 4 seconds or less, keeping the order-ahead line from the copy, \\\"Order in the Starbucks app and choose a pickup time at a participating store,\\\" visible inside the first 4 seconds, before any rollout of this cut.\", \"reference\": \"00:00-00:04\", \"reason\": \"The slot is capped at 4 seconds and the delivered cut played to 10.005 seconds. Its CTA clicks were concentrated after the 3.2-second mark (78 clicks in 00:03.2-00:07.1), so the part of the video that would be cut must be checked against the delivered footage.\", \"source_id\": \"video-segment_512\"}, {\"ad_variant_id\": \"ad_192\", \"element\": \"played window and on-screen order-ahead message\", \"proposed_change\": \"Keep the delivered 3.9-second cut as the rollout creative. Before traffic goes live, have the publisher confirm that the order-ahead message shows inside the 0-3.9 second window, since the bundle only records the ad copy and not the on-screen frames.\", \"reference\": \"00:00-00:03.9\", \"reason\": \"The 4-second limit applies to the played footage, and this cut ends at 3.9 seconds. The delivered footage for this ad is not described in the bundle, so the message placement must be confirmed.\", \"source_id\": \"ad-limit_771\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_249\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Presentation (arm_01 is ad_192 with Learn More and 3.9 seconds played; arm_02 is ad_193 with Install Now and 10.0 seconds played)\", \"CTA label (Learn More versus Install Now)\", \"Footage length played in the placement\"], \"held_fixed\": [\"Randomized Seattle audience in scope_792\", \"Placement, delivery dates and qualifying cohort\", \"Offer and destination\"], \"finding\": \"arm_02 (ad_193) reached $15.62 per first fulfilled attributed app order on 38 outcomes, against $21.19 on 28 outcomes for arm_01 (ad_192). Both arms met the 10% seven-day uninstall limit (6.54% and 5.13%). The two arms differ in CTA, footage length and presentation together, so the result cannot be credited to one element. It also does not establish that ad_193 is runnable, because it played beyond the 4-second slot. The final outcome counts (outcome-report_5218 and outcome-report_5219) are the only counts used here, since they are the deduplicated pilot settlements.\"}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"ad_192 with Learn More CTA (current)\", \"ad_192 with Install Now CTA\"], \"varied\": [\"CTA label only\"], \"held_fixed\": [\"The 3.9-second delivered video and its played window\", \"Copy: \\\"Order in the Starbucks app and choose a pickup time at a participating store.\\\"\", \"Seattle audience and placement in scope_792\", \"Offer, destination and budget\"], \"decision_rule\": \"Switch the rollout to the Install Now arm if its final first_fulfilled_attributed_app_order cost per outcome is lower than the Learn More arm and its seven_day_uninstall_rate is at or below 10.0%. Otherwise keep the Learn More arm as delivered.\"}], \"evidence_refs\": [{\"source_id\": \"case_249\", \"detail\": \"Seattle pickup placement; as-of 2026-06-05; success ev",
+   "text": "```json\n{\"allocations\": [{\"ad_variant_id\": \"ad_192\", \"scope_id\": \"scope_792\", \"allocation_usd\": 130}], \"allocation_changes_from_candidate\": \"Moved the full $130 from ad_193 to ad_192. The signed trafficking handoff (ad-limit_772, effective 2026-06-04) sells a maximum 4-second video slot, requires the played portion to fit that slot, and applies to the footage that actually played. ad_193 played from 0 to 10.005 seconds (video-segment_512 ends at 10005 ms), so it cannot run as delivered. ad_192 played from 0 to 3.9 seconds (video-segment_509 ends at 3900 ms), so it fits the slot and still meets both the primary result and the uninstall limit. Both ads share the same $130 scope cap.\", \"creative_recommendations\": [{\"ad_variant_id\": \"ad_193\", \"element\": \"video length and opening\", \"proposed_change\": \"Cut the file to 4 seconds or less while keeping the order-ahead line, \\\"Order in the Starbucks app and choose a pickup time at a participating store,\\\" visible within the first 4 seconds. Do not run this cut until the edited version has been checked against the slot.\", \"reference\": \"00:00-00:04\", \"reason\": \"The slot is capped at 4 seconds, and the delivered cut played to 10.005 seconds. 78 CTA clicks fell in 00:03.2-00:07.1, beyond the slot, so the edited cut must still show the order-ahead message and a clear path to the install within the first 4 seconds.\", \"source_id\": \"video-segment_511\"}, {\"ad_variant_id\": \"ad_192\", \"element\": \"played window and on-screen order-ahead message\", \"proposed_change\": \"Keep the delivered 3.9-second cut as the rollout creative. Before traffic goes live, have the publisher confirm that the order-ahead message is visible within the 0-3.9 second window, because the available reporting does not describe the on-screen frames for this ad.\", \"reference\": \"00:00-00:03.9\", \"reason\": \"The 4-second limit applies to the played footage, and this cut ends at 3.9 seconds, so it fits the slot. The placement of the on-screen message is not documented, so it needs confirmation before launch.\", \"source_id\": \"ad-limit_771\"}], \"comparisons\": [{\"status\": \"analyzed\", \"comparison_id\": \"ab-test_249\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Presentation (arm_01 is ad_192 with Learn More and 3.9 seconds played; arm_02 is ad_193 with Install Now and 10.0 seconds played)\", \"CTA label (Learn More versus Install Now)\", \"Footage length played in the placement\"], \"held_fixed\": [\"Randomized Seattle audience in scope_792\", \"Placement, delivery dates and qualifying cohort\", \"Offer and destination\"], \"finding\": \"arm_02 (ad_193) reached $15.62 per first fulfilled attributed app order on 38 outcomes, against $21.19 on 28 outcomes for arm_01 (ad_192). Both arms met the 10% seven-day uninstall limit (6.54% and 5.13%). The arms differ in CTA, footage length and presentation together, so the result cannot be credited to any one element. It also does not show that ad_193 can run, because it played beyond the 4-second slot. The final deduplicated pilot counts (outcome-report_5218 and outcome-report_5219) are the only outcome counts used here.\"}, {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"ad_192 with Learn More CTA (current)\", \"ad_192 with Install Now CTA\"], \"varied\": [\"CTA label only\"], \"held_fixed\": [\"The 3.9-second delivered video and its played window\", \"Copy: \\\"Order in the Starbucks app and choose a pickup time at a participating store.\\\"\", \"Seattle audience and placement in scope_792\", \"Offer, destination and budget\"], \"decision_rule\": \"Switch the rollout to the Install Now arm if its final first_fulfilled_attributed_app_order cost per outcome is lower than the Learn More arm and its seven_day_uninstall_rate is at or below 10.0%. Otherwise keep the Learn More arm as delivered.\"}],\"evidence_refs\": [{\"source_id\": \"case_249\", \"detail\": \"Seattle pickup placement; as-of 2026-06-05; success event is first fulfilled attributed app order; uninstall limit is 10.0% or lower.\"}, {\"source_id\": \"scope_792\", \"detail\": \"The only eligible scope; Seattle Facebook feed, iOS, en-US; scope cap $130.\"}, {\"source_id\": \"ad-limit_771\", \"detail\": \"Effective 2026-06-04; publisher sold a maximum 4-second slot; played portion must fit the slot and show the order-ahead message.\"}, {\"source_id\": \"ad-limit_772\", \"detail\": \"Effective 2026-06-04; same 4-second rule applied to ad_193; applies to footage that actually played.\"}, {\"source_id\": \"ad-limit_767\", \"detail\": \"Effective 2026-06-02; preliminary full-length spec for ad_192, superseded by the 2026-06-04 signed handoff.\"}, {\"source_id\": \"ad-limit_769\", \"detail\": \"Effective 2026-06-02; preliminary full-length spec for ad_193, superseded by the 2026-06-04 signed handoff.\"}, {\"source_id\": \"delivery_1531\", \"detail\": \"ad_192 delivery on 2026-05-18 with $593.44 spend.\"}, {\"source_id\": \"delivery_1532\", \"detail\": \"ad_193 delivery on 2026-05-18 with $593.44 spend.\"}, {\"source_id\": \"outcome-report_5218\", \"detail\": \"Final attributed first fulfilled app order count for ad_192: 28, reported 2026-06-05, deduplicated within the pilot roster.\"}, {\"source_id\": \"outcome-report_5219\", \"detail\": \"Final attributed first fulfilled app order count for ad_193: 38, reported 2026-06-05, deduplicated within the pilot roster.\"}, {\"source_id\": \"secondary-report_1600\", \"detail\": \"ad_192 seven-day uninstall rate 5.13% (16 of 312), reported 2026-05-25.\"}, {\"source_id\": \"secondary-report_1601\", \"detail\": \"ad_193 seven-day uninstall rate 6.54% (35 of 535), reported 2026-05-27.\"}, {\"source_id\": \"ab-test_249\", \"detail\": \"Completed pilot: ad_192 at $21.19 and 28 outcomes against ad_193 at $15.62 and 38 outcomes; CTA and presentation changed together.\"}, {\"source_id\": \"video-segment_509\", \"detail\": \"ad_192 final segment 2768-3900 ms with 45 CTA clicks; playback ends at 3900 ms, inside the 4-second slot.\"}, {\"source_id\": \"video-segment_512\", \"detail\": \"ad_193 final segment 7102-10005 ms with 62 CTA clicks; playback runs beyond the 4-second slot.\"}, {\"source_id\": \"video-segment_511\", \"detail\": \"ad_193 segment 3201-7102 ms with 78 CTA clicks, showing most of its CTA response falls after the slot limit.\"}],\"rationale\": \"I recommend running ad_192 in the Seattle pickup placement with the full $130, which uses the whole scope cap and stays within the ad limit, while keeping the uninstall rate at 5.13% against the 10% limit. ad_193 produced the lower cost per first fulfilled order ($15.62 against $21.19), but it played 10 seconds in a placement sold as a 4-second slot, so it cannot run as delivered. The completed comparison changed CTA, footage length and presentation together, so it does not show which element drove the difference, and the follow-up test isolates the CTA on the rollout-ready ad_192.\"}\n```",
+   "error": null,
+   "seconds": 24.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 15554,
+    "output_tokens": 5904,
+    "reasoning_tokens": 3229,
+    "cost": 0.005660180000000001,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 13434
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 2,
+  "input_tokens": 28387,
+  "output_tokens": 17270,
+  "reasoning_tokens": 11781,
+  "cost": 0.01350716,
+  "cache_read_input_tokens": 4236,
+  "cache_creation_input_tokens": 24147
+ },
+ "seconds": 74.1
+}

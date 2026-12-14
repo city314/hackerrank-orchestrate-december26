@@ -1,0 +1,158 @@
+{
+ "case_id": "case_224",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_224"
+   },
+   "result_chars": 885
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result_chars": 702
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_224"
+   },
+   "result_chars": 608
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_224"
+   },
+   "result_chars": 3555
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_224"
+   },
+   "result_chars": 1099
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result_chars": 1353
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_224"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_224"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_224"
+   },
+   "result_chars": 456
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_100"
+   },
+   "result_chars": 1657
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_174"
+   },
+   "result_chars": 1657
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "result_chars": 1657
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_98"
+   },
+   "result_chars": 1540
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_99"
+   },
+   "result_chars": 1540
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_224 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_97\", \"scope_id\": \"scope_1398\", \"allocation_usd\": 45},\n    {\"ad_variant_id\": \"ad_98\", \"scope_id\": \"scope_1399\", \"allocation_usd\": 75}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The ad_97 limit is $45 because the signed spend clearance ad-limit_522 (effective 2026-10-13) replaces the earlier provisional $60 limit ad-limit_521. The $130 limit in ad-limit_524 starts 2026-10-19 and is not in force at the cutoff, so it cannot be used. ad_99 in Colorado is not fundable because its seven-day uninstall rate is 15.0% (secondary-report_2410), which fails the 10% limit. ad_100 and ad_174 have no results, so they cannot be funded. The $10 that remains is unallocated.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_98\", \"element\": \"usage rights\", \"proposed_change\": \"Confirm a model release or usage rights for the image before paid use continues.\", \"reference\": \"image\", \"reason\": \"The image shows a real, identifiable person, and this ad is funded at $75 in Texas.\", \"source_id\": \"ad_98\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current copy, with the first-order cue at the end\", \"copy with the first-order cue in the opening line\"], \"varied\": [\"position of the first-order cue in the ad copy\"], \"held_fixed\": [\"image (media/puma/app-early-access-1829335934289583.jpg)\", \"Install Now CTA\", \"Colorado scope (scope_1398), Instagram feed, iOS, en-US, 18-24\", \"audience definition\", \"budget and ad limit in force\"], \"decision_rule\": \"Move the first-order cue earlier only if the earlier-cue arm shows a lower seven-day uninstall rate than the current arm, with cost per fulfilled first app order at or below the current arm's, and its seven-day uninstall rate stays at or below 10%. Otherwise keep the current copy.\", \"fits_deadline\": false, \"timing_basis\": \"Day zero is 2026-10-14, the as-of date. The seven-day uninstall window cannot close before 2026-10-21. In this case, the seven-day uninstall reports arrived 7 to 9 days after the 2026-10-03 delivery date, which puts the earliest comparable reading around 2026-10-21 or later, after the 2026-10-18 decision deadline.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_224\", \"detail\": \"Question: $130 budget, cost per fulfilled first app order from a new install, seven-day uninstall rate at or below 10%, decision deadline 2026-10-18, as-of 2026-10-14.\"},\n    {\"source_id\": \"scope_1398\", \"detail\": \"Colorado, eligible, no scope-level cap; ad_97 is fundable here.\"},\n    {\"source_id\": \"scope_1399\", \"detail\": \"Texas, eligible, scope cap $110; ad_98 is fundable here at $75.\"},\n    {\"source_id\": \"outcome-report_5030\", \"detail\": \"ad_97 Colorado: 160 fulfilled first app orders from new installs, reported 2026-10-07.\"},\n    {\"source_id\": \"outcome-report_5032\", \"detail\": \"ad_98 Texas: 104 fulfilled first app orders from new installs, reported 2026-10-07.\"},\n    {\"source_id\": \"secondary-report_2408\", \"detail\": \"ad_97 Colorado: seven-day uninstall rate 24 of 312 installs, reported 2026-10-12, meets the 10% limit.\"},\n    {\"source_id\": \"secondary-report_2409\", \"detail\": \"ad_98 Texas: seven-day uninstall rate 35 of 518 installs, reported 2026-10-10, meets the 10% limit.\"},\n    {\"source_id\": \"secondary-report_2410\", \"detail\": \"ad_99 Colorado: seven-day uninstall rate 48 of 320 installs, reported 2026-10-11, fails the 10% limit, so ad_99 is not funded.\"},\n    {\"source_id\": \"ad-limit_521\", \"detail\": \"ad_97 Colorado: earlier provisional limit of $60, effective 2026-10-07, replaced by ad-limit_522.\"},\n    {\"source_id\": \"ad-limit_522\", \"detail\": \"ad_97 Colorado: current signed spend clearance of $45, effective 2026-10-13, in force at the cutoff.\"},\n    {\"source_id\": \"ad-limit_523\", \"detail\": \"ad_98 Texas: current signed spend clearance of $75, effective 2026-10-13, in force at the cutoff.\"},\n    {\"source_id\": \"ad-limit_524\", \"detail\": \"ad_97 Colorado: $130 limit effective 2026-10-19, not in force at the cutoff, so not used.\"},\n    {\"source_id\": \"delivery_2397\", \"detail\": \"ad_97 Colorado: delivered 2026-10-03, $880.64 spend in the reporting window.\"},\n    {\"source_id\": \"delivery_2398\", \"detail\": \"ad_98 Texas: delivered 2026-10-03, $880.64 spend in the reporting window.\"},\n    {\"source_id\": \"ad_174\", \"detail\": \"Client copy that places the first-order cue in the second sentence. It has no results, so it is not funded.\"},\n    {\"source_id\": \"ad_97\", \"detail\": \"Client copy: the first-order cue ('before placing your first order') appears at the end of the copy, which is the baseline for the proposed test.\"}\n  ],\n  \"rationale\": \"Keep the current rollout: $45 for the Colorado ad and $75 for the Texas ad, which are the two ads whose fulfilled first-order results are confirmed and whose seven-day uninstall rates meet the 10% limit, leaving $10 unallocated because no other ad qualifies. The proposed cue-placement test should not change today's spend, since its seven-day uninstall result cannot arrive before the 2026-10-18 deadline. Please confirm the $130 budget, because the campaign brief lists a total of $740.\"\n}\n```",
+   "error": null,
+   "seconds": 32.0,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 9814,
+    "output_tokens": 6937,
+    "reasoning_tokens": 4837,
+    "cost": 0.00502868,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 7694
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9814,
+  "output_tokens": 6937,
+  "reasoning_tokens": 4837,
+  "cost": 0.00502868,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 7694
+ },
+ "seconds": 32.0
+}

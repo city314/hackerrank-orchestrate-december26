@@ -1,0 +1,192 @@
+{
+ "case_id": "case_305",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_305"
+   },
+   "result_chars": 1072
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result_chars": 664
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_305"
+   },
+   "result_chars": 617
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_305"
+   },
+   "result_chars": 3656
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_305"
+   },
+   "result_chars": 2136
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result_chars": 2567
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_305"
+   },
+   "result_chars": 2278
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_305"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_305"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_02"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_03"
+   },
+   "result_chars": 1974
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_04"
+   },
+   "result_chars": 1675
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_05"
+   },
+   "result_chars": 1422
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_143"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_144"
+   },
+   "result_chars": 1538
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_212"
+   },
+   "result_chars": 1422
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_213"
+   },
+   "result_chars": 1538
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_305 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_213\", \"scope_id\": \"scope_1229\", \"allocation_usd\": 120}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_213\", \"element\": \"on-image headline\", \"proposed_change\": \"Test one alternative anchoring safety headline in the same position, for example \\\"Anchor your dresser to keep homes safer\\\", while keeping the image, model-check caption and CTA unchanged. Any new headline needs written sign-off under the trafficking handoff before it goes live.\", \"reference\": \"Headline at 19% from the top: \\\"Anchoring furniture keeps homes safer\\\"\", \"reason\": \"The approved slot requires a written anchoring safety headline and a model-check caption, so a headline-only change is the one edit that stays inside the clearance. The current headline is the only on-image text in the rollout-ready creative.\", \"source_id\": \"ad-limit_891\"},\n    {\"ad_variant_id\": \"ad_212\", \"element\": \"served image and on-image text\", \"proposed_change\": \"Do not run ad_212 in this slot. If it is revised, use an image that carries the written anchoring safety headline and the model-check caption, and confirm the served file is not the preview master.\", \"reference\": \"Served image has no visible text; file name contains \\\"preview\\\"\", \"reason\": \"The trafficking handoff requires a written anchoring safety headline and says to check the media as served. The served image for ad_212 has no written headline and matches the preview-reference file.\", \"source_id\": \"ad-limit_892\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"analyzed\", \"comparison_id\": \"ab-test_305\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Presentation: arm_01 used the free-kit-family-context image with the on-image headline \\\"Anchoring furniture keeps homes safer\\\" (ad_213, delivery_2166). arm_02 used the four-drawer chest image with no on-image text (ad_212, delivery_2167).\"], \"held_fixed\": [\"Copy \\\"Check your dresser model before you request IKEA’s free wall-anchoring kit.\\\"\", \"CTA \\\"Learn More\\\"\", \"Eligible randomized audience in scope_1229\", \"Placement, delivery dates, offer and destination\", \"Qualifying cohort\"], \"finding\": \"arm_01 (ad_213) reached $14.07 per confirmed eligible kit request on 49 final outcomes, against $19.15 on 36 for arm_02 (ad_212). Both arms met the 12.0% secondary limit, with arm_01 at 8.82% (42 of 476) and arm_02 at 9.8% (35 of 357). Because the copy and CTA were identical, the lift belongs to the image with its on-image headline as a whole, and the test does not separate the photo from the headline. This supports funding ad_213 and not ad_212.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_305\", \"detail\": \"Question: place the single approved wall-anchoring creative in New York within the trafficking clearance, with a cost-per-confirmed-kit-request objective and the 12.0% rejection-rate limit.\"},\n    {\"source_id\": \"campaign_01\", \"detail\": \"Qualifying outcome is a confirmed, eligible kit request counted once. Primary metric is cost per that outcome.\"},\n    {\"source_id\": \"scope_1229\", \"detail\": \"New York City, Google Ads mobile iOS, ages 45-54, eligible, scope cap $120.\"},\n    {\"source_id\": \"scope_1230\", \"detail\": \"Chicago, eligible 0. Its ad_02 pair is not fundable, so it is excluded despite its low reported cost per outcome.\"},\n    {\"source_id\": \"outcome-report_5258\", \"detail\": \"Final attributed count of 49 confirmed eligible kit requests for ad_213, reported 2026-01-29 after deduplication.\"},\n    {\"source_id\": \"outcome-report_5259\", \"detail\": \"Final attributed count of 36 confirmed eligible kit requests for ad_212, reported 2026-01-29 after deduplication.\"},\n    {\"source_id\": \"outcome-report_4550\", \"detail\": \"Preliminary count of 119 for the same event, reported 2026-01-17. Not used because it is superseded by the deduplicated final count.\"},\n    {\"source_id\": \"outcome-report_4552\", \"detail\": \"Preliminary count of 119 for the same event, reported 2026-01-17. Not used because it is superseded by the deduplicated final count.\"},\n    {\"source_id\": \"secondary-report_2206\", \"detail\": \"ad_213 rejection rate 8.82% (42 of 476) over a 3-day window, reported 2026-01-19. Meets the 12.0% limit.\"},\n    {\"source_id\": \"secondary-report_2207\", \"detail\": \"ad_212 rejection rate 9.8% (35 of 357) over a 3-day window, reported 2026-01-20. Meets the 12.0% limit.\"},\n    {\"source_id\": \"delivery_2166\", \"detail\": \"ad_213 delivery on 2026-01-02, $689.43 spend, 61,055 impressions.\"},\n    {\"source_id\": \"delivery_2167\", \"detail\": \"ad_212 delivery on 2026-01-02, $689.43 spend, 57,679 impressions.\"},\n    {\"source_id\": \"ad_213\", \"detail\": \"Copy \\\"Check your dresser model before you request IKEA’s free wall-anchoring kit.\\\"; CTA \\\"Learn More\\\"; image shows a woman with a cordless drill, a toddler and an unanchored dresser, with no tipped or tilted dresser visible.\"},\n    {\"source_id\": \"ad_212\", \"detail\": \"Same copy and CTA as ad_213, but the served image is the four-drawer chest with no visible text and a file name containing \\\"preview\\\".\"},\n    {\"source_id\": \"ad-limit_891\", \"detail\": \"Signed trafficking handoff effective 2026-01-28 for ad_213. Requires the written anchoring safety headline and model-check caption, and bars the demonstration-only tilt visual. Max spend $120.\"},\n    {\"source_id\": \"ad-limit_892\", \"detail\": \"Signed trafficking handoff effective 2026-01-28 for ad_212. Same requirements. Checks the media as served, which rules out ad_212's preview-reference image in this slot.\"},\n    {\"source_id\": \"ad-limit_887\", \"detail\": \"Preliminary slot spec from 2026-01-26 for ad_213, superseded by the signed handoff in ad-limit_891. Max spend $120.\"},\n    {\"source_id\": \"ab-test_305\", \"detail\": \"Completed randomized comparison in scope_1229. arm_01 ad_213 at $14.07 with 8.82% rejection; arm_02 ad_212 at $19.15 with 9.8% rejection.\"}\n  ],\n  \"rationale\": \"The full $120 goes to ad_213 in New York City because it has the lower confirmed cost per eligible kit request ($14.07 on 49 final outcomes) and meets the 12.0% rejection limit at 8.82%. Its copy, \\\"Check your dresser model before you request IKEA’s free wall-anchoring kit.\\\", and on-image headline \\\"Anchoring furniture keeps homes safer\\\" satisfy the signed trafficking handoff, which ad_212 does not because its served image carries no written headline. The one follow-up worth testing is a headline-only wording change that keeps an anchoring safety headline, with the caption, image, CTA and audience held fixed.\"\n}\n```",
+   "error": null,
+   "seconds": 40.8,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 13770,
+    "output_tokens": 8870,
+    "reasoning_tokens": 6325,
+    "cost": 0.00678638,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 11650
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_01: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13770,
+  "output_tokens": 8870,
+  "reasoning_tokens": 6325,
+  "cost": 0.00678638,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 11650
+ },
+ "seconds": 40.8
+}

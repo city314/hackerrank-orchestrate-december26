@@ -1,0 +1,158 @@
+{
+ "case_id": "case_149",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_149"
+   },
+   "result_chars": 729
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result_chars": 698
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_149"
+   },
+   "result_chars": 293
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_149"
+   },
+   "result_chars": 2705
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_149"
+   },
+   "result_chars": 273
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result_chars": 1473
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_149"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_149"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_149"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result_chars": 1200
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_132"
+   },
+   "result_chars": 1640
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_133"
+   },
+   "result_chars": 1200
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_134"
+   },
+   "result_chars": 1640
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_184"
+   },
+   "result_chars": 1200
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_149 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_131\", \"scope_id\": \"scope_393\", \"allocation_usd\": 120}],\n  \"allocation_changes_from_candidate\": \"none. The allocation follows the funding order: ad_131 has the lower confirmed cost per verified first campaign published ($5.82 versus $11.05 for ad_132), no ad-level limit, and 19 confirmed outcomes, which clears the 8-outcome minimum. ad_132 is capped at $60 by ad-limit_86, and the budget is already used by ad_131.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_131\", \"element\": \"on-image headline\", \"proposed_change\": \"Confirm that the headline 'Cut the bull$pend.' is approved wording before the funded ad goes live, since the ad copy does not mention it.\", \"reference\": \"Headline 'Cut the bull$pend.' at 46% vertical position\", \"reason\": \"The headline is the only message about spending waste, and its claim may need review. The funding decision does not change.\", \"source_id\": \"ad_131\"}\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_149\", \"detail\": \"Decision on the last $120 is due 2026-08-28; evidence cutoff is 2026-08-25; secondary limit is first_sandbox_publish_failure_rate <= 10%.\"},\n    {\"source_id\": \"scope_393\", \"detail\": \"Eligible Texas scope for agency buyers with a first Campaign Manager draft; scope cap $120.\"},\n    {\"source_id\": \"outcome-report_1857\", \"detail\": \"Final unique qualifying outcomes after reconciliation for ad_131: 19 verified first sandbox campaigns published, reported 2026-08-24.\"},\n    {\"source_id\": \"outcome-report_1856\", \"detail\": \"Earlier ad_131 outcome report reported 2026-08-22, settling 2026-08-24 and superseded by the final count of 19 in outcome-report_1857.\"},\n    {\"source_id\": \"outcome-report_1855\", \"detail\": \"ad_132 verified first sandbox campaigns published: 10, reported 2026-08-18.\"},\n    {\"source_id\": \"secondary-report_981\", \"detail\": \"ad_131 first sandbox publish failure rate: 11 of 151 drafts, 7.28%, within the 10% limit.\"},\n    {\"source_id\": \"secondary-report_982\", \"detail\": \"ad_132 first sandbox publish failure rate: 7 of 86 drafts, 8.14%, within the 10% limit.\"},\n    {\"source_id\": \"ad-limit_86\", \"detail\": \"ad_132 in scope_393 capped at $60 from 2026-08-24, in force at cutoff.\"},\n    {\"source_id\": \"delivery_912\", \"detail\": \"ad_131 delivered 2026-08-14 with $110.51 spend and 6,752 impressions.\"},\n    {\"source_id\": \"delivery_913\", \"detail\": \"ad_132 delivered 2026-08-14 with $110.51 spend and 9,554 impressions.\"},\n    {\"source_id\": \"ad_131\", \"detail\": \"Client ad copy: 'New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.' CTA: Learn More.\"}\n  ],\n  \"rationale\": \"Committing the full $120 today to ad_131 in the Texas agency-buyer scope gives the lowest confirmed cost per verified first sandbox campaign published at $5.82, with 19 final outcomes and a 7.28% publish failure rate within the 10% limit. ad_131 has no ad-level cap, so it can use the entire remaining budget, while ad_132 is limited to $60 and is the less efficient option at $11.05 per outcome. The plan commits all $120 without leaving any budget unallocated.\"\n}\n```",
+   "error": null,
+   "seconds": 18.1,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 8540,
+    "output_tokens": 3498,
+    "reasoning_tokens": 2199,
+    "cost": 0.0034568,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 8538
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8540,
+  "output_tokens": 3498,
+  "reasoning_tokens": 2199,
+  "cost": 0.0034568,
+  "cache_read_input_tokens": 0,
+  "cache_creation_input_tokens": 8538
+ },
+ "seconds": 18.1
+}

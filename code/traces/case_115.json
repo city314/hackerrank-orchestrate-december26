@@ -1,0 +1,174 @@
+{
+ "case_id": "case_115",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_115"
+   },
+   "result_chars": 631
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 924
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_115"
+   },
+   "result_chars": 623
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_115"
+   },
+   "result_chars": 2333
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_115"
+   },
+   "result_chars": 1220
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 2156
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_115"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_115"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result_chars": 3082
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_115"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_06"
+   },
+   "result_chars": 1358
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_07"
+   },
+   "result_chars": 1398
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_08"
+   },
+   "result_chars": 1358
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_09"
+   },
+   "result_chars": 2063
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_10"
+   },
+   "result_chars": 1535
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_11"
+   },
+   "result_chars": 1325
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_145"
+   },
+   "result_chars": 2063
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_115 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_09\", \"scope_id\": \"scope_704\", \"allocation_usd\": 125.0}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [{\"ad_variant_id\": \"ad_09\", \"element\": \"headline claim and legal copy\", \"proposed_change\": \"Before the spend goes live, confirm that the 'most accurate heart rate sensing in a wearable' claim is substantiated by the cited Apple study, or replace it with a Target-owned line that matches the Target Circle Card offer in the ad copy. Also make the legal text larger or move it up so it is readable on mobile.\", \"reference\": \"headline at 19% from top; legal text at 71% from top; URL at 73.5% from top\", \"reason\": \"The headline is a superlative claim that rests on an Apple-conducted study, and the visible URL points to apple.com rather than Target. The legal text is small and sits at the bottom edge, where it is hard to read on mobile screens.\", \"source_id\": \"ad_09\"}],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_115\", \"detail\": \"Evidence cutoff 2026-12-17, decision deadline 2026-12-20, budget USD 125, primary result net fulfilled featured Apple units, secondary limit late fulfillment at or below 6.0%.\"},\n    {\"source_id\": \"scope_704\", \"detail\": \"Twin Cities Instagram feed, eligible, no scope-level spend cap.\"},\n    {\"source_id\": \"scope_705\", \"detail\": \"Chicago Instagram feed, eligible, no scope-level spend cap; funding limited by ad-limit_157.\"},\n    {\"source_id\": \"ad-limit_155\", \"detail\": \"USD 125 limit on ad_09 in scope_704, effective 2026-12-16, in force at cutoff; local availability, cannot be transferred.\"},\n    {\"source_id\": \"ad-limit_154\", \"detail\": \"Earlier provisional USD 125 limit on ad_09 in scope_704, effective 2026-12-11, in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_156\", \"detail\": \"USD 125 limit on ad_09 in scope_704, effective 2026-12-21, not in force at cutoff and after the decision deadline.\"},\n    {\"source_id\": \"ad-limit_157\", \"detail\": \"USD 62 approved local backup capacity on ad_11 in scope_705, effective 2026-12-16, in force at cutoff.\"},\n    {\"source_id\": \"delivery_1391\", \"detail\": \"ad_09 in scope_704 delivered 2026-12-04 with USD 801.44 spend and 47,949 impressions.\"},\n    {\"source_id\": \"outcome-report_2930\", \"detail\": \"ad_09 in scope_704: 128 net fulfilled featured Apple units, reported 2026-12-09.\"},\n    {\"source_id\": \"outcome-report_2929\", \"detail\": \"ad_09 in scope_704: 408 featured units ordered, reported 2026-12-05.\"},\n    {\"source_id\": \"secondary-report_1460\", \"detail\": \"ad_09 in scope_704: late fulfillment 8 of 408 (1.96%) over a 3-day window, reported 2026-12-08, within the 6.0% limit.\"},\n    {\"source_id\": \"delivery_1392\", \"detail\": \"ad_11 in scope_705 delivered 2026-12-04 with USD 801.44 spend and 72,870 impressions.\"},\n    {\"source_id\": \"outcome-report_2932\", \"detail\": \"ad_11 in scope_705: 80 net fulfilled featured Apple units, reported 2026-12-09.\"},\n    {\"source_id\": \"secondary-report_1461\", \"detail\": \"ad_11 in scope_705: late fulfillment 14 of 553 (2.53%) over a 3-day window, reported 2026-12-08, within the 6.0% limit.\"},\n    {\"source_id\": \"ad_09\", \"detail\": \"Client Apple Watch Series 12 ad with 'save 5% with Target Circle Card' copy and a superlative heart-rate claim in the creative.\"},\n    {\"source_id\": \"ad_145\", \"detail\": \"Client holiday-pickup Apple Watch ad with no delivery or outcome reports yet, so it cannot be funded.\"}\n  ],\n  \"rationale\": \"We recommend putting the full USD 125 into the Apple Watch Series 12 ad in the Twin Cities scope, which has 128 confirmed net fulfilled featured units against 80 for the Chicago ad at the same delivery spend, and a late fulfillment rate of 1.96% against the 6% limit. The USD 125 sits within the ad limit in force at the 16 December cutoff, and the next release of 21 December falls after the 20 December deadline, so it cannot be counted here. The Chicago ad's USD 62 backup capacity cannot be funded from this budget, and the holiday-pickup Apple Watch ad has no results yet, so it is not eligible for funding.\"\n}\n```",
+   "error": null,
+   "seconds": 30.8,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12280,
+    "output_tokens": 6562,
+    "reasoning_tokens": 4876,
+    "cost": 0.0053343800000000005,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10160
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12280,
+  "output_tokens": 6562,
+  "reasoning_tokens": 4876,
+  "cost": 0.0053343800000000005,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 10160
+ },
+ "seconds": 30.9
+}

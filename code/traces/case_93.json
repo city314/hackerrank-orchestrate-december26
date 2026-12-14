@@ -1,0 +1,199 @@
+{
+ "case_id": "case_93",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_93"
+   },
+   "result_chars": 1050
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result_chars": 721
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_93"
+   },
+   "result_chars": 621
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_93"
+   },
+   "result_chars": 3668
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_93"
+   },
+   "result_chars": 2046
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result_chars": 2085
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_93"
+   },
+   "result_chars": 2257
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_93"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_93"
+   },
+   "result_chars": 368
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_154"
+   },
+   "result_chars": 1308
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_155"
+   },
+   "result_chars": 1308
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_214"
+   },
+   "result_chars": 1308
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_215"
+   },
+   "result_chars": 1169
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_37"
+   },
+   "result_chars": 1308
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_38"
+   },
+   "result_chars": 1169
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_39"
+   },
+   "result_chars": 1308
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_40"
+   },
+   "result_chars": 1169
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_93 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_214\", \"scope_id\": \"scope_1108\", \"allocation_usd\": 155}],\n  \"allocation_changes_from_candidate\": \"Replaced ad_215 with ad_214. The signed trafficking handoff in ad-limit_904 (effective 2026-11-05, in force at cutoff) says a silver-device front-and-back render is not approved for this reservation, and ad_215 runs that silver asset. ad-limit_903 names the dark device hero as the cleared version, and ad_214 uses that asset with its caption and CTA. ad_214 is fundable at its confirmed primary of $9.51 and secondary of 4.76%, and it fills the $155 scope cap, ad limit, and budget.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_215\", \"element\": \"hero image\", \"proposed_change\": \"Stop serving the silver front-and-back render in this California trade-in placement. Use only the approved dark device hero.\", \"reference\": \"Silver finish, back and front views, Pro-style triple-lens camera (media/apple/iphone-trade-in-1446205074020714.jpg)\", \"reason\": \"The signed handoff in ad-limit_904 says a silver-device front-and-back render is not approved for this reservation, so the ad cannot run here even though it had the lower final cost per outcome.\", \"source_id\": \"ad-limit_904\"},\n    {\"ad_variant_id\": \"ad_214\", \"element\": \"hero image\", \"proposed_change\": \"Keep the black titanium dark device hero as the approved creative for go-live, with the caption 'Check your current phone model and condition for an eligible trade-in estimate.' and the 'Check trade-in value' CTA unchanged.\", \"reference\": \"Black titanium device, back with triple-lens module and Apple logo on the left, front with curved-light wallpaper on the right, plain white background\", \"reason\": \"This is the cleared dark device hero under ad-limit_903, and it met the 8% invalid-estimate limit in the completed comparison. Before wider use, the front wallpaper and Apple logo should go through image-rights and brand-usage review, since the image shows no model-specific claims.\", \"source_id\": \"ab-test_93\"},\n    {\"ad_variant_id\": \"ad_214\", \"element\": \"hero framing (follow-up test variant)\", \"proposed_change\": \"Build a dark device hero that shows only the front display, with the same plain white background and no people, and get it cleared under the display inventory handoff before serving.\", \"reference\": \"Front display with Dynamic Island cutout and wallpaper; no back view\", \"reason\": \"This isolates whether the front-and-back framing of the approved dark hero is what drives cost per outcome, while keeping the approved copy, CTA, audience and placement fixed.\", \"source_id\": \"ad-limit_903\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"analyzed\", \"comparison_id\": \"ab-test_93\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Hero image: black titanium dark device (arm_01, ad_214, media/apple/android-trade-in-1059952120380116.jpg) vs silver device front-and-back render (arm_02, ad_215, media/apple/iphone-trade-in-1446205074020714.jpg)\"], \"held_fixed\": [\"Caption 'Check your current phone model and condition for an eligible trade-in estimate.'\", \"CTA 'Check trade-in value'\", \"Audience, placement, delivery dates and qualifying cohort (scope_1108)\", \"Offer and destination\"], \"finding\": \"The silver arm delivered 100 final qualifying outcomes at $7.04 per outcome with a 5.97% invalid-estimate rate (32 of 536). The dark arm delivered 74 at $9.51 with 4.76% (24 of 504). Both met the 8% limit. The silver render is now blocked by ad-limit_903 and ad-limit_904, so the dark arm is the only rollout-ready option. The 104-per-arm counts reported on 2026-10-19 were superseded by the final attributed counts on 2026-11-06.\"},\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"current dark device hero (ad_214 asset, full front-and-back view)\", \"dark device hero, front-only crop\"], \"varied\": [\"Hero framing: front-and-back view vs front display only\"], \"held_fixed\": [\"Black titanium dark device colour\", \"Caption 'Check your current phone model and condition for an eligible trade-in estimate.'\", \"CTA 'Check trade-in value'\", \"Audience, placement, offer and destination\", \"Scope_1108 and the $155 budget\"], \"decision_rule\": \"Switch to the front-only crop only if its cost per qualifying outcome is below the current dark hero's final $9.51 and its invalid_estimate_rate is at or below 8.0%. Otherwise keep the current dark hero.\"},\n    \n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_93\", \"detail\": \"Question: go-live decision on the California trade-in placement, cost per first completed eligible trade-in estimate, invalid-estimate rate at or below 8%, cutoff 2026-11-06, budget $155.\"},\n    {\"source_id\": \"scope_1108\", \"detail\": \"California, Facebook feed, eligible, max spend $155.\"},\n    {\"source_id\": \"scope_1109\", \"detail\": \"New York, not eligible, so ad_40 (cost per outcome $5.50) cannot be funded.\"},\n    {\"source_id\": \"ad-limit_903\", \"detail\": \"In force 2026-11-05 for ad_214: dark device hero is the cleared version for this display inventory; approved package is the delivered ad, asset, caption and CTA.\"},\n    {\"source_id\": \"ad-limit_904\", \"detail\": \"In force 2026-11-05 for ad_215: silver-device front-and-back render is not approved for this reservation.\"},\n    {\"source_id\": \"ad-limit_899\", \"detail\": \"Superseded 2026-11-03 light silver spec for ad_214, replaced by the signed handoff in ad-limit_903.\"},\n    {\"source_id\": \"ad-limit_901\", \"detail\": \"Superseded 2026-11-03 light silver spec for ad_215, replaced by the signed handoff in ad-limit_904.\"},\n    {\"source_id\": \"delivery_1998\", \"detail\": \"ad_214 (dark hero) delivery on 2026-10-16, spend $703.52, 42,016 impressions.\"},\n    {\"source_id\": \"delivery_1999\", \"detail\": \"ad_215 (silver render) delivery on 2026-10-16, spend $703.52, 55,334 impressions.\"},\n    {\"source_id\": \"outcome-report_5262\", \"detail\": \"Final attributed count for ad_214 on 2026-11-06: 74 first completed eligible trade-in estimates.\"},\n    {\"source_id\": \"outcome-report_5263\", \"detail\": \"Final attributed count for ad_215 on 2026-11-06: 100 first completed eligible trade-in estimates.\"},\n    {\"source_id\": \"secondary-report_2062\", \"detail\": \"ad_214 invalid-estimate rate 4.76% (24 of 504), 3-day window, reported 2026-10-19.\"},\n    {\"source_id\": \"secondary-report_2063\", \"detail\": \"ad_215 invalid-estimate rate 5.97% (32 of 536), 3-day window, reported 2026-10-20.\"},\n    {\"source_id\": \"ab-test_93\", \"detail\": \"Completed hero-image comparison in scope_1108; arms differ only in the hero asset, with identical caption and CTA, and both arms met the 8% limit.\"}\n  ],\n  \"rationale\": \"Fund ad_214 with the full $155 because it is the only in-force approved ad in the eligible California scope with a confirmed primary result and an invalid-estimate rate under 8%, and the $155 scope cap, ad limit and budget all match. The silver render in ad_215 produced the lower cost per outcome ($7.04 versus $9.51), but the signed handoff does not clear that silver front-and-back image for this reservation. The follow-up test isolates the framing of the approved dark hero, and it should be read after the current go-live decision.\"\n}\n```",
+   "error": null,
+   "seconds": 39.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 11942,
+    "output_tokens": 8627,
+    "reasoning_tokens": 5869,
+    "cost": 0.006299279999999999,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 9822
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "message": "Write the campaign plan for case_93 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_214\", \"scope_id\": \"scope_1108\", \"allocation_usd\": 155}],\n  \"allocation_changes_from_candidate\": \"Replaced ad_215 with ad_214. The ad_215 silver front-and-back render is not approved for this reservation under ad-limit_904 (signed 2026-11-05, in force at cutoff), which states that the dark device hero is the version cleared under this display inventory. ad-limit_903 (same date, in force) clears ad_214's dark device hero for the same placement at a $155 cap, and ad-limit_901 and ad-limit_899 are superseded by these handoffs. The full $155 therefore goes to ad_214 in scope_1108, which is the only eligible pair with a confirmed primary result and a secondary result within the limit that matches the cleared creative.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_214\", \"element\": \"device hero image\", \"proposed_change\": \"Serve the black titanium device render as the ad_214 image, and confirm the file served for ad_214 matches it before go-live.\", \"reference\": \"Image: black titanium iPhone shown in two views, back with triple-lens camera module and Apple logo on the left, front with curved white light wallpaper on the right.\", \"reason\": \"The signed handoff clears the dark device hero for this display inventory, and this image matches that requirement. The reservation requires the media as served to be checked.\", \"source_id\": \"ad-limit_903\"},\n    {\"ad_variant_id\": \"ad_215\", \"element\": \"device hero image\", \"proposed_change\": \"Do not serve the silver front-and-back render in this reservation. Keep it as a production reference only.\", \"reference\": \"Image: silver iPhone in two views, back with triple-lens camera module and Apple logo, front with display and white wallpaper.\", \"reason\": \"The silver front-and-back render is not approved for this reservation, even though its test arm produced the lower cost per outcome.\", \"source_id\": \"ad-limit_904\"},\n    {\"ad_variant_id\": \"ad_214\", \"element\": \"front-screen wallpaper and back-panel Apple logo\", \"proposed_change\": \"Confirm usage rights for the curved white light wallpaper and the Apple logo before rollout.\", \"reference\": \"Front screen: curved white light streaks. Back panel: Apple logo on the left.\", \"reason\": \"These visible brand and wallpaper elements may need image-rights or brand-use review before the creative runs.\", \"source_id\": \"ad_214\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"analyzed\", \"comparison_id\": \"ab-test_93\", \"arms\": [\"arm_01\", \"arm_02\"], \"varied\": [\"Device hero image: black titanium iPhone render (arm_01, ad_214) versus silver iPhone render (arm_02, ad_215)\"], \"held_fixed\": [\"Ad copy: 'Check your current phone model and condition for an eligible trade-in estimate.'\", \"CTA: 'Check trade-in value'\", \"Scope_1108 audience, placement, delivery dates and qualifying cohort\", \"Offer and destination\", \"Spend of $703.52 per arm\"], \"finding\": \"The silver arm (arm_02, delivery_1999) reached 100 confirmed first completed eligible trade-in estimates at $7.04 each, with a 5.97% invalid estimate rate (32 of 536). The dark arm (arm_01, delivery_1998) reached 74 at $9.51 each, with a 4.76% invalid estimate rate (24 of 504). Both arms met the 8% limit. Copy and CTA were identical, so the image is the only element that changed. The silver arm was more efficient, but its image is not cleared for this reservation, so the dark arm is the one that can be funded. The 104-per-arm counts reported on 2026-10-19 were preliminary and are superseded by the final 2026-11-06 reports.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_93\", \"detail\": \"Campaign_08 in California; success event is the first completed eligible trade-in estimate; secondary invalid_estimate_rate must be at or below 8.0%; budget $155; as of 2026-11-06; decision deadline 2026-11-10.\"},\n    {\"source_id\": \"scope_1108\", \"detail\": \"Eligible California Facebook feed scope with a $155 scope cap.\"},\n    {\"source_id\": \"scope_1109\", \"detail\": \"New York scope is not eligible for funding; ad_40 there is not fundable.\"},\n    {\"source_id\": \"ad-limit_903\", \"detail\": \"Signed 2026-11-05 handoff, in force: the dark device hero is cleared for ad_214 under this display inventory, with a $155 cap.\"},\n    {\"source_id\": \"ad-limit_904\", \"detail\": \"Signed 2026-11-05 handoff, in force: the silver front-and-back render is not approved for this reservation, so ad_215 cannot run.\"},\n    {\"source_id\": \"ad-limit_901\", \"detail\": \"Preliminary 2026-11-03 slot spec for ad_215, superseded by the 2026-11-05 handoff.\"},\n    {\"source_id\": \"ad-limit_899\", \"detail\": \"Preliminary 2026-11-03 slot spec for ad_214, superseded by the 2026-11-05 handoff.\"},\n    {\"source_id\": \"outcome-report_5262\", \"detail\": \"Final 2026-11-06 report: 74 first completed eligible trade-in estimates for ad_214 (the final measurement definition matches the success event).\"},\n    {\"source_id\": \"outcome-report_5263\", \"detail\": \"Final 2026-11-06 report: 100 first completed eligible trade-in estimates for ad_215.\"},\n    {\"source_id\": \"outcome-report_4198\", \"detail\": \"Preliminary 2026-10-19 report of 104 for ad_214, superseded by the final report.\"},\n    {\"source_id\": \"secondary-report_2062\", \"detail\": \"ad_214 invalid estimate rate of 4.76% (24 of 504) over a 3-day window, reported 2026-10-19.\"},\n    {\"source_id\": \"secondary-report_2063\", \"detail\": \"ad_215 invalid estimate rate of 5.97% (32 of 536) over a 3-day window, reported 2026-10-20.\"},\n    {\"source_id\": \"delivery_1998\", \"detail\": \"ad_214 delivery starting 2026-10-16 with $703.52 spend, used in ab-test_93 arm_01.\"},\n    {\"source_id\": \"delivery_1999\", \"detail\": \"ad_215 delivery starting 2026-10-16 with $703.52 spend, used in ab-test_93 arm_02.\"},\n    {\"source_id\": \"ab-test_93\", \"detail\": \"Completed test of the dark versus silver device hero, with copy and CTA held fixed; the silver arm had the lower cost per outcome, and both arms met the secondary limit.\"},\n    {\"source_id\": \"ad_214\", \"detail\": \"Copy 'Check your current phone model and condition for an eligible trade-in estimate.' with CTA 'Check trade-in value' and the black titanium device render.\"},\n    {\"source_id\": \"ad_154\", \"detail\": \"Android-specific copy line 'Check whether your Android model qualifies before starting an estimate.', used as the proposed follow-up copy arm.\"}\n  ],\n  \"rationale\": \"Ad_214 with the black titanium device hero is the only eligible California pair that matches the signed trade-in display clearance, so the full $155 goes there and it can go live now. Its final pilot count was 74 confirmed first completed estimates at $9.51 each, with a 4.76% invalid estimate rate, well within the 8% limit. The silver render in ad_215 produced the lower cost per outcome but is not approved for this reservation, and a copy test would only report after the 2026-11-10 deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 51.8,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 11942,
+    "output_tokens": 11715,
+    "reasoning_tokens": 9088,
+    "cost": 0.00610554,
+    "cache_read_input_tokens": 11264,
+    "cache_creation_input_tokens": 676
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 2,
+  "input_tokens": 23884,
+  "output_tokens": 20342,
+  "reasoning_tokens": 14957,
+  "cost": 0.012404819999999999,
+  "cache_read_input_tokens": 13382,
+  "cache_creation_input_tokens": 10498
+ },
+ "seconds": 91.2
+}

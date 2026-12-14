@@ -1,0 +1,158 @@
+{
+ "case_id": "case_451",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_451"
+   },
+   "result_chars": 738
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 830
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_451"
+   },
+   "result_chars": 614
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_451"
+   },
+   "result_chars": 2941
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_451"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 1652
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_451"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_451"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_451"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_159"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result_chars": 4993
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_52"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_53"
+   },
+   "result_chars": 4993
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_451 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_50\", \"scope_id\": \"scope_1294\", \"allocation_usd\": 125.0}],\n  \"allocation_changes_from_candidate\": \"none. ad_51 is also fundable in scope_1294 with the same confirmed net value and 88 retained orders, but its Country Home video and copy do not meet the placement requirement for Cozy Cottage unboxing or gift-focused copy, so it stays unfunded. ad_50 is the only fundable ad that shows Cozy Cottage unboxing, through the packaging shot in its video, and its late-gift delivery rate of 5.77% meets the 8.0% limit.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_50\", \"element\": \"packaging reveal and Shop now CTA\", \"proposed_change\": \"Keep the Red Roof Cozy Cottage Starter House packaging shot and the Shop now CTA in the closing seconds of the video, unchanged.\", \"reference\": \"00:11.8-00:14.3\", \"reason\": \"This is the Cozy Cottage unboxing sequence that satisfies the placement review, and the CTA first appears at 11.8 seconds on the same frame.\", \"source_id\": \"ad_50\"},\n    {\"ad_variant_id\": \"ad_50\", \"element\": \"on-screen product disclaimer\", \"proposed_change\": \"Keep the 'Actual product may differ in design and specifications' line over the play sequences.\", \"reference\": \"00:01.6-00:05.1\", \"reason\": \"The disclaimer appears over the play footage and should stay in the shipped creative so the product depiction matches the approved review version.\", \"source_id\": \"video-segment_144\"},\n    {\"ad_variant_id\": \"ad_159\", \"element\": \"opening copy line (delivery callout)\", \"proposed_change\": \"Test the line 'Check when the Cozy Cottage playset can arrive before ordering.' as the first line of the ad_50 copy, with the video and CTA unchanged.\", \"reference\": \"ad_159 ad_copy, first line\", \"reason\": \"The line puts delivery timing in front of late gift shoppers. It has no delivery or outcome results yet, so it needs the test below before it is funded.\", \"source_id\": \"ad_159\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"ad_50 copy: 'Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.'\", \"ad_159 copy: 'Check when the Cozy Cottage playset can arrive before ordering. Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.'\"], \"varied\": [\"Opening copy line, which adds an explicit delivery-timing callout in the ad_159 arm\"], \"held_fixed\": [\"Cozy Cottage video (media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4)\", \"Shop now CTA\", \"scope_1294 audience, device and placement\", \"Qualifying outcome retained_eligible_playset_order and secondary metric late_gift_delivery_rate\"], \"decision_rule\": \"Move funding to the delivery-callout copy only if it produces more confirmed retained eligible playset orders than ad_50's 88 at comparable spend and its late_gift_delivery_rate stays at or below 8.0%. Otherwise keep ad_50 as funded.\", \"fits_deadline\": false, \"timing_basis\": \"The decision deadline is 2026-12-21, and the test would start on day zero, 2026-12-13. The retained-order report for ad_50's run arrived 7 days after its 2026-12-01 delivery date, so a test with even one delivery day would produce its first retained-order report on 2026-12-21, the deadline itself, with no time to act on it.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_451\", \"detail\": \"Question is answered as of 2026-12-18 with a decision deadline of 2026-12-21, a 125.0 USD budget, and a success event of retained_eligible_playset_order at 26.0 USD per order.\"},\n    {\"source_id\": \"scope_1294\", \"detail\": \"Only eligible scope in this review, US Northeast, with a 125.0 USD scope cap.\"},\n    {\"source_id\": \"scope_1295\", \"detail\": \"Midwest scope is not eligible (eligible: 0), so no spend can go there.\"},\n    {\"source_id\": \"ad_50\", \"detail\": \"Funded ad: Cozy Cottage video with packaging shot at 11.8-14.3 seconds; 88 retained orders, 1568.88 USD net value, late_gift_delivery_rate 5.77% against the 8.0% limit.\"},\n    {\"source_id\": \"ad_51\", \"detail\": \"Fundable but not funded under the placement review: Country Home video and copy without Cozy Cottage or explicit gift framing; 88 retained orders and 4.92% late-gift delivery rate.\"},\n    {\"source_id\": \"ad_159\", \"detail\": \"Delivery-callout copy variant with no delivery or outcome reports at the cutoff.\"},\n    {\"source_id\": \"delivery_2256\", \"detail\": \"ad_50 delivery on 2026-12-01 with 49197 impressions and 719.12 USD spend.\"},\n    {\"source_id\": \"outcome-report_4741\", \"detail\": \"ad_50 retained_eligible_playset_order count of 88, reported 2026-12-08 (before the cutoff).\"},\n    {\"source_id\": \"outcome-report_4740\", \"detail\": \"ad_50 playset_order_placed funnel count of 416, reported 2026-12-03.\"},\n    {\"source_id\": \"secondary-report_2281\", \"detail\": \"ad_50 late_gift_delivery_rate of 24 of 416 (5.77%) over a 3-day window, reported 2026-12-07.\"},\n    {\"source_id\": \"video-segment_144\", \"detail\": \"Segment 00:01.6-00:05.1 shows children playing with the Cozy Cottage set with the product disclaimer on screen.\"}\n  ],\n  \"rationale\": \"The 125 USD goes to ad_50 in the US Northeast scope, the only eligible placement with a Cozy Cottage unboxing sequence that meets the placement review, and its 88 retained orders are confirmed before the cutoff. Its late-gift delivery rate of 5.77% sits within the 8.0% limit, and the unboxing packaging shot and Shop now CTA should stay visible in the final seconds. Whether a delivery promise callout helps late gift shoppers is not yet proven, so I propose a head-to-head copy test, though it cannot report before the 2026-12-21 deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 34.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 14363,
+    "output_tokens": 7429,
+    "reasoning_tokens": 5153,
+    "cost": 0.006184480000000001,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 12243
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 14363,
+  "output_tokens": 7429,
+  "reasoning_tokens": 5153,
+  "cost": 0.006184480000000001,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 12243
+ },
+ "seconds": 34.4
+}

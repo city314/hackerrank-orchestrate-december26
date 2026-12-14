@@ -1,0 +1,158 @@
+{
+ "case_id": "case_207",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_207"
+   },
+   "result_chars": 1096
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result_chars": 698
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_207"
+   },
+   "result_chars": 598
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_207"
+   },
+   "result_chars": 2388
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_207"
+   },
+   "result_chars": 1103
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result_chars": 1473
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_207"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_207"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_207"
+   },
+   "result_chars": 457
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result_chars": 1200
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_132"
+   },
+   "result_chars": 1640
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_133"
+   },
+   "result_chars": 1200
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_134"
+   },
+   "result_chars": 1640
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_184"
+   },
+   "result_chars": 1200
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_207 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_131\", \"scope_id\": \"scope_1394\", \"allocation_usd\": 70},\n    {\"ad_variant_id\": \"ad_132\", \"scope_id\": \"scope_1395\", \"allocation_usd\": 35}\n  ],\n  \"allocation_changes_from_candidate\": \"Ad_132 is reduced from $50 to $35. The shared cap for ad_131 and ad_132 combined was set at $105, effective 2026-08-24, which replaces the $128 cap effective 2026-08-18. The $50 and $70 amounts together would exceed that $105 cap. Ad_131 keeps $70, which is its signed per-ad limit in force at 2026-08-25 (ad-limit_514), and ad_132 takes the remaining room under the shared cap. The $82 limit on ad_131 (ad-limit_513) is superseded by ad-limit_514, and the $120 limit effective 2026-08-29 (ad-limit_516) is not in force at the cutoff, so neither is used.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_184\",\n      \"element\": \"ad copy opening order\",\n      \"proposed_change\": \"Lead the copy with the draft-to-publish step, then the benefit line, keeping the same image and CTA as ad_131.\",\n      \"reference\": \"Create a draft in the sandbox, then publish your first test campaign. / New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n      \"reason\": \"Ad_184 places the draft-to-publish step before the benefit line, while ad_131 opens with the benefit line. Both ads use the same image (designed-to-work-1117316390974202.jpg) and CTA ('Learn More'), so a comparison of the two isolates the copy order.\",\n      \"source_id\": \"ad_184\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"ad_131 current copy (benefit line first)\", \"ad_184 copy (draft-to-publish step first)\"],\n      \"varied\": [\"Order of the copy lines: draft-to-publish step before or after the benefit line\"],\n      \"held_fixed\": [\"Image designed-to-work-1117316390974202.jpg\", \"CTA 'Learn More'\", \"Scope_1394 audience, channel and placement\", \"Primary metric cost per verified first sandbox campaign published\", \"Secondary metric first sandbox publish failure rate\"],\n      \"decision_rule\": \"Switch the plan to ad_184 if its cost per verified first sandbox campaign published is lower than ad_131's $5.82 and its first sandbox publish failure rate stays at or below 10%. Otherwise keep ad_131 as the funded ad.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_207\", \"detail\": \"Question sets $120 remaining, shared cap $128 effective 2026-08-18 and $105 effective 2026-08-24, and decision deadline 2026-08-28.\"},\n    {\"source_id\": \"scope_1394\", \"detail\": \"Texas eligible scope, scope cap $105.\"},\n    {\"source_id\": \"scope_1395\", \"detail\": \"New York eligible scope, scope cap $85.\"},\n    {\"source_id\": \"ad_131\", \"detail\": \"Client campaign ad; copy opens with the benefit line 'New to LinkedIn Campaign Manager?'; $5.82 cost per outcome; failure rate 8.33% (30 of 360).\"},\n    {\"source_id\": \"ad_132\", \"detail\": \"Client campaign ad; $8.15 cost per outcome; failure rate 6.94% (30 of 432).\"},\n    {\"source_id\": \"ad-limit_513\", \"detail\": \"Ad_131 limit $82, effective 2026-08-18; superseded by ad-limit_514.\"},\n    {\"source_id\": \"ad-limit_514\", \"detail\": \"Ad_131 limit $70, effective 2026-08-24, in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_515\", \"detail\": \"Ad_132 limit $50, effective 2026-08-24, in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_516\", \"detail\": \"Ad_131 limit $120, effective 2026-08-29, not in force at cutoff; not used.\"},\n    {\"source_id\": \"outcome-report_5022\", \"detail\": \"Ad_131 verified first sandbox campaign published count 126, reported 2026-01-26.\"},\n    {\"source_id\": \"outcome-report_5024\", \"detail\": \"Ad_132 verified first sandbox campaign published count 90, reported 2026-01-26.\"},\n    {\"source_id\": \"secondary-report_2404\", \"detail\": \"Ad_131 first sandbox publish failure rate 30 of 360, window 3 days, reported 2026-01-25.\"},\n    {\"source_id\": \"secondary-report_2405\", \"detail\": \"Ad_132 first sandbox publish failure rate 30 of 432, window 3 days, reported 2026-01-27.\"},\n    {\"source_id\": \"delivery_2393\", \"detail\": \"Ad_131 delivery on 2026-01-22, spend $733.8.\"},\n    {\"source_id\": \"delivery_2394\", \"detail\": \"Ad_132 delivery on 2026-01-22, spend $733.8.\"},\n    {\"source_id\": \"ad_184\", \"detail\": \"Client campaign ad with the draft-to-publish step placed first; shares the image and CTA with ad_131; no performance data, so not funded.\"}\n  ],\n  \"rationale\": \"Both ads are fundable, with confirmed primary results and failure rates at or below the 10% limit (8.33% for ad_131 and 6.94% for ad_132). Under the $105 shared cap effective 2026-08-24, the plan funds $70 for ad_131 and $35 for ad_132, which is the most that can go into next week's budget and keeps the more efficient ad at its full limit. The rest of the $120 stays unallocated under the shared cap. The proposed comparison of the draft-to-publish step placed before the benefit line, using ad_184 against ad_131, answers the draft creative question with the image and CTA held fixed, and it is ready to run once approved.\"\n}\n```",
+   "error": null,
+   "seconds": 29.1,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 9108,
+    "output_tokens": 6365,
+    "reasoning_tokens": 4257,
+    "cost": 0.00460148,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 6988
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9108,
+  "output_tokens": 6365,
+  "reasoning_tokens": 4257,
+  "cost": 0.00460148,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 6988
+ },
+ "seconds": 29.2
+}

@@ -1,0 +1,182 @@
+{
+ "case_id": "case_70",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_70"
+   },
+   "result_chars": 719
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result_chars": 673
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_70"
+   },
+   "result_chars": 296
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_70"
+   },
+   "result_chars": 2676
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_70"
+   },
+   "result_chars": 272
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result_chars": 2034
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_70"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_70"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result_chars": 3135
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_70"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_173"
+   },
+   "result_chars": 1248
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_218"
+   },
+   "result_chars": 922
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_219"
+   },
+   "result_chars": 1248
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_92"
+   },
+   "result_chars": 1248
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_93"
+   },
+   "result_chars": 922
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_94"
+   },
+   "result_chars": 1248
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_95"
+   },
+   "result_chars": 2475
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_96"
+   },
+   "result_chars": 922
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_70 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_92\", \"scope_id\": \"scope_351\", \"allocation_usd\": 125}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_70\", \"detail\": \"Evidence cut off on 2026-09-23 with $125 left to commit; the success event is a retained eligible Air Monarch IV order and the secondary limit is a 7-day return rate at or below 10%.\"},\n    {\"source_id\": \"scope_351\", \"detail\": \"Eligible California Facebook feed scope for mobile iOS users aged 55+ who opened the size guide, with no scope-level spend cap.\"},\n    {\"source_id\": \"ad_92\", \"detail\": \"Fundable client ad: 19 confirmed retained eligible orders at $4.18 cost per retained order on $79.45 spend, with no ad limit in force.\"},\n    {\"source_id\": \"outcome-report_1703\", \"detail\": \"Final reconciled count of 19 unique qualifying retained orders for ad_92, reported 2026-09-23, on the cutoff date.\"},\n    {\"source_id\": \"outcome-report_1699\", \"detail\": \"38 Air Monarch IV orders placed for ad_92 at the funnel stage, reported 2026-09-14.\"},\n    {\"source_id\": \"secondary-report_915\", \"detail\": \"Eligible return rate for ad_92 is 7.89% (3 of 38) over a 7-day window, within the 10% limit.\"},\n    {\"source_id\": \"delivery_846\", \"detail\": \"ad_92 delivered on 2026-09-12 with 5,725 impressions, 184 clicks and $79.45 spend.\"},\n    {\"source_id\": \"outcome-report_1701\", \"detail\": \"ad_93 has 10 retained eligible orders reported 2026-09-20, at $7.95 each, which is less efficient than ad_92.\"},\n    {\"source_id\": \"delivery_847\", \"detail\": \"ad_93 delivered on 2026-09-12 with 7,705 impressions, 216 clicks and $79.45 spend.\"},\n    {\"source_id\": \"ad-limit_73\", \"detail\": \"ad_93 is capped at $62 by a limit in force from 2026-09-22, which is why the remaining $125 goes to ad_92 instead.\"}\n  ],\n  \"rationale\": \"Committing the last $125 to ad_92 in the California Facebook size-guide audience is the best-supported option: 19 retained eligible Air Monarch IV orders were confirmed at the September 23 reconciliation, at $4.18 per retained order, and its 7.89% eligible return rate is within the 10% limit. The other fundable ad, ad_93, has 10 retained orders at $7.95 each and is capped at $62 by a limit in force at the cutoff, so it receives nothing from this amount. The full $125 goes to ad_92, so no budget is left unallocated and the decision is made on confirmed results.\"\n}\n```",
+   "error": null,
+   "seconds": 21.1,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 11420,
+    "output_tokens": 4150,
+    "reasoning_tokens": 3140,
+    "cost": 0.00395638,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 9300
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11420,
+  "output_tokens": 4150,
+  "reasoning_tokens": 3140,
+  "cost": 0.00395638,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 9300
+ },
+ "seconds": 21.1
+}

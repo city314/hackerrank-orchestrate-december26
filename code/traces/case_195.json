@@ -1,0 +1,176 @@
+{
+ "case_id": "case_195",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_195"
+   },
+   "result_chars": 914
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 708
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_195"
+   },
+   "result_chars": 600
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_195"
+   },
+   "result_chars": 3608
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_195"
+   },
+   "result_chars": 1103
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 1929
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_195"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_195"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_195"
+   },
+   "result_chars": 458
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "result_chars": 2787
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_129"
+   },
+   "result_chars": 2787
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_130"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_183"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_208"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_209"
+   },
+   "result_chars": 2787
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_195 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_127\", \"scope_id\": \"scope_1390\", \"allocation_usd\": 60},\n    {\"ad_variant_id\": \"ad_128\", \"scope_id\": \"scope_1391\", \"allocation_usd\": 90}\n  ],\n  \"allocation_changes_from_candidate\": \"none. Both allocations follow the current rule. ad_127 is capped at $60 by ad-limit_506, the signed spend clearance in force at the cutoff; the earlier provisional limit ad-limit_505 ($75) is higher, so the lower signed figure applies. ad_128 is capped at $90 by ad-limit_507. ad-limit_508 ($160) takes effect on 2026-05-10, after the cutoff, so it cannot be used. The remaining $10 stays unallocated because no fundable ad has room under its limit. ad_129 has the lowest cost per retained order but is not fundable because its substitution rate of 15.38% exceeds the 10% limit (secondary-report_2400).\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"element\": \"video opening\",\n      \"proposed_change\": \"Open the 15-second cut with a Salted Caramel-only product shot held for the first second, with no second flavor in frame, before the subway scene continues.\",\n      \"reference\": \"00:00-00:01\",\n      \"reason\": \"In ad_127 the product is visible from 0 ms, but the flavor is not named on screen until the final title at 11.5 seconds. In ad_128 the Salted Caramel name appears on screen from 0 to 1 second, and ad_128 is funded in the Midwest scope. This change would show the first flavor clearly at the start, which is what the proposed comparison tests.\",\n      \"source_id\": \"video-segment_606\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"current opening: ad_127 15-second cut as it runs now\",\n        \"isolated first-flavor opening: the same 15-second cut with its first second replaced by a Salted Caramel-only product shot\"\n      ],\n      \"varied\": [\"opening shot: first-flavor isolation versus the current subway opening\"],\n      \"held_fixed\": [\n        \"ad copy and CTA\",\n        \"remaining 14 seconds of video\",\n        \"scope_1390 (Northeast, Facebook feed, mobile, iOS, en-US, age 35-44)\",\n        \"audience and placement\",\n        \"delivery window\"\n      ],\n      \"decision_rule\": \"Switch the Northeast spend to the isolated first-flavor opening only if its retained-order cost per outcome (the primary result) is lower than the current opening's and its featured-bar substitution rate (the secondary result) is at or below 10%. Otherwise keep the current opening.\",\n      \"fits_deadline\": false,\n      \"timing_basis\": \"If launched on 2026-05-05 (day zero), delivery would finish on day 0 or 1. The retained-order outcome reports in this record appeared 1 to 5 days after delivery (delivery 2026-04-24; reports 2026-04-25 to 2026-04-29). A day-5 report would arrive on 2026-05-10, after the 2026-05-09 decision deadline. The test also has not been approved, so it cannot inform today's decision.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_195\", \"detail\": \"Question asks for a split of $160 across two eligible markets, with a decision deadline of 2026-05-09 and an evidence cutoff of 2026-05-05.\"},\n    {\"source_id\": \"scope_1390\", \"detail\": \"Northeast Facebook feed scope, eligible, with a scope cap of $160.\"},\n    {\"source_id\": \"scope_1391\", \"detail\": \"Midwest Facebook feed scope, eligible, with a scope cap of $160.\"},\n    {\"source_id\": \"ad_127\", \"detail\": \"Fundable in scope_1390: cost per retained order $4.98 (confirmed); substitution rate 7.98%, meeting the 10% limit (numerator 143, denominator 1793).\"},\n    {\"source_id\": \"ad_128\", \"detail\": \"Fundable in scope_1391: cost per retained order $7.66 (confirmed); substitution rate 7.62%, meeting the 10% limit (numerator 136, denominator 1785).\"},\n    {\"source_id\": \"ad_129\", \"detail\": \"Not fundable in scope_1390: cost per retained order $3.56, but substitution rate 15.38% exceeds the 10% limit.\"},\n    {\"source_id\": \"delivery_2387\", \"detail\": \"ad_127 delivery on 2026-04-24, $1,593.44 spend, 320 retained orders.\"},\n    {\"source_id\": \"delivery_2388\", \"detail\": \"ad_128 delivery on 2026-04-24, $1,593.44 spend, 208 retained orders.\"},\n    {\"source_id\": \"delivery_2389\", \"detail\": \"ad_129 delivery on 2026-04-24, $1,593.44 spend, 448 retained orders; not fundable.\"},\n    {\"source_id\": \"outcome-report_5010\", \"detail\": \"ad_127 retained orders with a featured Creme Bar: 320, reported 2026-04-29.\"},\n    {\"source_id\": \"outcome-report_5012\", \"detail\": \"ad_128 retained orders with a featured Creme Bar: 208, reported 2026-04-29.\"},\n    {\"source_id\": \"outcome-report_5014\", \"detail\": \"ad_129 retained orders with a featured Creme Bar: 448, reported 2026-04-29; excluded by secondary limit.\"},\n    {\"source_id\": \"secondary-report_2398\", \"detail\": \"ad_127 substitution rate 7.98% over a 3-day window, reported 2026-04-27.\"},\n    {\"source_id\": \"secondary-report_2399\", \"detail\": \"ad_128 substitution rate 7.62% over a 3-day window, reported 2026-04-28.\"},\n    {\"source_id\": \"secondary-report_2400\", \"detail\": \"ad_129 substitution rate 15.38% over a 3-day window, reported 2026-04-30; above the 10% limit.\"},\n    {\"source_id\": \"ad-limit_506\", \"detail\": \"ad_127 signed spend clearance of $60, effective 2026-05-04, in force at the cutoff; sets the allocation.\"},\n    {\"source_id\": \"ad-limit_505\", \"detail\": \"ad_127 earlier provisional limit of $75, effective 2026-04-28; higher than the signed clearance.\"},\n    {\"source_id\": \"ad-limit_507\", \"detail\": \"ad_128 signed spend clearance of $90, effective 2026-05-04, in force at the cutoff; sets the allocation.\"},\n    {\"source_id\": \"ad-limit_508\", \"detail\": \"A $160 limit for ad_127 effective 2026-05-10, after the cutoff; not in force and not used.\"},\n    {\"source_id\": \"video-segment_606\", \"detail\": \"ad_127 opening, 00:00-00:01: blonde woman holding a Hershey's bar on a subway train, with the product visible and no flavor name on screen.\"}\n  ],\n  \"rationale\": \"Fund $60 for the Northeast ad (ad_127) and $90 for the Midwest ad (ad_128), the two ads whose retained-order cost and substitution rate both meet the plan, leaving $10 unallocated because the signed ad limits cap each placement. The proposed first-flavor comparison should not change today's spend: it is not yet approved, and its results would arrive around 2026-05-10, after the 2026-05-09 decision deadline. If approved for later use, the comparison can test whether the Salted Caramel-only opening lowers the cost per retained order without raising substitution above 10%.\"\n}\n```",
+   "error": null,
+   "seconds": 32.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 18266,
+    "output_tokens": 6922,
+    "reasoning_tokens": 4307,
+    "cost": 0.00671158,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 16146
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref video-segment_606: after cutoff"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 18266,
+  "output_tokens": 6922,
+  "reasoning_tokens": 4307,
+  "cost": 0.00671158,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 16146
+ },
+ "seconds": 32.4
+}

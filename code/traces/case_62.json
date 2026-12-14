@@ -1,0 +1,201 @@
+{
+ "case_id": "case_62",
+ "source": "model_repaired",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_62"
+   },
+   "result_chars": 655
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 719
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_62"
+   },
+   "result_chars": 603
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_62"
+   },
+   "result_chars": 2403
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_62"
+   },
+   "result_chars": 1240
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 2487
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_62"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_62"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_62"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "result_chars": 3329
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_137"
+   },
+   "result_chars": 3329
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_138"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_185"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_186"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_206"
+   },
+   "result_chars": 4
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_207"
+   },
+   "result_chars": 3329
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_62 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_136\", \"scope_id\": \"scope_675\", \"allocation_usd\": 62}],\n  \"allocation_changes_from_candidate\": \"None. The $62 cap on ad_136 in scope_675 comes from ad-limit_140, which is in force at the cutoff. The Northeast ad ad_135 stays at $0 because ad-limit_138 (effective 2026-10-06) replaces the earlier $125 provisional limit in ad-limit_137 and is in force. ad-limit_139 takes effect on 2026-10-11, after the cutoff, so it cannot be used. The remaining $63 stays unallocated.\",\n  \"creative_recommendations\": [{\"ad_variant_id\": \"ad_136\", \"element\": \"video opening\", \"proposed_change\": \"Show the starter repository and the test step on screen within the first few seconds, matching the ad copy, and bring the Sign Up call to action forward from the end screen.\", \"reference\": \"00:00-00:03\", \"reason\": \"The opening and the following shots are a talking-head about multi-agent prompts and demos. They never mention the starter repository, the exercise tests or the first review, which the ad copy promises. The product only appears at 00:22 on the end screen, and the call to action is never shown.\", \"source_id\": \"video-segment_381\"}],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_62\", \"detail\": \"Question asks for usable spend before the next operating cutoff; success event is the first submitted review of a passing agent change; secondary limit is first exercise test failure rate at or below 12.0%; budget is $125.\"},\n    {\"source_id\": \"scope_675\", \"detail\": \"West Coast desktop Facebook feed scope is eligible with a $75 scope cap.\"},\n    {\"source_id\": \"scope_674\", \"detail\": \"Northeast desktop Facebook feed scope is eligible with a $20 scope cap, but its only ad is blocked by ad-limit_138.\"},\n    {\"source_id\": \"ad-limit_140\", \"detail\": \"Approved local backup capacity caps ad_136 in scope_675 at $62.00 and is in force at the cutoff.\"},\n    {\"source_id\": \"ad-limit_138\", \"detail\": \"Updated operations approval sets ad_135 in scope_674 to $0.00 with zero remaining capacity, effective 2026-10-06 and in force at the cutoff.\"},\n    {\"source_id\": \"ad-limit_137\", \"detail\": \"Earlier provisional $125 limit for ad_135 in scope_674, superseded by ad-limit_138.\"},\n    {\"source_id\": \"ad-limit_139\", \"detail\": \"Next-release limit for ad_135 in scope_674 takes effect 2026-10-11, after the cutoff, and is not in force.\"},\n    {\"source_id\": \"delivery_1346\", \"detail\": \"Delivery of ad_136 in scope_675 on 2026-09-19 spent $447.55.\"},\n    {\"source_id\": \"outcome-report_2835\", \"detail\": \"ad_136 in scope_675 has 80 confirmed first submitted reviews of passing agent changes, reported 2026-09-23, giving a cost per outcome of $5.59.\"},\n    {\"source_id\": \"secondary-report_1415\", \"detail\": \"ad_136 in scope_675 has a first exercise test failure rate of 10.34% (60 of 580), reported 2026-09-22, which meets the 12.0% limit.\"},\n    {\"source_id\": \"delivery_1345\", \"detail\": \"ad_135 in scope_674 spent $447.55 on 2026-09-19 and has the lowest cost per outcome ($4.07), but it cannot be funded because of ad-limit_138.\"},\n    {\"source_id\": \"video-segment_381\", \"detail\": \"Opening segment 00:00-00:03 of ad_136's video is a talking-head with no product or call to action on screen.\"}\n  ],\n  \"rationale\": \"Only $62 of the $125 can be used before the cutoff: the Northeast ad is blocked by the updated $0 operations approval, and the West Coast ad is capped at $62 by approved local backup capacity. The West Coast desktop ad has a confirmed $5.59 cost per first submitted review and a 10.34% first exercise test failure rate, within the 12% limit. The remaining $63 stays unallocated because no other eligible ad has confirmed, usable capacity.\"\n}\n```",
+   "error": null,
+   "seconds": 18.7,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 10736,
+    "output_tokens": 3588,
+    "reasoning_tokens": 2122,
+    "cost": 0.0035385800000000004,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 8616
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "message": "Your plan for case_62 failed these hard checks:\n- evidence video-segment_381: reported 2026-10-12 after as_of 2026-10-07\nHere was your answer:\n```json\n{\"allocations\": [{\"ad_variant_id\": \"ad_136\", \"scope_id\": \"scope_675\", \"allocation_usd\": 62}], \"allocation_changes_from_candidate\": \"None. The $62 cap on ad_136 in scope_675 comes from ad-limit_140, which is in force at the cutoff. The Northeast ad ad_135 stays at $0 because ad-limit_138 (effective 2026-10-06) replaces the earlier $125 provisional limit in ad-limit_137 and is in force. ad-limit_139 takes effect on 2026-10-11, after the cutoff, so it cannot be used. The remaining $63 stays unallocated.\", \"creative_recommendations\": [{\"ad_variant_id\": \"ad_136\", \"element\": \"video opening\", \"proposed_change\": \"Show the starter repository and the test step on screen within the first few seconds, matching the ad copy, and bring the Sign Up call to action forward from the end screen.\", \"reference\": \"00:00-00:03\", \"reason\": \"The opening and the following shots are a talking-head about multi-agent prompts and demos. They never mention the starter repository, the exercise tests or the first review, which the ad copy promises. The product only appears at 00:22 on the end screen, and the call to action is never shown.\", \"source_id\": \"video-segment_381\"}], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"case_62\", \"detail\": \"Question asks for usable spend before the next operating cutoff; success event is the first submitted review of a passing agent change; secondary limit is first exercise test failure rate at or below 12.0%; budget is $125.\"}, {\"source_id\": \"scope_675\", \"detail\": \"West Coast desktop Facebook feed scope is eligible with a $75 scope cap.\"}, {\"source_id\": \"scope_674\", \"detail\": \"Northeast desktop Facebook feed scope is eligible with a $20 scope cap, but its only ad is blocked by ad-limit_138.\"}, {\"source_id\": \"ad-limit_140\", \"detail\": \"Approved local backup capacity caps ad_136 in scope_675 at $62.00 and is in force at the cutoff.\"}, {\"source_id\": \"ad-limit_138\", \"detail\": \"Updated operations approval sets ad_135 in scope_674 to $0.00 with zero remaining capacity, effective 2026-10-06 and in force at the cutoff.\"}, {\"source_id\": \"ad-limit_137\", \"detail\": \"Earlier provisional $125 limit for ad_135 in scope_674, superseded by ad-limit_138.\"}, {\"source_id\": \"ad-limit_139\", \"detail\": \"Next-release limit for ad_135 in scope_674 takes effect 2026-10-11, after the cutoff, and is not in force.\"}, {\"source_id\": \"delivery_1346\", \"detail\": \"Delivery of ad_136 in scope_675 on 2026-09-19 spent $447.55.\"}, {\"source_id\": \"outcome-report_2835\", \"detail\": \"ad_136 in scope_675 has 80 confirmed first submitted reviews of passing agent changes, reported 2026-09-23, giving a cost per outcome of $5.59.\"}, {\"source_id\": \"secondary-report_1415\", \"detail\": \"ad_136 in scope_675 has a first exercise test failure rate of 10.34% (60 of 580), reported 2026-09-22, which meets the 12.0% limit.\"}, {\"source_id\": \"delivery_1345\", \"detail\": \"ad_135 in scope_674 spent $447.55 on 2026-09-19 and has the lowest cost per outcome ($4.07), but it cannot be funded because of ad-limit_138.\"}, {\"source_id\": \"video-segment_381\", \"detail\": \"Opening segment 00:00-00:03 of ad_136's video is a talking-head with no product or call to action on screen.\"}], \"rationale\": \"Only $62 of the $125 can be used before the cutoff: the Northeast ad is blocked by the updated $0 operations approval, and the West Coast ad is capped at $62 by approved local backup capacity. The West Coast desktop ad has a confirmed $5.59 cost per first submitted review and a 10.34% first exercise test failure rate, within the 12% limit. The remaining $63 stays unallocated because no other eligible ad has confirmed, usable capacity.\"}\n```\nReturn the corrected JSON object only. The attached evidence bundle is unchanged.",
+   "text": "```json\n{\"allocations\": [{\"ad_variant_id\": \"ad_136\", \"scope_id\": \"scope_675\", \"allocation_usd\": 62}], \"allocation_changes_from_candidate\": \"none. The $62 cap on ad_136 in scope_675 comes from ad-limit_140, which is in force at the cutoff. The Northeast ad ad_135 stays at $0 because ad-limit_138 (effective 2026-10-06) replaces the earlier $125 provisional limit in ad-limit_137 and is in force. ad-limit_139 takes effect on 2026-10-11, after the cutoff, so it cannot be used. The remaining $63 stays unallocated.\", \"creative_recommendations\": [{\"ad_variant_id\": \"ad_136\", \"element\": \"video opening\", \"proposed_change\": \"Show the starter repository and the test step on screen within the first few seconds, matching the ad copy, and bring the Sign Up call to action forward from the end screen.\", \"reference\": \"00:00-00:03\", \"reason\": \"The opening shots are a talking-head about multi-agent prompts and demos. They never mention the starter repository, the exercise tests or the first review, which the ad copy promises. The product first appears at 00:22 on the end screen, and the call to action is never shown.\", \"source_id\": \"ad_136\"}], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"case_62\", \"detail\": \"Question asks for usable spend before the next operating cutoff; success event is the first submitted review of a passing agent change; secondary limit is first exercise test failure rate at or below 12.0%; budget is $125.\"}, {\"source_id\": \"scope_675\", \"detail\": \"West Coast desktop Facebook feed scope is eligible with a $75 scope cap.\"}, {\"source_id\": \"scope_674\", \"detail\": \"Northeast desktop Facebook feed scope is eligible with a $20 scope cap, but its only ad is blocked by ad-limit_138.\"}, {\"source_id\": \"ad-limit_140\", \"detail\": \"Approved local backup capacity caps ad_136 in scope_675 at $62.00 and is in force at the cutoff.\"}, {\"source_id\": \"ad-limit_138\", \"detail\": \"Updated operations approval sets ad_135 in scope_674 to $0.00 with zero remaining capacity, effective 2026-10-06 and in force at the cutoff.\"}, {\"source_id\": \"ad-limit_137\", \"detail\": \"Earlier provisional $125 limit for ad_135 in scope_674, superseded by ad-limit_138.\"}, {\"source_id\": \"ad-limit_139\", \"detail\": \"Next-release limit for ad_135 in scope_674 takes effect 2026-10-11, after the cutoff, and is not in force.\"}, {\"source_id\": \"delivery_1346\", \"detail\": \"Delivery of ad_136 in scope_675 on 2026-09-19 spent $447.55.\"}, {\"source_id\": \"outcome-report_2835\", \"detail\": \"ad_136 in scope_675 has 80 confirmed first submitted reviews of passing agent changes, reported 2026-09-23, giving a cost per outcome of $5.59.\"}, {\"source_id\": \"secondary-report_1415\", \"detail\": \"ad_136 in scope_675 has a first exercise test failure rate of 10.34% (60 of 580), reported 2026-09-22, which meets the 12.0% limit.\"}, {\"source_id\": \"delivery_1345\", \"detail\": \"ad_135 in scope_674 spent $447.55 on 2026-09-19 and has the lowest cost per outcome ($4.07), but it cannot be funded because of ad-limit_138.\"}, {\"source_id\": \"ad_136\", \"detail\": \"Creative description: product first shown at 22680 ms (00:22) on the end screen; no call to action shown; opening 0-3712 ms is a talking-head with no on-screen text.\"}], \"rationale\": \"Only $62 of the $125 can be used before the cutoff: the Northeast ad is blocked by the updated $0 operations approval, and the West Coast ad is capped at $62 by approved local backup capacity. The West Coast desktop ad has a confirmed $5.59 cost per first submitted review and a 10.34% first exercise test failure rate, within the 12% limit. The remaining $63 stays unallocated because no other eligible ad has confirmed, usable capacity.\"}\n```",
+   "error": null,
+   "seconds": 11.1,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12216,
+    "output_tokens": 2190,
+    "reasoning_tokens": 740,
+    "cost": 0.00313558,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10096
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref video-segment_381: after cutoff"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 2,
+  "input_tokens": 22952,
+  "output_tokens": 5778,
+  "reasoning_tokens": 2862,
+  "cost": 0.00667416,
+  "cache_read_input_tokens": 4236,
+  "cache_creation_input_tokens": 18712
+ },
+ "seconds": 29.9
+}

@@ -1,0 +1,182 @@
+{
+ "case_id": "case_446",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_446"
+   },
+   "result_chars": 1061
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result_chars": 697
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_446"
+   },
+   "result_chars": 588
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_446"
+   },
+   "result_chars": 3553
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_446"
+   },
+   "result_chars": 551
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result_chars": 2701
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_446"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_446"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result_chars": 1529
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_446"
+   },
+   "result_chars": 456
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "result_chars": 2065
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "result_chars": 2072
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_103"
+   },
+   "result_chars": 6440
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_104"
+   },
+   "result_chars": 6440
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_105"
+   },
+   "result_chars": 1453
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_106"
+   },
+   "result_chars": 5459
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_175"
+   },
+   "result_chars": 2072
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_176"
+   },
+   "result_chars": 2072
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_446 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_102\", \"scope_id\": \"scope_323\", \"allocation_usd\": 51.0},\n    {\"ad_variant_id\": \"ad_101\", \"scope_id\": \"scope_324\", \"allocation_usd\": 71.0}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The Los Angeles allocation for ad_102 is set at USD 51 by ad-limit_64, the signed placement clearance for the current rollout, which replaces the provisional USD 78 limit in ad-limit_63. The Orange County allocation for ad_101 is set at its USD 71 scope cap.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_102\", \"element\": \"image annotation\", \"proposed_change\": \"Make the product name consistent: the headline reads \\\"tea'ramisu Da Hong Pao\\\" while the annotation reads \\\"tiramisu Base\\\". Confirm the official name and use it in both places before the ad runs.\", \"reference\": \"annotation at 77% vertical position\", \"reason\": \"The spelling mismatch could make the ad look inaccurate to shoppers and reviewers.\", \"source_id\": \"ad_102\"},\n    {\"ad_variant_id\": \"ad_102\", \"element\": \"product crop\", \"proposed_change\": \"For the tight-crop test arm, crop the image closer on the iced cup with the cocoa-dusted cap so the cup fills most of the frame. Keep the CHAGEE logo and the headline in the frame and leave the copy unchanged.\", \"reference\": \"logo at 8%, headline at 88% vertical position\", \"reason\": \"Crop size is the only element that changes between the two test arms, so the comparison can attribute any difference to the crop.\", \"source_id\": \"ad_102\"}\n  ],\n  \"comparisons\": [\n    {\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"full-frame product image (current ad_102 image)\", \"tight-crop product image\"], \"varied\": [\"product crop size in the image\"], \"held_fixed\": [\"ad copy with no CTA\", \"Los Angeles scope_323\", \"Facebook feed, mobile, iOS, en-US, age 18+\", \"flight dates and audience\"], \"decision_rule\": \"Switch Los Angeles to the tight-crop image only if its confirmed cost per fulfilled paid featured-drink order is lower than the full-frame arm and its paid pickup cancellation rate is at or below 8.0%. A near tie or a higher cancellation rate keeps the current image. At USD 27 per arm, confirmed order counts will be small, so do not switch on a narrow gap.\", \"estimated_cost_usd\": 54, \"cost_basis\": \"2 arms x USD 27 = USD 54 of media; no one-time fees are stated. Los Angeles has USD 35 of scope cap left after rollout (USD 86 minus USD 51), so the test is USD 19 short. ad_102 also has no limit room left in Los Angeles, so the full-frame arm cannot run on it.\", \"fits_deadline\": false, \"timing_basis\": \"No start date for the next pickup flight is given, so day zero is 2026-07-22, the evidence cutoff. Delivery is on day zero and fulfilled-order results are reported on day three (delivery 2026-07-11, outcome report 2026-07-14, per outcome-report_1607), which is 2026-07-25. That is after the 2026-07-24 decision deadline, so the test cannot inform this plan.\"}\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_446\", \"detail\": \"Budget USD 176 and decision deadline 2026-07-24; primary is cost per fulfilled paid featured-drink order; secondary is paid pickup cancellation rate at or below 8%.\"},\n    {\"source_id\": \"scope_323\", \"detail\": \"Los Angeles, eligible, scope cap USD 86; rollout uses USD 51, leaving USD 35 for any Los Angeles test.\"},\n    {\"source_id\": \"scope_324\", \"detail\": \"Orange County, eligible, scope cap USD 71; ad_101 is funded to the full cap.\"},\n    {\"source_id\": \"ad-limit_64\", \"detail\": \"USD 51 limit for ad_102 in scope_323, effective 2026-07-21, signed clearance for the current rollout, in force at cutoff; replaces ad-limit_63.\"},\n    {\"source_id\": \"ad-limit_63\", \"detail\": \"Provisional USD 78 limit for ad_102 in scope_323, effective 2026-07-17; superseded by ad-limit_64.\"},\n    {\"source_id\": \"outcome-report_1607\", \"detail\": \"ad_102 in scope_323: 21 fulfilled paid featured-drink orders, reported 2026-07-14, delivery 2026-07-11.\"},\n    {\"source_id\": \"secondary-report_873\", \"detail\": \"ad_102 in scope_323: paid pickup cancellation 2 of 48 (4.17%), within the 8% limit.\"},\n    {\"source_id\": \"delivery_804\", \"detail\": \"ad_102 in scope_323: USD 106 spent on 2026-07-11.\"},\n    {\"source_id\": \"outcome-report_1609\", \"detail\": \"ad_101 in scope_324: 15 fulfilled paid featured-drink orders, reported 2026-07-14.\"},\n    {\"source_id\": \"secondary-report_874\", \"detail\": \"ad_101 in scope_324: paid pickup cancellation 3 of 45 (6.67%), within the 8% limit.\"},\n    {\"source_id\": \"delivery_805\", \"detail\": \"ad_101 in scope_324: USD 106 spent on 2026-07-11.\"},\n    {\"source_id\": \"outcome-report_1611\", \"detail\": \"ad_101 in scope_323: 28 fulfilled orders, but paid pickup cancellation of 10.71% (6 of 56) fails the 8% limit, so it is not funded in Los Angeles.\"},\n    {\"source_id\": \"ad_102\", \"detail\": \"Client ad with copy \\\"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\\\" and no CTA; the image is the base for the proposed crop test.\"}\n  ],\n  \"rationale\": \"We will fund the Orange County ad_101 at USD 71, its full scope cap, and the Los Angeles ad_102 at USD 51, the current signed limit, leaving USD 54 unallocated. The proposed Los Angeles crop test does not work as designed: only USD 35 of that scope's cap remains after rollout, ad_102 is at its limit, and the result would arrive after the 2026-07-24 deadline, so it would only inform the flight after next. Your brief lists a USD 480 total and a USD 240 testing allowance, which differ from the USD 176 budget in your request, so please confirm the correct budget before we plan any larger test.\"\n}\n```",
+   "error": null,
+   "seconds": 47.4,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 20223,
+    "output_tokens": 10090,
+    "reasoning_tokens": 7777,
+    "cost": 0.00868698,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 18103
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 20223,
+  "output_tokens": 10090,
+  "reasoning_tokens": 7777,
+  "cost": 0.00868698,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 18103
+ },
+ "seconds": 47.4
+}

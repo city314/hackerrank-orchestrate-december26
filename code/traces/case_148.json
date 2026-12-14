@@ -1,0 +1,166 @@
+{
+ "case_id": "case_148",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_148"
+   },
+   "result_chars": 626
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result_chars": 708
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_148"
+   },
+   "result_chars": 617
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_148"
+   },
+   "result_chars": 2360
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_148"
+   },
+   "result_chars": 1218
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result_chars": 1869
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_148"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_148"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_148"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_157"
+   },
+   "result_chars": 1266
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_158"
+   },
+   "result_chars": 1266
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "result_chars": 1266
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "result_chars": 1310
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_48"
+   },
+   "result_chars": 1310
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_49"
+   },
+   "result_chars": 1266
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_148 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_47\", \"scope_id\": \"scope_722\", \"allocation_usd\": 60}],\n  \"allocation_changes_from_candidate\": \"none. The allocation follows the funding rule. ad_46 in scope_721 is excluded because ad-limit_181, effective 2026-08-19 and in force at the cutoff, sets its capacity to 0 and replaces the provisional ad-limit_180. ad-limit_182 takes effect 2026-08-24, after the cutoff, so it cannot justify funding.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_148\", \"detail\": \"Question asks for usable spend for unique confirmed AI factory guide downloads before the 2026-08-20 cutoff, with a failed guide delivery rate limit of 8.0%.\"},\n    {\"source_id\": \"scope_722\", \"detail\": \"West Coast, LinkedIn mobile Android, eligible, scope cap USD 95.00.\"},\n    {\"source_id\": \"scope_721\", \"detail\": \"Northeast, LinkedIn mobile iOS, eligible, scope cap USD 80.00, but ad_46 has no usable capacity at the cutoff.\"},\n    {\"source_id\": \"ad-limit_183\", \"detail\": \"Limits ad_47 to USD 60.00, effective 2026-08-19, in force at the cutoff (approved local backup capacity).\"},\n    {\"source_id\": \"ad-limit_181\", \"detail\": \"Caps ad_46 at USD 0.00 with zero remaining capacity, effective 2026-08-19, in force at the cutoff; supersedes ad-limit_180.\"},\n    {\"source_id\": \"ad-limit_180\", \"detail\": \"Provisional USD 120.00 limit for ad_46, superseded by ad-limit_181 and no longer usable.\"},\n    {\"source_id\": \"ad-limit_182\", \"detail\": \"USD 120.00 release for ad_46 effective 2026-08-24, not in force at the cutoff.\"},\n    {\"source_id\": \"ad_47\", \"ad_id\": \"ad_47\", \"detail\": \"Client ad, 'Download the NVIDIA DGX guide' with CTA Download; confirmed cost per unique confirmed guide download of USD 8.28 and failed guide delivery rate of 5.73%, within the 8.0% limit.\"},\n    {\"source_id\": \"delivery_1413\", \"detail\": \"ad_47 delivery on 2025-12-08 with USD 496.85 spend, 32,390 impressions and 1,045 clicks.\"},\n    {\"source_id\": \"outcome-report_2975\", \"detail\": \"Confirmed unique_confirmed_ai_factory_guide_download count of 60 for ad_47, reported 2025-12-11, before the cutoff.\"},\n    {\"source_id\": \"secondary-report_1482\", \"detail\": \"Failed guide delivery rate for ad_47 of 22 out of 384 over a 3-day window, reported 2025-12-14, before the cutoff.\"},\n    {\"source_id\": \"ad_46\", \"ad_id\": \"ad_46\", \"detail\": \"Client ad in scope_721 with confirmed USD 5.52 cost per unique confirmed download and 5.56% failed guide delivery rate, not fundable at the cutoff because of ad-limit_181.\"},\n    {\"source_id\": \"delivery_1412\", \"detail\": \"ad_46 delivery on 2025-12-08 with USD 496.85 spend and 29,595 impressions.\"},\n    {\"source_id\": \"outcome-report_2973\", \"detail\": \"Confirmed unique_confirmed_ai_factory_guide_download count of 90 for ad_46, reported 2025-12-11.\"},\n    {\"source_id\": \"secondary-report_1481\", \"detail\": \"Failed guide delivery rate for ad_46 of 18 out of 324 over a 3-day window, reported 2025-12-12.\"}\n  ],\n  \"rationale\": \"The $60 goes to the West Coast Download ad (ad_47), the only ad with usable capacity at the August 20, 2026 cutoff. It has a confirmed USD 8.28 cost per unique confirmed guide download and a failed guide delivery rate of 5.73%, within the 8.0% limit, and its USD 60 ad limit is below its USD 95 scope cap. The Northeast ad (ad_46) cannot receive spend because the verified capacity limit set on August 19 is zero, and the next release takes effect August 24, after the cutoff. The remaining USD 60 of the USD 120 budget stays unallocated until verified capacity is published for another ad.\"\n}\n```",
+   "error": null,
+   "seconds": 15.5,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 9221,
+    "output_tokens": 3124,
+    "reasoning_tokens": 1568,
+    "cost": 0.00178283,
+    "cache_read_input_tokens": 8543,
+    "cache_creation_input_tokens": 676
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9221,
+  "output_tokens": 3124,
+  "reasoning_tokens": 1568,
+  "cost": 0.00178283,
+  "cache_read_input_tokens": 8543,
+  "cache_creation_input_tokens": 676
+ },
+ "seconds": 15.5
+}

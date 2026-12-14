@@ -1,0 +1,22 @@
+# Secrets
+.env
+
+# Submission artifacts (keep out of version control, see SUBMISSION.md)
+log.txt
+agent-trace/
+agent-trace.zip
+chat_transcript.zip
+code.zip
+submission-stage/
+output.csv
+!dataset/output.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local caches (LLM responses, extracted video frames)
+.cache/
+code.prev.zip

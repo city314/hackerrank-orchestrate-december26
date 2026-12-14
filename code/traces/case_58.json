@@ -1,0 +1,160 @@
+{
+ "case_id": "case_58",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_58"
+   },
+   "result_chars": 776
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result_chars": 698
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_58"
+   },
+   "result_chars": 908
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_58"
+   },
+   "result_chars": 4545
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_58"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result_chars": 1473
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_58"
+   },
+   "result_chars": 2493
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_58"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_58"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "result_chars": 1200
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_132"
+   },
+   "result_chars": 1640
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_133"
+   },
+   "result_chars": 1200
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_134"
+   },
+   "result_chars": 1640
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_184"
+   },
+   "result_chars": 1200
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_58 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_131\", \"scope_id\": \"scope_241\", \"allocation_usd\": 120.0}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The plan keeps ad_131 in scope_241 at 120.00 USD, the full scope cap and budget. ad_184 stays unfunded because its verified first-campaign primary result is pending (outcome-report_5213 and outcome-report_5215 settle on 2026-09-01, after the 2026-08-31 decision deadline). ad_132 stays unfunded because scope_242 is not eligible.\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_184\", \"element\": \"caption opening line\", \"proposed_change\": \"Keep the sentence \\\"Create a draft in the sandbox, then publish your first test campaign.\\\" as the only change from ad_131 in any re-run, with the image and the rest of the caption unchanged.\", \"reference\": \"Create a draft in the sandbox, then publish your first test campaign.\", \"reason\": \"This sentence is the only element that differs between the two arms, so it is the only element the comparison can credit. Keeping every other element fixed keeps the test readable.\", \"source_id\": \"ab-test_58\"}\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_58\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Opening sentence of the caption: arm_02 adds \\\"Create a draft in the sandbox, then publish your first test campaign.\\\" before the original first sentence\"],\n      \"held_fixed\": [\"Offer and CTA\", \"Media and original body copy\", \"Market (Texas, scope_241), channel and delivery dates\", \"Mutually exclusive assignment roster and matched audit window\"],\n      \"finding\": \"arm_01 (ad_131, delivery_697, 615.90 USD) produced 55 confirmed verified first campaigns (outcome-report_1450) at 11.20 USD per outcome, with a failure rate of 8.89% (28 of 315, secondary-report_795), which meets the 10% limit. arm_02 (ad_184, delivery_698 and delivery_699, 615.90 USD combined) has a failure rate of 8.77% (50 of 570 across secondary-report_796 and secondary-report_797), which also meets the limit, but its verified primary is pending. Its verified outcome reports (outcome-report_5213 and outcome-report_5215) settle on 2026-09-01, and the publisher check for both treatment batches, including migrated draft IDs, was still open at the cutoff. The two sandbox dashboard counts for ad_184 (outcome-report_1452 and outcome-report_1454) are provisional browser-session completions that can count the same draft more than once, so they cannot give a cost per outcome. The test does not yet show whether the new first sentence changed cost per outcome, and it does not change the plan: ad_131 stays funded.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"Current caption (ad_131)\", \"Caption with the sandbox sentence added before the original first sentence (ad_184 wording)\"],\n      \"varied\": [\"Opening sentence of the caption\"],\n      \"held_fixed\": [\"Offer and CTA\", \"Media and original body copy\", \"Market (Texas, scope_241), channel and delivery dates\", \"Matched spend on both arms\", \"Mutually exclusive assignment roster and matched audit window\"],\n      \"decision_rule\": \"Move funding to the new caption only if, after the publisher check closes and the verified outcome reports settle, its verified cost per outcome is below 11.20 USD on comparable spend and its first_sandbox_publish_failure_rate stays at or below 10%. Otherwise keep ad_131 as the funded ad.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_58\", \"detail\": \"Decision deadline 2026-08-31, evidence cutoff 2026-08-28, budget 120.00 USD, primary metric cost per verified first sandbox campaign published, secondary limit first_sandbox_publish_failure_rate <= 10%\"},\n    {\"source_id\": \"campaign_28\", \"detail\": \"Campaign covers eligible Texas scope only; New York and the reserve audience are not eligible\"},\n    {\"source_id\": \"scope_241\", \"detail\": \"Eligible Texas scope, cap 120.00 USD; the only fundable scope\"},\n    {\"source_id\": \"scope_242\", \"detail\": \"New York scope, not eligible; hosts ad_132 at 3.88 USD per outcome, which cannot be funded\"},\n    {\"source_id\": \"scope_243\", \"detail\": \"Reserve audience, excluded from this placement\"},\n    {\"source_id\": \"ad_131\", \"detail\": \"Funded ad, 55 confirmed verified first campaigns, 11.20 USD per outcome, failure rate 8.89% (28 of 315) meets the 10% limit\"},\n    {\"source_id\": \"ad_184\", \"detail\": \"Newer ad, primary pending; verified outcome reports settle 2026-09-01; failure rate 8.77% (50 of 570) meets the limit\"},\n    {\"source_id\": \"ad_132\", \"detail\": \"Client ad in ineligible scope_242; not fundable\"},\n    {\"source_id\": \"delivery_697\", \"detail\": \"Control delivery for ad_131, 615.90 USD spend, 2026-05-25\"},\n    {\"source_id\": \"delivery_698\", \"detail\": \"First treatment delivery for ad_184, 369.55 USD spend, 2026-05-25\"},\n    {\"source_id\": \"delivery_699\", \"detail\": \"Second treatment delivery for ad_184, 246.35 USD spend, 2026-05-25\"},\n    {\"source_id\": \"outcome-report_1450\", \"detail\": \"Confirmed verified_first_sandbox_campaign_published count of 55 for ad_131, reported 2026-05-29\"},\n    {\"source_id\": \"outcome-report_5213\", \"detail\": \"Verified first-publication outcome for ad_184, reported 2026-08-28, settles 2026-09-01; migration reconciliation pending\"},\n    {\"source_id\": \"outcome-report_5215\", \"detail\": \"Verified first-publication outcome for ad_184, reported 2026-08-28, settles 2026-09-01; migration reconciliation pending\"},\n    {\"source_id\": \"outcome-report_1452\", \"detail\": \"Provisional dashboard rows (25) for ad_184; browser-session completions that may duplicate previews and migrated drafts\"},\n    {\"source_id\": \"outcome-report_1454\", \"detail\": \"Provisional dashboard rows (85) for ad_184; browser-session completions that may duplicate previews and migrated drafts\"},\n    {\"source_id\": \"secondary-report_795\", \"detail\": \"ad_131 failure rate 28 of 315 over 3 days, reported 2026-06-04\"},\n    {\"source_id\": \"secondary-report_796\", \"detail\": \"ad_184 failure rate 30 of 355 over 3 days, reported 2026-06-04\"},\n    {\"source_id\": \"secondary-report_797\", \"detail\": \"ad_184 failure rate 20 of 215 over 3 days, reported 2026-06-04\"},\n    {\"source_id\": \"ab-test_58\", \"detail\": \"Completed comparison of ad_131 (arm_01) and the new caption ad_184 (arm_02); arm_02 primary pending while the publisher check is open\"}\n  ],\n  \"rationale\": \"Texas funds only ad_131 in scope_241, which is the only eligible scope with a confirmed primary result. It delivers 55 verified first campaigns at 11.20 USD each and a 8.89% failure rate that meets the 10% limit, and the full 120.00 USD budget is used. The newer caption, ad_184, cannot be funded before the 2026-08-31 deadline because its verified result settles on 2026-09-01; a revised comparison should wait for that settlement and a closed publisher check, with the decision rule above.\"\n}\n```",
+   "error": null,
+   "seconds": 30.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 10469,
+    "output_tokens": 6627,
+    "reasoning_tokens": 3908,
+    "cost": 0.00500468,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 8349
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_28: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 10469,
+  "output_tokens": 6627,
+  "reasoning_tokens": 3908,
+  "cost": 0.00500468,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 8349
+ },
+ "seconds": 30.2
+}

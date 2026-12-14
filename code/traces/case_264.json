@@ -1,0 +1,182 @@
+{
+ "case_id": "case_264",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_264"
+   },
+   "result_chars": 1071
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 1025
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_264"
+   },
+   "result_chars": 597
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_264"
+   },
+   "result_chars": 2325
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_264"
+   },
+   "result_chars": 1099
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 2509
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_264"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_264"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_264"
+   },
+   "result_chars": 455
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_149"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_150"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_210"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_211"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "result_chars": 2267
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_26"
+   },
+   "result_chars": 2024
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_27"
+   },
+   "result_chars": 2267
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_264 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_24\", \"scope_id\": \"scope_1400\", \"allocation_usd\": 80},\n    {\"ad_variant_id\": \"ad_25\", \"scope_id\": \"scope_1401\", \"allocation_usd\": 60}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The ad limits in force at 18 February set the amounts: ad-limit_526 caps ad_24 at $80 from 17 February and replaces the earlier $92 provisional limit (ad-limit_525), and ad-limit_527 caps ad_25 at $60 from 17 February. Together these total $140, which matches the shared cap for the two ads and uses the full remaining budget.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"element\": \"headline and subhead\",\n      \"proposed_change\": \"Name financial services in the headline or subhead, for example 'Building APIs in financial services? Get the FinServ edition of the API sprawl guide.', and drop the unsubstantiated 'A faster way to tame API sprawl.' claim unless Postman can support it.\",\n      \"reference\": \"headline at 29.2% vertical; brochure title at 55.0% vertical\",\n      \"reason\": \"The brochure title names financial services, but the headline and subhead are generic, so the finance edition is hard to recognise at a glance. The 'A faster way' claim has no visible basis.\",\n      \"source_id\": \"ad_25\"\n    },\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"element\": \"call to action\",\n      \"proposed_change\": \"Match the ad CTA to the image button, either 'Read the guide' in the copy or 'Download' on the image.\",\n      \"reference\": \"CTA button at 73.8% vertical reads 'Read the guide'\",\n      \"reason\": \"The ad CTA field says 'Download' while the image button says 'Read the guide'. A mismatch can confuse people about what they will receive.\",\n      \"source_id\": \"ad_24\"\n    },\n    {\n      \"ad_variant_id\": \"ad_210\",\n      \"element\": \"brochure title size\",\n      \"proposed_change\": \"Enlarge the financial-services title on the brochure mockup so it is readable at feed size.\",\n      \"reference\": \"brochure title at 55.0% vertical\",\n      \"reason\": \"The brochure text is small and may be hard to read in the feed, which would weaken the finance cue this test depends on.\",\n      \"source_id\": \"ad_210\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"current generic guide ad (ad_24 copy and API platform guide image) in scope_1400\",\n        \"financial-services edition ad (ad_25 copy and FinServ brochure image) in scope_1400\"\n      ],\n      \"varied\": [\n        \"guide edition shown (general API platform guide versus FinServ edition)\",\n        \"ad copy naming financial services\",\n        \"image showing the finance-specific brochure title\"\n      ],\n      \"held_fixed\": [\n        \"scope_1400 audience, platform, placement and device\",\n        \"CTA set to 'Download' in both arms\",\n        \"objective of cost per unique confirmed guide download\",\n        \"budget and run length for each arm\"\n      ],\n      \"decision_rule\": \"Move the financial-services edition into the plan if its cost per unique confirmed guide download is lower than the current generic ad's and its failed guide delivery rate is at or below 8.0%. Keep the current generic ad if its cost per download is lower or if the financial-services arm fails the delivery limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_264\", \"detail\": \"Question and decision deadline of 21 February 2026; $140 remaining, with a shared cap across ad_24 and ad_25 at $140 effective 17 February; success event is unique confirmed intended guide download; secondary limit is failed guide delivery rate at or below 8.0%.\"},\n    {\"source_id\": \"scope_1400\", \"detail\": \"US LinkedIn mobile iOS feed, en-US, eligible, scope cap $115.\"},\n    {\"source_id\": \"scope_1401\", \"detail\": \"Canada LinkedIn mobile Android feed, en-CA, eligible, scope cap $140.\"},\n    {\"source_id\": \"ad-limit_526\", \"detail\": \"ad_24 limit of $80 effective and reported 17 February 2026, in force at cutoff, signed spend clearance for this placement.\"},\n    {\"source_id\": \"ad-limit_525\", \"detail\": \"Earlier provisional ad_24 limit of $92, effective 11 February 2026, superseded by ad-limit_526.\"},\n    {\"source_id\": \"ad-limit_527\", \"detail\": \"ad_25 limit of $60 effective and reported 17 February 2026, in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_528\", \"detail\": \"ad_24 limit of $140 effective 22 February 2026, not in force at the 18 February cutoff, so it does not affect this plan.\"},\n    {\"source_id\": \"ad_24\", \"detail\": \"Pre-cutoff performance: confirmed cost per unique download $5.60 from 60 confirmed downloads; failed guide delivery rate 4.6% (12 of 261) meets the 8.0% limit; fundable.\"},\n    {\"source_id\": \"ad_25\", \"detail\": \"Pre-cutoff performance: confirmed cost per unique download $8.00 from 42 confirmed downloads; failed guide delivery rate 5.68% (15 of 264) meets the 8.0% limit; fundable.\"},\n    {\"source_id\": \"delivery_2400\", \"detail\": \"ad_24 delivery on 6 September 2025: 20,306 impressions, 436 clicks, $336.12 spend.\"},\n    {\"source_id\": \"delivery_2401\", \"detail\": \"ad_25 delivery on 6 September 2025: 20,563 impressions, 752 clicks, $336.12 spend.\"},\n    {\"source_id\": \"outcome-report_5036\", \"detail\": \"ad_24 unique confirmed intended guide downloads: 60, reported 9 September 2025.\"},\n    {\"source_id\": \"outcome-report_5038\", \"detail\": \"ad_25 unique confirmed intended guide downloads: 42, reported 9 September 2025.\"},\n    {\"source_id\": \"secondary-report_2411\", \"detail\": \"ad_24 failed guide delivery rate: 12 failures of 261 over 3 days, reported 11 September 2025.\"},\n    {\"source_id\": \"secondary-report_2412\", \"detail\": \"ad_25 failed guide delivery rate: 15 failures of 264 over 3 days, reported 11 September 2025.\"},\n    {\"source_id\": \"ad_210\", \"detail\": \"FinServ brochure creative with the finance-specific title at 55.0% vertical, small text and a generic headline.\"},\n    {\"source_id\": \"ad_149\", \"detail\": \"General API platform guide creative with the 'Read the guide' button at 73.8% vertical and an ad CTA of 'Download'.\"}\n  ],\n  \"rationale\": \"Next week's rollout can use the full $140, with $80 on ad_24 in the US scope and $60 on ad_25 in the Canada scope. Both amounts sit within the limits in force on 17 February and both ads meet the 8.0% failed-delivery limit, leaving nothing unallocated. The finance-specific question is best answered with a head-to-head of the current generic guide ad against the FinServ edition in the same US scope, compared on cost per unique confirmed download and the delivery limit.\"\n}\n```",
+   "error": null,
+   "seconds": 35.8,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 13570,
+    "output_tokens": 7808,
+    "reasoning_tokens": 5269,
+    "cost": 0.0062153799999999995,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 11450
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13570,
+  "output_tokens": 7808,
+  "reasoning_tokens": 5269,
+  "cost": 0.0062153799999999995,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 11450
+ },
+ "seconds": 35.8
+}

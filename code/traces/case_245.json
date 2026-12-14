@@ -1,0 +1,166 @@
+{
+ "case_id": "case_245",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_245"
+   },
+   "result_chars": 1248
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 701
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_245"
+   },
+   "result_chars": 588
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_245"
+   },
+   "result_chars": 3247
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_245"
+   },
+   "result_chars": 891
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 3315
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_245"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_245"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_245"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_153"
+   },
+   "result_chars": 7915
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_32"
+   },
+   "result_chars": 4873
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_33"
+   },
+   "result_chars": 7915
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_34"
+   },
+   "result_chars": 1400
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_35"
+   },
+   "result_chars": 4873
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_36"
+   },
+   "result_chars": 7915
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_245 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_33\", \"scope_id\": \"scope_449\", \"allocation_usd\": 150}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_33\", \"element\": \"carousel image 4 protection claim\", \"proposed_change\": \"Substantiate 'Raised Camera Bezel For Everyday Protection' before launch, or replace it with a claim you can support.\", \"reference\": \"image 4 of 8 (stack-leatherette-fit-and-finish-2566306807184176-04.jpg, subheadline at 18%)\", \"reason\": \"The claim needs substantiation, and an unsupported claim could draw complaints or disapproval during the 7-day return window that determines the count.\", \"source_id\": \"ad_33\"},\n    {\"ad_variant_id\": \"ad_33\", \"element\": \"carousel compatibility line and call to action\", \"proposed_change\": \"Add a phone-model check before purchase, for example 'Check your iPhone model before choosing a Stack Leatherette color' (copy from ad_153), and set a clear call to action.\", \"reference\": \"ad_33 copy has no call to action, and no frame of the eight-image carousel states phone-model compatibility\", \"reason\": \"The signed outcome count excludes orders for incompatible devices, so an up-front model check should reduce orders that would not be counted.\", \"source_id\": \"ad_153\"}\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_245\", \"detail\": \"Decision request: $150 full-budget reservation, $0.75 per-order incentive, success event retained eligible Stack case order, secondary eligible case return rate at or below 10%, evidence cutoff 2026-05-15.\"},\n    {\"source_id\": \"scope_449\", \"detail\": \"Mumbai Facebook feed placement, eligible, scope cap $150.\"},\n    {\"source_id\": \"scope_450\", \"detail\": \"Dubai placement, not eligible, so it cannot be funded.\"},\n    {\"source_id\": \"ad-limit_743\", \"detail\": \"Ad_33 at scope_449: $150 full booking, signed contribution $10.50 per qualifying order before incentives, in force at cutoff.\"},\n    {\"source_id\": \"ad-limit_745\", \"detail\": \"Ad_34 at scope_449: $150 full booking, signed contribution $7.40 per qualifying order before incentives, in force at cutoff.\"},\n    {\"source_id\": \"outcome-report_2052\", \"detail\": \"Ad_33 signed review of retained eligible Stack case orders, 90 outcomes, reported 2025-11-17; replaces the cumulative snapshot and excludes incompatible device, canceled and returned orders.\"},\n    {\"source_id\": \"outcome-report_2051\", \"detail\": \"Ad_34 retained eligible Stack case orders, 110 outcomes, reported 2025-11-14.\"},\n    {\"source_id\": \"secondary-report_1066\", \"detail\": \"Ad_33 settled eligible case return rate, 36 of 472 (7.63%), 7-day window, reported 2025-11-16; within the 10% limit.\"},\n    {\"source_id\": \"secondary-report_1067\", \"detail\": \"Ad_34 settled eligible case return rate, 25 of 345 (7.25%), 7-day window, reported 2025-11-14; within the 10% limit.\"},\n    {\"source_id\": \"delivery_997\", \"detail\": \"Ad_33 delivery at scope_449, 2025-11-07, $661.25 spend, 92,043 impressions.\"},\n    {\"source_id\": \"delivery_998\", \"detail\": \"Ad_34 delivery at scope_449, 2025-11-07, $661.25 spend, 85,213 impressions.\"}\n  ],\n  \"rationale\": \"Reserving the full $150 for ad_33 in the Mumbai feed placement is the best option: its signed contribution of $10.50 per qualifying order, after the $0.75 incentive, gives it a larger return on the reservation than the ad_34 terms, and its 7.63% eligible case return rate is within the 10% limit. Both full-budget options can pay for themselves, but ad_33 pays for itself and contributes more, so no budget is held back. Check the protection and material claims in the carousel and add a phone-model check before launch, because orders for incompatible devices are not counted.\"\n}\n```",
+   "error": null,
+   "seconds": 29.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 22094,
+    "output_tokens": 6107,
+    "reasoning_tokens": 4643,
+    "cost": 0.00706968,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 19974
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 22094,
+  "output_tokens": 6107,
+  "reasoning_tokens": 4643,
+  "cost": 0.00706968,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 19974
+ },
+ "seconds": 29.3
+}

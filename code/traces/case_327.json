@@ -1,0 +1,222 @@
+{
+ "case_id": "case_327",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_327"
+   },
+   "result_chars": 723
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result_chars": 673
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_327"
+   },
+   "result_chars": 301
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_327"
+   },
+   "result_chars": 2477
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_327"
+   },
+   "result_chars": 273
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result_chars": 3840
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_327"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_327"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result_chars": 4568
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_327"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_171"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_172"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_189"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_190"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_216"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_217"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_86"
+   },
+   "result_chars": 1043
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_87"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_88"
+   },
+   "result_chars": 1209
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_89"
+   },
+   "result_chars": 1227
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_90"
+   },
+   "result_chars": 1043
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "result_chars": 1496
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_327 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_86\", \"scope_id\": \"scope_492\", \"allocation_usd\": 60}\n  ],\n  \"allocation_changes_from_candidate\": \"No change. The $60 allocation to ad_86 stands. The approved ceiling for ad_86 in scope_492 (ad-limit_104, effective 2026-11-16 and in force at the cutoff) caps it at $60. ad_85 stays unfunded because its first paid delivered eligible app order result (outcome-report_2206) settles on 2026-11-21, after the cutoff.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"element\": \"image\",\n      \"proposed_change\": \"Replace the red waist-twisting disc image with an apparel image before scaling this ad. The apparel image used by ad_85 is the closer visual match to this audience, but its Nike logo should be cleared for use first.\",\n      \"reference\": \"image, no text elements; red disc with magnetic dots and raised textures\",\n      \"reason\": \"The audience is new app shoppers who saved a clothing item, and the copy says 'Start with something for your home', while the image shows a pet-style accessory with no apparel or home context. The disc's magnetic and massage features may also draw health-claim scrutiny that the ad cannot substantiate.\",\n      \"source_id\": \"ad_86\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_327\", \"detail\": \"Decision deadline 2026-11-20; as-of cutoff 2026-11-17; primary objective is cost per first paid delivered eligible app order, with the secondary limit at 10% or below.\"},\n    {\"source_id\": \"scope_492\", \"detail\": \"Only eligible scope: Hyderabad, Facebook feed, new app shoppers who saved an eligible clothing item; scope cap $120.\"},\n    {\"source_id\": \"ad_86\", \"detail\": \"Fundable: 13 qualifying outcomes, primary cost per outcome $6.33 (confirmed), first-order delivery failure rate 8.22% against the 10% limit (meets limit).\"},\n    {\"source_id\": \"outcome-report_2205\", \"detail\": \"Confirmed count of 13 first paid delivered eligible app orders for ad_86, reported 2026-11-11.\"},\n    {\"source_id\": \"secondary-report_1134\", \"detail\": \"Confirmed first-order delivery failure rate for ad_86: 6 of 73 over a 3-day window, reported 2026-11-11.\"},\n    {\"source_id\": \"delivery_1065\", \"detail\": \"ad_86 delivery on 2026-11-06 with $82.23 spend, 12,154 impressions and 363 clicks.\"},\n    {\"source_id\": \"ad-limit_104\", \"detail\": \"Approved ceiling of $60 for ad_86 in scope_492, effective 2026-11-16 and in force at the cutoff.\"},\n    {\"source_id\": \"ad_85\", \"detail\": \"Not funded: primary cost per outcome is pending, and outcome-report_2206 settles 2026-11-21, after the cutoff and deadline. outcome-report_2207 was published after the cutoff and was not used.\"},\n    {\"source_id\": \"delivery_1064\", \"detail\": \"ad_85 delivery on 2026-11-06 with $82.23 spend and 113 first app order starts (outcome-report_2203), no confirmed outcome count yet.\"}\n  ],\n  \"rationale\": \"We can commit $60 of the $120 today, all to ad_86 in the Hyderabad Facebook feed scope. It has 13 confirmed first paid delivered eligible app orders at $6.33 each and a 8.22% first-order delivery failure rate, which is within the 10% limit. The remaining $60 stays unallocated because the $60 approved ceiling on ad_86 binds and no other ad has a confirmed result by the decision deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 21.2,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 14860,
+    "output_tokens": 4192,
+    "reasoning_tokens": 2871,
+    "cost": 0.00466538,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 12740
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 14860,
+  "output_tokens": 4192,
+  "reasoning_tokens": 2871,
+  "cost": 0.00466538,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 12740
+ },
+ "seconds": 21.2
+}

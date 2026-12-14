@@ -1,0 +1,191 @@
+{
+ "case_id": "case_74",
+ "source": "model_repaired",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_74"
+   },
+   "result_chars": 730
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 708
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_74"
+   },
+   "result_chars": 305
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_74"
+   },
+   "result_chars": 2660
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_74"
+   },
+   "result_chars": 273
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 1929
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_74"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_74"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_74"
+   },
+   "result_chars": 367
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "result_chars": 3239
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_129"
+   },
+   "result_chars": 3239
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_130"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_183"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_208"
+   },
+   "result_chars": 4146
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_209"
+   },
+   "result_chars": 3239
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_74 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_127\", \"scope_id\": \"scope_352\", \"allocation_usd\": 160}\n  ],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [\n    {\"ad_variant_id\": \"ad_127\", \"element\": \"opening frame and ad copy\", \"proposed_change\": \"Name the featured flavor on screen in the opening shot, and change the copy so it names both Salted Caramel and Affogato rather than Affogato alone.\", \"reference\": \"00:00-00:01\", \"reason\": \"The product is shown from 00:00 with no on-screen name. The flavor names and the 'NEW HERSHEY'S Creme Bars' overlay appear only at 00:11.5-00:14.8, and the ad copy mentions only Affogato, while the success event counts a retained order with either featured bar. No test has been run on this change, so it should be checked before it replaces the current creative.\", \"source_id\": \"video-segment_606\"}\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_74\", \"detail\": \"Client question asks to commit the last $160 today for retained orders with a featured Creme Bar, with a secondary limit of 10% or less and a minimum of 11 confirmed outcomes before funding an unproven option; evidence cutoff 2026-05-05, decision deadline 2026-05-09.\"},\n    {\"source_id\": \"scope_352\", \"detail\": \"Eligible US Northeast Instagram feed scope with no scope-level spend cap (max_spend_usd null).\"},\n    {\"source_id\": \"ad_127\", \"detail\": \"Client ad (15s video) with confirmed cost per outcome of 3.53 USD on 22 qualifying outcomes and substitution rate of 7.27% (4 of 55), which meets the 10% limit.\"},\n    {\"source_id\": \"ad_128\", \"detail\": \"Client ad (6s video) with confirmed cost per outcome of 5.97 USD on 13 qualifying outcomes and substitution rate of 8.11% (6 of 74), which meets the limit but is less efficient than ad_127.\"},\n    {\"source_id\": \"delivery_848\", \"detail\": \"Delivery of ad_127 on 2026-04-24 with 77.56 USD spend and 4,281 impressions.\"},\n    {\"source_id\": \"delivery_849\", \"detail\": \"Delivery of ad_128 on 2026-04-24 with 77.56 USD spend and 6,441 impressions.\"},\n    {\"source_id\": \"outcome-report_1708\", \"detail\": \"Final reconciled count of 22 unique retained orders containing a featured Creme Bar for ad_127, reported 2026-05-05, which is the measurement used for funding.\"},\n    {\"source_id\": \"outcome-report_1707\", \"detail\": \"Earlier ad_127 outcome report for the same event with no count, under open qualification review and superseded by outcome-report_1708.\"},\n    {\"source_id\": \"outcome-report_1706\", \"detail\": \"Ad_128 retained-order report of 13 outcomes, reported 2026-04-29.\"},\n    {\"source_id\": \"outcome-report_1704\", \"detail\": \"Ad_127 funnel report of 55 featured-bar orders placed, reported 2026-04-26.\"},\n    {\"source_id\": \"outcome-report_1705\", \"detail\": \"Ad_128 funnel report of 74 featured-bar orders placed, reported 2026-04-26.\"},\n    {\"source_id\": \"secondary-report_917\", \"detail\": \"Ad_127 featured bar substitution report: 4 of 55 over a 3-day window, reported 2026-04-30.\"},\n    {\"source_id\": \"secondary-report_918\", \"detail\": \"Ad_128 featured bar substitution report: 6 of 74 over a 3-day window, reported 2026-04-29.\"},\n    {\"source_id\": \"ad-limit_74\", \"detail\": \"Ad-specific ceiling of 80 USD on ad_128 in scope_352, effective 2026-05-04 and in force at the cutoff; ad_128 delivery spend is 77.56 USD against this ceiling.\"}\n  ],\n  \"rationale\": \"Committing the full $160 to ad_127 in scope_352 fits the cost-per-outcome objective, since it has the lowest confirmed cost per retained featured-bar order (3.53 USD on 22 final outcomes) and its substitution rate of 7.27% is under your 10% limit. Ad_128 is also within the limit but costs more per outcome and is close to its 80 USD ceiling, so it is not the better use of the remaining budget. The main creative issue to address is that ad_127's copy names only Affogato while the featured flavors are not named until late in the video.\"\n}\n```",
+   "error": null,
+   "seconds": 23.9,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 17715,
+    "output_tokens": 4771,
+    "reasoning_tokens": 3194,
+    "cost": 0.00552588,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 15595
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "message": "Your plan for case_74 failed these hard checks:\n- evidence video-segment_606: reported 2026-05-06 after as_of 2026-05-05\nHere was your answer:\n```json\n{\"allocations\": [{\"ad_variant_id\": \"ad_127\", \"scope_id\": \"scope_352\", \"allocation_usd\": 160}], \"allocation_changes_from_candidate\": \"none\", \"creative_recommendations\": [{\"ad_variant_id\": \"ad_127\", \"element\": \"opening frame and ad copy\", \"proposed_change\": \"Name the featured flavor on screen in the opening shot, and change the copy so it names both Salted Caramel and Affogato rather than Affogato alone.\", \"reference\": \"00:00-00:01\", \"reason\": \"The product is shown from 00:00 with no on-screen name. The flavor names and the 'NEW HERSHEY'S Creme Bars' overlay appear only at 00:11.5-00:14.8, and the ad copy mentions only Affogato, while the success event counts a retained order with either featured bar. No test has been run on this change, so it should be checked before it replaces the current creative.\", \"source_id\": \"video-segment_606\"}], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"case_74\", \"detail\": \"Client question asks to commit the last $160 today for retained orders with a featured Creme Bar, with a secondary limit of 10% or less and a minimum of 11 confirmed outcomes before funding an unproven option; evidence cutoff 2026-05-05, decision deadline 2026-05-09.\"}, {\"source_id\": \"scope_352\", \"detail\": \"Eligible US Northeast Instagram feed scope with no scope-level spend cap (max_spend_usd null).\"}, {\"source_id\": \"ad_127\", \"detail\": \"Client ad (15s video) with confirmed cost per outcome of 3.53 USD on 22 qualifying outcomes and substitution rate of 7.27% (4 of 55), which meets the 10% limit.\"}, {\"source_id\": \"ad_128\", \"detail\": \"Client ad (6s video) with confirmed cost per outcome of 5.97 USD on 13 qualifying outcomes and substitution rate of 8.11% (6 of 74), which meets the limit but is less efficient than ad_127.\"}, {\"source_id\": \"delivery_848\", \"detail\": \"Delivery of ad_127 on 2026-04-24 with 77.56 USD spend and 4,281 impressions.\"}, {\"source_id\": \"delivery_849\", \"detail\": \"Delivery of ad_128 on 2026-04-24 with 77.56 USD spend and 6,441 impressions.\"}, {\"source_id\": \"outcome-report_1708\", \"detail\": \"Final reconciled count of 22 unique retained orders containing a featured Creme Bar for ad_127, reported 2026-05-05, which is the measurement used for funding.\"}, {\"source_id\": \"outcome-report_1707\", \"detail\": \"Earlier ad_127 outcome report for the same event with no count, under open qualification review and superseded by outcome-report_1708.\"}, {\"source_id\": \"outcome-report_1706\", \"detail\": \"Ad_128 retained-order report of 13 outcomes, reported 2026-04-29.\"}, {\"source_id\": \"outcome-report_1704\", \"detail\": \"Ad_127 funnel report of 55 featured-bar orders placed, reported 2026-04-26.\"}, {\"source_id\": \"outcome-report_1705\", \"detail\": \"Ad_128 funnel report of 74 featured-bar orders placed, reported 2026-04-26.\"}, {\"source_id\": \"secondary-report_917\", \"detail\": \"Ad_127 featured bar substitution report: 4 of 55 over a 3-day window, reported 2026-04-30.\"}, {\"source_id\": \"secondary-report_918\", \"detail\": \"Ad_128 featured bar substitution report: 6 of 74 over a 3-day window, reported 2026-04-29.\"}, {\"source_id\": \"ad-limit_74\", \"detail\": \"Ad-specific ceiling of 80 USD on ad_128 in scope_352, effective 2026-05-04 and in force at the cutoff; ad_128 delivery spend is 77.56 USD against this ceiling.\"}], \"rationale\": \"Committing the full $160 to ad_127 in scope_352 fits the cost-per-outcome objective, since it has the lowest confirmed cost per retained featured-bar order (3.53 USD on 22 final outcomes) and its substitution rate of 7.27% is under your 10% limit. Ad_128 is also within the limit but costs more per outcome and is close to its 80 USD ceiling, so it is not the better use of the remaining budget. The main creative issue to address is that ad_127's copy names only Affogato while the featured flavors are not named until late in the video.\"}\n```\nReturn the corrected JSON object o",
+   "text": "```json\n{\"allocations\": [{\"ad_variant_id\": \"ad_127\", \"scope_id\": \"scope_352\", \"allocation_usd\": 160}], \"allocation_changes_from_candidate\": \"none\", \"creative_recommendations\": [{\"ad_variant_id\": \"ad_127\", \"element\": \"ad copy\", \"proposed_change\": \"Change the copy so it names both featured flavors, Salted Caramel and Affogato, instead of Affogato alone.\", \"reference\": \"Pick up an Affogato HERSHEY'S Creme Bar on your next grocery order.\", \"reason\": \"The success event counts a retained order with either featured Creme Bar, but the current copy mentions only Affogato. This change has not been tested, so check it against the current creative before replacing it.\", \"source_id\": \"ad_127\"}], \"comparisons\": [], \"evidence_refs\": [{\"source_id\": \"case_74\", \"detail\": \"Client question asks to commit the last $160 today for retained orders with a featured Creme Bar, with a secondary limit of 10% or less and a minimum of 11 confirmed outcomes before funding an unproven option; evidence cutoff 2026-05-05, decision deadline 2026-05-09.\"}, {\"source_id\": \"scope_352\", \"detail\": \"Eligible US Northeast Instagram feed scope with no scope-level spend cap (max_spend_usd null).\"}, {\"source_id\": \"ad_127\", \"detail\": \"Client ad (15s video) with confirmed cost per outcome of 3.53 USD on 22 qualifying outcomes and substitution rate of 7.27% (4 of 55), which meets the 10% limit.\"}, {\"source_id\": \"ad_128\", \"detail\": \"Client ad (6s video) with confirmed cost per outcome of 5.97 USD on 13 qualifying outcomes and substitution rate of 8.11% (6 of 74), which meets the limit but is less efficient than ad_127.\"}, {\"source_id\": \"delivery_848\", \"detail\": \"Delivery of ad_127 on 2026-04-24 with 77.56 USD spend and 4,281 impressions.\"}, {\"source_id\": \"delivery_849\", \"detail\": \"Delivery of ad_128 on 2026-04-24 with 77.56 USD spend and 6,441 impressions.\"}, {\"source_id\": \"outcome-report_1708\", \"detail\": \"Final reconciled count of 22 unique retained orders containing a featured Creme Bar for ad_127, reported 2026-05-05, which is the measurement used for funding.\"}, {\"source_id\": \"outcome-report_1707\", \"detail\": \"Earlier ad_127 outcome report for the same event with no count, under open qualification review and superseded by outcome-report_1708.\"}, {\"source_id\": \"outcome-report_1706\", \"detail\": \"Ad_128 retained-order report of 13 outcomes, reported 2026-04-29.\"}, {\"source_id\": \"outcome-report_1704\", \"detail\": \"Ad_127 funnel report of 55 featured-bar orders placed, reported 2026-04-26.\"}, {\"source_id\": \"outcome-report_1705\", \"detail\": \"Ad_128 funnel report of 74 featured-bar orders placed, reported 2026-04-26.\"}, {\"source_id\": \"secondary-report_917\", \"detail\": \"Ad_127 featured bar substitution report: 4 of 55 over a 3-day window, reported 2026-04-30.\"}, {\"source_id\": \"secondary-report_918\", \"detail\": \"Ad_128 featured bar substitution report: 6 of 74 over a 3-day window, reported 2026-04-29.\"}, {\"source_id\": \"ad-limit_74\", \"detail\": \"Ad-specific ceiling of 80 USD on ad_128 in scope_352, effective 2026-05-04 and in force at the cutoff; ad_128 delivery spend is 77.56 USD against this ceiling.\"}], \"rationale\": \"Committing the full $160 to ad_127 in scope_352 fits the cost-per-outcome objective, since it has the lowest confirmed cost per retained featured-bar order (3.53 USD on 22 final outcomes) and its substitution rate of 7.27% is under your 10% limit. Ad_128 also meets the limit but costs more per outcome and is close to its 80 USD ceiling, so it is not the better use of the remaining budget. The copy for ad_127 mentions only Affogato, while the success event counts either featured bar, so the copy change above is worth checking before it replaces the current creative.\"}\n```",
+   "error": null,
+   "seconds": 13.3,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 19294,
+    "output_tokens": 2567,
+    "reasoning_tokens": 1080,
+    "cost": 0.00473968,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 17174
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 2,
+  "input_tokens": 37009,
+  "output_tokens": 7338,
+  "reasoning_tokens": 4274,
+  "cost": 0.01026556,
+  "cache_read_input_tokens": 4236,
+  "cache_creation_input_tokens": 32769
+ },
+ "seconds": 37.2
+}

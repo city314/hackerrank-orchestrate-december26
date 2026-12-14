@@ -1,0 +1,158 @@
+{
+ "case_id": "case_150",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_150"
+   },
+   "result_chars": 741
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 830
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_150"
+   },
+   "result_chars": 599
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_150"
+   },
+   "result_chars": 3800
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_150"
+   },
+   "result_chars": 546
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 1652
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_150"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_150"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_150"
+   },
+   "result_chars": 454
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_159"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "result_chars": 4993
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_52"
+   },
+   "result_chars": 3153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_53"
+   },
+   "result_chars": 4993
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_150 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_50\", \"scope_id\": \"scope_723\", \"allocation_usd\": 62},\n    {\"ad_variant_id\": \"ad_51\", \"scope_id\": \"scope_724\", \"allocation_usd\": 35}\n  ],\n  \"allocation_changes_from_candidate\": \"none. The planning deck's credit to ad_51 is labelled as a planning attribution that still needs confirmation in the delivery and outcome reports, so it cannot override the confirmed results. Its 184 count matches ad_50's confirmed retained-order count in outcome-report_2977, which suggests the deck may have mislabelled the creative. Funding ad_51 in scope_723 would not add spend, because that scope is already filled to its $62 cap by ad_50.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_150\", \"detail\": \"Question on the retained eligible playset outcome, $125 budget, net value objective, late gift delivery rate at or below 8.0%.\"},\n    {\"source_id\": \"scope_723\", \"detail\": \"Northeast, Instagram feed, tablet, eligible, scope cap $62.\"},\n    {\"source_id\": \"scope_724\", \"detail\": \"Midwest, Instagram feed, mobile, eligible, scope cap $35.\"},\n    {\"source_id\": \"delivery_1414\", \"detail\": \"ad_50 in scope_723, $589.20 spend, 2026-11-27 delivery.\"},\n    {\"source_id\": \"delivery_1415\", \"detail\": \"ad_51 in scope_723, $589.20 spend, 2026-11-27 delivery.\"},\n    {\"source_id\": \"delivery_1416\", \"detail\": \"ad_51 in scope_724, $626.00 spend, 2026-11-27 delivery.\"},\n    {\"source_id\": \"outcome-report_2977\", \"detail\": \"ad_50 in scope_723: 184 retained eligible playset orders, reported 2026-12-04, primary net value $4,194.80.\"},\n    {\"source_id\": \"outcome-report_2979\", \"detail\": \"ad_51 in scope_723: 136 retained eligible playset orders, reported 2026-12-04, primary net value $2,946.80.\"},\n    {\"source_id\": \"outcome-report_2981\", \"detail\": \"ad_51 in scope_724: 112 retained eligible playset orders, reported 2026-12-04, primary net value $2,286.00.\"},\n    {\"source_id\": \"outcome-report_2982\", \"detail\": \"Planning deck attribution of 184 outcomes to ad_51 across two deliveries, reported 2026-12-06. Not a confirmed outcome report and not used for funding.\"},\n    {\"source_id\": \"secondary-report_1483\", \"detail\": \"ad_50 in scope_723: late gift delivery rate 5.88% (32 of 544), within the 8.0% limit.\"},\n    {\"source_id\": \"secondary-report_1484\", \"detail\": \"ad_51 in scope_723: late gift delivery rate 5.45% (36 of 660), within the 8.0% limit.\"},\n    {\"source_id\": \"secondary-report_1485\", \"detail\": \"ad_51 in scope_724: late gift delivery rate 5.43% (49 of 903), within the 8.0% limit.\"},\n    {\"source_id\": \"ad-limit_184\", \"detail\": \"ad_50 in scope_723: limit $62.00, in force at the 2026-12-17 cutoff.\"},\n    {\"source_id\": \"ad-limit_185\", \"detail\": \"ad_51 in scope_723: limit $62.00, in force at the 2026-12-17 cutoff. No ad-specific limit was published for ad_51 in scope_724, so the $35 scope cap applies.\"},\n    {\"source_id\": \"ad_50\", \"detail\": \"Cozy Cottage video, copy promising a delivery check before ordering, Shop now CTA.\"},\n    {\"source_id\": \"ad_51\", \"detail\": \"Country Home video, copy about the Country Home set, Shop Now CTA.\"}\n  ],\n  \"rationale\": \"We recommend funding the Cozy Cottage creative (ad_50) in the Northeast tablet audience at $62, its full scope cap, because it produced the most retained eligible playset orders and the highest net value with a late-delivery rate of 5.88%, inside the 8.0% limit. We recommend the Country Home creative (ad_51) in the Midwest mobile audience at $35, its full scope cap, since it also meets the late-delivery limit at 5.43% and is the only confirmed option in that market. The two allocations total $97, and the remaining $28 stays unallocated because both approved markets are already at their caps.\"\n}\n```",
+   "error": null,
+   "seconds": 22.5,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 14991,
+    "output_tokens": 4645,
+    "reasoning_tokens": 3081,
+    "cost": 0.005320500000000001,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 14989
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 14991,
+  "output_tokens": 4645,
+  "reasoning_tokens": 3081,
+  "cost": 0.005320500000000001,
+  "cache_read_input_tokens": 0,
+  "cache_creation_input_tokens": 14989
+ },
+ "seconds": 22.6
+}

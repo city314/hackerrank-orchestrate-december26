@@ -1,0 +1,158 @@
+{
+ "case_id": "case_402",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_402"
+   },
+   "result_chars": 865
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result_chars": 658
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_402"
+   },
+   "result_chars": 649
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_402"
+   },
+   "result_chars": 3578
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_402"
+   },
+   "result_chars": 1099
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result_chars": 1488
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_402"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_402"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_402"
+   },
+   "result_chars": 456
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_166"
+   },
+   "result_chars": 2153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_67"
+   },
+   "result_chars": 2153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_68"
+   },
+   "result_chars": 2670
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_69"
+   },
+   "result_chars": 2153
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_70"
+   },
+   "result_chars": 2670
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_402 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_67\", \"scope_id\": \"scope_1425\", \"allocation_usd\": 52},\n    {\"ad_variant_id\": \"ad_68\", \"scope_id\": \"scope_1426\", \"allocation_usd\": 83}\n  ],\n  \"allocation_changes_from_candidate\": \"none. Both allocations use the spend clearances in force at the 16 December cutoff: $52 for ad_67 in Greater London (ad-limit_574, effective 15 December) and $83 for ad_68 in the West Midlands (ad-limit_575, effective 15 December). The $145 Greater London limit (ad-limit_576) takes effect on 20 December, after the cutoff, so it cannot support spend today. The $10 left unallocated has no fundable ad with room under its limit.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"element\": \"opening before the festive montage\",\n      \"proposed_change\": \"Add a short retailer-availability line (for example, 'Check if the featured multipack is at your retailer') as the first on-screen text, before the festive dancing starts, and keep the rest of the montage unchanged.\",\n      \"reference\": \"00:00-00:02\",\n      \"reason\": \"The ad_68 copy already asks shoppers to check whether the multipack is available from their retailer, but the video's first 2.68 seconds show only dancing with no retailer text. Testing the availability line before the montage answers the draft question directly.\",\n      \"source_id\": \"video-segment_171\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"current opening: festive montage from 0:00 (ad_68 video)\", \"retailer availability line at 0:00-0:02, then the same festive montage\"],\n      \"varied\": [\"whether retailer availability appears before the festive montage\"],\n      \"held_fixed\": [\"the festive-plans-2 video footage from 0:02 onward\", \"the call to action\", \"the ad_68 copy\", \"the scope_1426 audience, placement and device settings\"],\n      \"decision_rule\": \"Switch funding to the availability-first version only if it meets the stock-related cancellation limit (8% or lower) and has a lower cost per fulfilled featured multipack order than the current opening, with both results confirmed in the outcome and secondary reports.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_402\", \"detail\": \"Question on splitting $145 across the two approved markets, with a fulfilled featured multipack order as the success event and stock-related cancellation rate at or below 8% as the secondary limit.\"},\n    {\"source_id\": \"scope_1425\", \"detail\": \"Greater London, Instagram feed, eligible, with a scope cap of $145.\"},\n    {\"source_id\": \"scope_1426\", \"detail\": \"West Midlands, Instagram feed, eligible, with a scope cap of $145.\"},\n    {\"source_id\": \"ad-limit_574\", \"detail\": \"ad_67 in scope_1425 capped at $52, effective 15 December and in force at the cutoff.\"},\n    {\"source_id\": \"ad-limit_575\", \"detail\": \"ad_68 in scope_1426 capped at $83, effective 15 December and in force at the cutoff.\"},\n    {\"source_id\": \"ad-limit_576\", \"detail\": \"ad_67 in scope_1425 would rise to $145, but it takes effect 20 December and is not in force at the cutoff.\"},\n    {\"source_id\": \"ad-limit_573\", \"detail\": \"Earlier provisional $67 limit for ad_67, superseded by the 15 December clearance (ad-limit_574).\"},\n    {\"source_id\": \"delivery_2430\", \"detail\": \"ad_67 in scope_1425, delivered 5 December, $1,622.61 spend.\"},\n    {\"source_id\": \"delivery_2431\", \"detail\": \"ad_68 in scope_1426, delivered 5 December, $1,622.61 spend.\"},\n    {\"source_id\": \"outcome-report_5096\", \"detail\": \"ad_67 in scope_1425 had 231 fulfilled featured multipack orders, reported 10 December; cost per outcome $7.02.\"},\n    {\"source_id\": \"outcome-report_5098\", \"detail\": \"ad_68 in scope_1426 had 154 fulfilled featured multipack orders, reported 10 December; cost per outcome $10.54.\"},\n    {\"source_id\": \"secondary-report_2441\", \"detail\": \"ad_67 stock-related cancellation rate 5.33% (44 of 825), within the 8% limit, reported 8 December.\"},\n    {\"source_id\": \"secondary-report_2442\", \"detail\": \"ad_68 stock-related cancellation rate 4.88% (44 of 902), within the 8% limit, reported 10 December.\"},\n    {\"source_id\": \"secondary-report_2443\", \"detail\": \"ad_70 stock-related cancellation rate 13.04% (165 of 1,265), above the 8% limit, so ad_70 cannot be funded despite 319 outcomes at $5.09.\"},\n    {\"source_id\": \"video-segment_171\", \"detail\": \"ad_68 video, 00:00-02:68: festive dancing with no on-screen text, product visible from the start.\"},\n    {\"source_id\": \"video-segment_173\", \"detail\": \"ad_67 video, 00:00-02:68: festive dancing with no on-screen text, product visible from the start.\"}\n  ],\n  \"rationale\": \"We recommend $52 for ad_67 in Greater London and $83 for ad_68 in the West Midlands, a total of $135 of your $145, with the remaining $10 unallocated because both ads have reached their current spend clearances. Both funded ads meet the 8% stock-related cancellation limit, and ad_70 is excluded because it does not. The proposed retailer-availability test should not change today's spend: it has not been approved or run, and the most recent reports show about five days from delivery to outcome reporting, so a new result is unlikely before the 19 December deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 25.6,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 12139,
+    "output_tokens": 5287,
+    "reasoning_tokens": 3279,
+    "cost": 0.00466868,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 10019
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12139,
+  "output_tokens": 5287,
+  "reasoning_tokens": 3279,
+  "cost": 0.00466868,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 10019
+ },
+ "seconds": 25.6
+}

@@ -1,0 +1,118 @@
+{
+ "case_id": "case_263",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_263"
+   },
+   "result_chars": 804
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result_chars": 723
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_263"
+   },
+   "result_chars": 616
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_263"
+   },
+   "result_chars": 3407
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_263"
+   },
+   "result_chars": 272
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result_chars": 1435
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_263"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_263"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_263"
+   },
+   "result_chars": 366
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_263 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_61\", \"scope_id\": \"scope_459\", \"allocation_usd\": 67}],\n  \"allocation_changes_from_candidate\": \"none\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_263\", \"detail\": \"Decision deadline 2026-04-10, evidence cutoff 2026-04-07, budget USD 135, primary metric cost per first confirmed two-channel cross-post, secondary limit 12.0% or lower.\"},\n    {\"source_id\": \"scope_459\", \"detail\": \"US Eastern, eligible, no scope-level cap; hosts the only fundable pair.\"},\n    {\"source_id\": \"scope_460\", \"detail\": \"US Pacific, not eligible, so ad_58 there cannot be funded despite a confirmed result of $16.57 per outcome.\"},\n    {\"source_id\": \"delivery_1014\", \"detail\": \"ad_61 in scope_459 delivered 2026-03-25 for $314.84 with 29,098 impressions.\"},\n    {\"source_id\": \"outcome-report_2089\", \"detail\": \"ad_61 in scope_459 reported 44 confirmed first two-channel cross-posts on 2026-03-30, giving a confirmed $7.16 per outcome.\"},\n    {\"source_id\": \"secondary-report_1083\", \"detail\": \"ad_61 in scope_459 two-channel publication failure rate of 36 of 356, or 10.11%, within the 12.0% limit.\"},\n    {\"source_id\": \"ad-limit_99\", \"detail\": \"Caps ad_61 in scope_459 at USD 67.00, effective 2026-04-06 and in force at the cutoff.\"},\n    {\"source_id\": \"delivery_1013\", \"detail\": \"ad_58 in scope_459 delivered 2026-03-25 for $265.16; no confirmed outcome result is available.\"},\n    {\"source_id\": \"outcome-report_2090\", \"detail\": \"ad_58 in scope_459 first two-channel cross-post report is still under qualification review and settles 2026-04-11, after the decision deadline.\"},\n    {\"source_id\": \"outcome-report_2094\", \"detail\": \"Dashboard display count of 0 for ad_58 in scope_459 is a placeholder; the signed qualifying outcome report controls the decision.\"},\n    {\"source_id\": \"secondary-report_1082\", \"detail\": \"ad_58 in scope_459 failure rate of 26 of 252, or 10.32%, within the limit, but the primary result is still pending.\"}\n  ],\n  \"rationale\": \"We recommend committing USD 67 now to ad_61 in US Eastern, which is the only pair with a confirmed cost of $7.16 per first two-channel cross-post and a failure rate of 10.11%, under the 12% limit, and it stays within its current ceiling. The remaining budget stays unallocated because no other pair has a confirmed primary result that can be reported before the April 10 deadline. We are not recommending a follow-up creative test for ad_58 yet, since its outcome report settles on April 11 and no settled count of zero exists to justify one.\"\n}\n```",
+   "error": null,
+   "seconds": 13.6,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 6384,
+    "output_tokens": 2444,
+    "reasoning_tokens": 1391,
+    "cost": 0.00209618,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 4264
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6384,
+  "output_tokens": 2444,
+  "reasoning_tokens": 1391,
+  "cost": 0.00209618,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 4264
+ },
+ "seconds": 13.6
+}

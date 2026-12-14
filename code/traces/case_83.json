@@ -1,0 +1,182 @@
+{
+ "case_id": "case_83",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_83"
+   },
+   "result_chars": 791
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result_chars": 681
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_83"
+   },
+   "result_chars": 644
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_83"
+   },
+   "result_chars": 3315
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_83"
+   },
+   "result_chars": 272
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result_chars": 2338
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_83"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_83"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result_chars": 3772
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_83"
+   },
+   "result_chars": 366
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_168"
+   },
+   "result_chars": 1353
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_169"
+   },
+   "result_chars": 1353
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "result_chars": 1353
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "result_chars": 1747
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "result_chars": 1717
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "result_chars": 1925
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_79"
+   },
+   "result_chars": 1353
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_80"
+   },
+   "result_chars": 1747
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_83 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [{\"ad_variant_id\": \"ad_76\", \"scope_id\": \"scope_356\", \"allocation_usd\": 77}],\n  \"allocation_changes_from_candidate\": \"none. The $77 allocation to ad_76 in scope_356 stands because ad-limit_76 caps this delivery line at $77, in force at the 2026-04-22 cutoff. No other pair is fundable by the cutoff: ad_75 in scope_356 has a pending primary result that settles on 2026-04-27, and scope_357 is not eligible. The remaining $78 stays unallocated.\",\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_83\", \"detail\": \"Question asks whether to revise the next creative and what to do with the test; primary metric is cost per attended eligible Kangoo E-Tech test drive; budget $155; secondary limit dealer_no_show_rate <= 18%; decision deadline 2026-04-26.\"},\n    {\"source_id\": \"scope_356\", \"detail\": \"Greater London, Instagram Stories, eligible; scope cap $155 (the full budget).\"},\n    {\"source_id\": \"scope_357\", \"detail\": \"West Midlands, Android, not eligible; no spend can be funded there.\"},\n    {\"source_id\": \"ad-limit_76\", \"detail\": \"Ad limit $77 for ad_76 in scope_356, effective 2026-04-21, in force at cutoff; caps this allocation.\"},\n    {\"source_id\": \"delivery_856\", \"detail\": \"ad_76 in scope_356 delivered 2026-04-09 with $764.64 spend, 55,160 impressions and 1,860 clicks.\"},\n    {\"source_id\": \"outcome-report_1723\", \"detail\": \"ad_76 in scope_356: 66 confirmed attended eligible Kangoo E-Tech test drives, reported 2026-04-17; cost per outcome 11.59 USD.\"},\n    {\"source_id\": \"outcome-report_1722\", \"detail\": \"ad_76 in scope_356: 452 test drives booked, reported 2026-04-12.\"},\n    {\"source_id\": \"secondary-report_925\", \"detail\": \"ad_76 in scope_356: dealer no-show rate 15.93% (72 of 452), 3-day window, reported 2026-04-14; meets the 18% limit.\"},\n    {\"source_id\": \"delivery_855\", \"detail\": \"ad_75 in scope_356 delivered 2026-04-09 with $643.86 spend; not funded, since its primary result is pending.\"},\n    {\"source_id\": \"outcome-report_1724\", \"detail\": \"ad_75 in scope_356: attended eligible test drive report reported 2026-04-19, still pending with settlement on 2026-04-27, after the 2026-04-26 deadline.\"},\n    {\"source_id\": \"secondary-report_924\", \"detail\": \"ad_75 in scope_356: dealer no-show rate 15.57% (19 of 122), meets the limit, but this does not make it fundable while the primary is pending.\"},\n    {\"source_id\": \"outcome-report_1728\", \"detail\": \"Dashboard display count of 0 is a placeholder and does not control the decision, so it was not used as a settled zero count.\"},\n    {\"source_id\": \"delivery_857\", \"detail\": \"ad_75 in scope_357 delivered 2026-03-31 with $321.96 spend; not fundable because the scope is not eligible.\"},\n    {\"source_id\": \"ad_76\", \"detail\": \"Renault copy 'Run a small fleet? Book a Kangoo E-Tech electric test drive...' with the 'Book Now' CTA, the ad that produced the confirmed outcomes.\"},\n    {\"source_id\": \"ad_75\", \"detail\": \"Renault copy without a small-fleet hook, 'Learn More' CTA; its result remains pending at the cutoff.\"}\n  ],\n  \"rationale\": \"Commit $77 to ad_76 in Greater London, the only ad with a confirmed cost per attended eligible test drive of $11.59 and a dealer no-show rate of 15.93%, which meets the 18% limit. That is the ceiling set by the current ad limit, so $78 of the $155 budget stays unallocated until a further ad result is confirmed. We do not recommend revising the creative or starting a follow-up test for ad_75 now, because its primary result is still pending and settles on 2026-04-27, after the 2026-04-26 decision deadline.\"\n}\n```",
+   "error": null,
+   "seconds": 17.8,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 13384,
+    "output_tokens": 3692,
+    "reasoning_tokens": 2204,
+    "cost": 0.00412018,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 11264
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13384,
+  "output_tokens": 3692,
+  "reasoning_tokens": 2204,
+  "cost": 0.00412018,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 11264
+ },
+ "seconds": 17.8
+}

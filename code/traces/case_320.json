@@ -1,0 +1,192 @@
+{
+ "case_id": "case_320",
+ "source": "model",
+ "tool_calls": [
+  {
+   "type": "tool_call",
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_320"
+   },
+   "result_chars": 899
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result_chars": 642
+  },
+  {
+   "type": "tool_call",
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_320"
+   },
+   "result_chars": 606
+  },
+  {
+   "type": "tool_call",
+   "tool": "query_performance",
+   "args": {
+    "case_id": "case_320"
+   },
+   "result_chars": 3609
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_320"
+   },
+   "result_chars": 1103
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ads",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result_chars": 2592
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_ab_tests",
+   "args": {
+    "case_id": "case_320"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_video_segments",
+   "args": {
+    "case_id": "case_320"
+   },
+   "result_chars": 2
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_peer_benchmarks",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result_chars": 4693
+  },
+  {
+   "type": "tool_call",
+   "tool": "get_candidate_plan",
+   "args": {
+    "case_id": "case_320"
+   },
+   "result_chars": 458
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_117"
+   },
+   "result_chars": 1494
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_118"
+   },
+   "result_chars": 5449
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_119"
+   },
+   "result_chars": 1440
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_120"
+   },
+   "result_chars": 5449
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_121"
+   },
+   "result_chars": 1494
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_122"
+   },
+   "result_chars": 1721
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_181"
+   },
+   "result_chars": 1494
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_200"
+   },
+   "result_chars": 5449
+  },
+  {
+   "type": "tool_call",
+   "tool": "inspect_creative",
+   "args": {
+    "ad_id": "ad_201"
+   },
+   "result_chars": 5449
+  }
+ ],
+ "model_attempts": [
+  {
+   "message": "Write the campaign plan for case_320 from the attached evidence bundle. Follow your instructions and reply with the JSON object only.",
+   "text": "```json\n{\n  \"allocations\": [\n    {\"ad_variant_id\": \"ad_117\", \"scope_id\": \"scope_1407\", \"allocation_usd\": 55},\n    {\"ad_variant_id\": \"ad_118\", \"scope_id\": \"scope_1408\", \"allocation_usd\": 85}\n  ],\n  \"allocation_changes_from_candidate\": \"none. Limit ad-limit_538 ($55, in force at the cutoff) replaces the earlier provisional limit ad-limit_537 ($70) for ad_117 in California, and ad-limit_540 ($150) is not in force until 2026-07-18, so the $55 cap applies. The Florida placement's $85 limit (ad-limit_539) is below its $130 scope cap, so it sets the amount. Both pairs have confirmed primary results and secondary return rates within the 10% limit, and the remaining $10 has no fundable pair to take it.\",\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"element\": \"video opening\",\n      \"proposed_change\": \"In the test arm, show the JBL Soundgear Clips on the ear within the first 2.4 seconds, keeping the sister getaway scene and the copy line 'Take a closer look at the fit of JBL Soundgear Clips.' Test a new first shot, not a new storyline.\",\n      \"reference\": \"00:00-00:02\",\n      \"reason\": \"The current opening is an airport embrace with no product, and the product first appears at 00:06. The fit-focused copy on ad_117 converts at a lower cost per retained order than the same video with a different line on ad_121, which failed the return limit.\",\n      \"source_id\": \"ad_117\"\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"element\": \"product close-up in the training video\",\n      \"proposed_change\": \"Keep the existing ear close-up as a reference point for the fit test, since it shows the clip sitting on the ear in a use-case scene.\",\n      \"reference\": \"00:33-00:35\",\n      \"reason\": \"A clip-on ear shot appears in this window of the Florida ad, which is the only fundable placement in that market, so it shows how the fit appears in context.\",\n      \"source_id\": \"ad_118\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"current opening: airport embrace with the product first shown at 00:06 (ad_117 video)\",\n        \"ear-fit opening: the Soundgear Clips on the ear within the first 2.4 seconds, same sister getaway scene\"\n      ],\n      \"varied\": [\"first-shot content (0-2.4 seconds)\"],\n      \"held_fixed\": [\n        \"sister getaway use case and storyline\",\n        \"copy line 'Take a closer look at the fit of JBL Soundgear Clips.'\",\n        \"CTA 'Shop now'\",\n        \"Instagram feed placement\",\n        \"California audience (scope_1407) and Florida audience (scope_1408)\"\n      ],\n      \"decision_rule\": \"Shift the next allocation toward the ear-fit opening only if it meets the 10% eligible return-rate limit and has a lower cost per retained eligible Soundgear Clips order than the current opening in the same scope. Otherwise keep the current opening.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_320\", \"detail\": \"Question asks for a $150 split across two approved markets, with the primary success event as a retained eligible Soundgear Clips order and a return-rate limit of 10% or less.\"},\n    {\"source_id\": \"campaign_25\", \"detail\": \"Brief sets a cost-per-retained-order goal and a decision deadline before the featured stock refresh.\"},\n    {\"source_id\": \"scope_1407\", \"detail\": \"California, Instagram feed, eligible, no scope-level cap.\"},\n    {\"source_id\": \"scope_1408\", \"detail\": \"Florida, Instagram feed, eligible, scope cap $130.\"},\n    {\"source_id\": \"ad-limit_538\", \"detail\": \"California limit for ad_117 at $55, effective 2026-07-13, in force at the cutoff.\"},\n    {\"source_id\": \"ad-limit_537\", \"detail\": \"Earlier provisional California limit for ad_117 at $70, superseded by ad-limit_538.\"},\n    {\"source_id\": \"ad-limit_540\", \"detail\": \"California limit for ad_117 at $150, effective 2026-07-18, not in force at the cutoff.\"},\n    {\"source_id\": \"ad-limit_539\", \"detail\": \"Florida limit for ad_118 at $85, effective 2026-07-13, in force at the cutoff.\"},\n    {\"source_id\": \"delivery_2410\", \"detail\": \"ad_117 in California: $349.35 spend, 23,572 impressions, 840 clicks.\"},\n    {\"source_id\": \"delivery_2411\", \"detail\": \"ad_118 in Florida: $349.35 spend, 20,822 impressions, 1,105 clicks.\"},\n    {\"source_id\": \"outcome-report_5056\", \"detail\": \"ad_117 California: 110 retained eligible Soundgear Clips orders, reported 2026-07-10.\"},\n    {\"source_id\": \"outcome-report_5058\", \"detail\": \"ad_118 Florida: 75 retained eligible Soundgear Clips orders, reported 2026-07-10.\"},\n    {\"source_id\": \"secondary-report_2421\", \"detail\": \"ad_117 California: eligible return rate 10 of 155 (6.45%), 7-day window, reported 2026-07-10.\"},\n    {\"source_id\": \"secondary-report_2422\", \"detail\": \"ad_118 Florida: eligible return rate 15 of 225 (6.67%), 7-day window, reported 2026-07-12.\"},\n    {\"source_id\": \"ad_117\", \"detail\": \"Video (getaway), copy 'Take a closer look at the fit of JBL Soundgear Clips.' Cost per retained order 3.18 USD, return rate 6.45%.\"},\n    {\"source_id\": \"ad_118\", \"detail\": \"Video (training), copy about everyday setting. Cost per retained order 4.66 USD, return rate 6.67%.\"},\n    {\"source_id\": \"ad_121\", \"detail\": \"Same getaway video as ad_117 with a different copy line. Return rate 14.94% and fails the limit, so it is not fundable.\"},\n    {\"source_id\": \"ad_181\", \"detail\": \"Same getaway video with copy 'See how the clip sits around your ear before choosing a pair.' No performance results at the cutoff, so it cannot be funded yet.\"}\n  ],\n  \"rationale\": \"Spend $55 on the fit-focused getaway ad in California and $85 on the training ad in Florida, which is $140 of the $150 budget. Both ads have confirmed cost-per-retained-order results and return rates under 10%, so they are the only pairs supported by the evidence, and the $10 remaining stays unallocated because neither ad can take more under its current limit. The proposed opening test should not change today's spend, since it has no results yet; approve it only if it can run with the same use case and copy, and use its results to decide future allocation.\"\n}\n```",
+   "error": null,
+   "seconds": 29.5,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 21321,
+    "output_tokens": 6062,
+    "reasoning_tokens": 3684,
+    "cost": 0.006892580000000001,
+    "cache_read_input_tokens": 2118,
+    "cache_creation_input_tokens": 19201
+   },
+   "tools_called": [],
+   "model": "claude-haiku-5-5"
+  }
+ ],
+ "notes": [
+  "dropped evidence ref campaign_25: unknown id"
+ ],
+ "verifier_errors": [],
+ "verifier_warnings": [],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 21321,
+  "output_tokens": 6062,
+  "reasoning_tokens": 3684,
+  "cost": 0.006892580000000001,
+  "cache_read_input_tokens": 2118,
+  "cache_creation_input_tokens": 19201
+ },
+ "seconds": 29.5
+}
