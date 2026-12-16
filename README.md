@@ -12,6 +12,16 @@ Read [`problem_statement.md`](./problem_statement.md) for the complete challenge
 
 ---
 
+## My Result
+
+Final results for **Công Tuấn Lê** (@loucity314) on the [official leaderboard](https://www.hackerrank.com/contests/hackerrank-orchestrate-december26/challenges/are-the-campaigns-working/leaderboard?name=C%C3%B4ng+Tu%E1%BA%A5n+L%C3%AA):
+
+| Rank | Chat transcript | AI interview | Output CSV | Code zip | Final score |
+| --- | --- | --- | --- | --- | --- |
+| **#1,265 of 4,448** | 4.4 / 10 | 18.9 / 30 | 20.7 / 30 | 19.2 / 30 | **63.2 / 100** |
+
+---
+
 ## Quick Start
 
 Clone the repository and open it at the root.
